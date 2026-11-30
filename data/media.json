@@ -1,0 +1,51 @@
+[
+  {
+    "outlet": ".Net Rocks!",
+    "kind": "Podcast Interview (2018)",
+    "description": "Episode 1524 Voice Programming with Heather Downing",
+    "url": "https://www.dotnetrocks.com/?show=1524",
+    "image": "media-26b92299.jpg"
+  },
+  {
+    "outlet": "Developer On Fire",
+    "kind": "Podcast Interview (2017)",
+    "description": "Episode 284: Heather Downing - Positive Leadership",
+    "url": "http://developeronfire.com/podcast/episode-284-heather-downing-positive-leadership",
+    "image": "media-c4d66a96.png"
+  },
+  {
+    "outlet": "IT Career Energizer",
+    "kind": "Podcast Interview (2017)",
+    "description": "Episode 33 – Pride Comes Before A Fall with Heather Downing",
+    "url": "http://itcareerenergizer.com/e33/",
+    "image": "media-d0e884bd.jpg"
+  },
+  {
+    "outlet": "BuildStuff",
+    "kind": "Conference Interview (2017)",
+    "description": "Interviewed on team practices and what makes mobile exciting for developers.",
+    "url": "https://www.facebook.com/BuildStuffLT/videos/1631895516862394/",
+    "image": "media-ea4e84f0.jpg"
+  },
+  {
+    "outlet": "DEVOXX Belgium",
+    "kind": "Conference Interview (2017)",
+    "description": "Interviewed about developer confidence and learning issues.",
+    "url": "https://www.youtube.com/watch?v=4EYOfMwZ8Mk",
+    "image": "media-f4a2cdc0.jpg"
+  },
+  {
+    "outlet": "Developer On Fire",
+    "kind": "Podcast Interview (2016)",
+    "description": "Episode 185: Heather Downing - Finding The Joy",
+    "url": "http://developeronfire.com/podcast/episode-185-heather-downing-finding-the-joy",
+    "image": "media-c4d66a96.png"
+  },
+  {
+    "outlet": ".Net Rocks!",
+    "kind": "Podcast Interview (2015)",
+    "description": "Episode 1123: Being a Modern Mobile Developer with Heather Downing",
+    "url": "https://www.dotnetrocks.com/?show=1123",
+    "image": "media-d344b43f.jpg"
+  }
+]

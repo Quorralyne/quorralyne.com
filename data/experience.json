@@ -1,0 +1,50 @@
+[
+  {
+    "title": "DIRECTOR, TECHNOLOGY – MOBILITY & INNOVATION",
+    "company": "VML",
+    "dates": "January 2017 - Present",
+    "html": "<p>Created custom skill prototypes on the Alexa platform for numerous brands, coordinated external thought leadership opportunities, managed technology intern, aggregated voice interface development best practices.</p>"
+  },
+  {
+    "title": "SENIOR DEVELOPMENT ENGINEER – MOBILE",
+    "company": "VML",
+    "dates": "March 2016 - Present",
+    "html": "<p>Full stack developer currently working on developing the Quick Trip mobile application. Focus on Web API services and native mobile implementation.</p>"
+  },
+  {
+    "title": "SENIOR SOLUTIONS CONSULTANT",
+    "company": "Oakwood Systems Group",
+    "dates": "January 2015 – February 2016",
+    "html": "<p>Architected and delivered inventory workflow mobile application using Xamarin. Created various .Net web applications utilizing MVC, Entity Framework, Angular and Web API. Prepared front-end pages using HTML5/JS/CSS3. Delivered customized CMS projects using Kentico. Supported and debugged new and continuous integration releases. Created/altered database schemas and handled micro ORM implementations. Handled main client go-live and incremental deployment cycle.</p>"
+  },
+  {
+    "title": "SENIOR SOFTWARE ENGINEER",
+    "company": "Blue Ocean Consulting",
+    "dates": "August 2014 – January 2015",
+    "html": "<p>Responsible for native mobile architecture by leveraging Xamarin for cross-platform mobile development<br/>Handled enhancements to existing applications using .Net, AngularJS, MVC and WebAPI. Provided nominal graphic design assistance.</p>"
+  },
+  {
+    "title": "SOLUTIONS CONSULTANT",
+    "company": "Valorem Consulting",
+    "dates": "November 2013 – August 2014",
+    "html": "<p>Created and maintained .Net web applications for Fortune 500 company utilizing MVC, Entity Framework, Knockout and Web API. Assisted with ETL creation process for back-end data system. Prepared front-end pages using HTML5/JS/CSS3. Supported and debugged new releases involving sync, SQLite databases and web services. Altered database schema and wrote data insert scripts for highly normalized DB. Handled main client go-live and incremental deployments. Wrote training guide for end users to use with our software products.</p>"
+  },
+  {
+    "title": "SOFTWARE ENGINEER",
+    "company": "DCT Solutions Group",
+    "dates": "October 2012 – November 2013",
+    "html": "<p>Created various .Net web applications utilizing MVC, Entity Framework and Unity. Prepared front-end pages using HTML5/JS/CSS3. Tested mobile application and assisted with UX design alterations. Supported and debugged new releases involving a sync, SQLite database and web service. Altered database schema and wrote data insert scripts for highly normalized DB. Wrote Windows applications to interface with industrial scanners and printers. Handled main client go‐live and incremental deployments. Wrote training guide for end users to use with our software products.</p>"
+  },
+  {
+    "title": "JUNIOR DEVELOPER",
+    "company": "Alexander Open Systems",
+    "dates": "February 2012 – October 2012",
+    "html": "<p>Developed customized look and feel for clients using SharePoint Designer. Created a custom touch mobile interface for externally facing sites using Javascript. Blackbox testing and Quality Assurance for web and mobile applications. Project outlining with a focus on site-mapping and information architecture.</p>"
+  },
+  {
+    "title": "INTERN DEVELOPER",
+    "company": "Propaganda3",
+    "dates": "January 2011 – February 2012",
+    "html": "<p>Handled various XML and ASP.NET/C# coding requests. Researched and learned the basics of Android application development. Black box testing and Quality Assurance for web and mobile applications. Project outlining with a focus on site-mapping and information architecture. Had permanent position created after conclusion of internship.</p>"
+  }
+]
