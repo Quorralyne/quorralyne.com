@@ -21,6 +21,8 @@ Remove the old Wix records for the same hosts.
 
 ## Differences from the Wix version
 - Brandon Grotesque (licensed through Wix) is replaced by Jost.
-- Wix stock photos (8 on Presentations, 2 on Articles) are replaced by numbered panels. To use a photo, put
-  `<div class="talk-art"><img src="../assets/img/your-photo.jpg" alt=""></div>` in place of the `placeholder` div.
+- Wix stock photos (8 on Presentations, 2 on Articles) are replaced by free lookalikes in `assets/img/talk-*.jpg` and `article-*.jpg`:
+  - Unsplash License: talk-1 Aleksandr Zaitsev, talk-3 Štefan Štefančík, talk-4 Aristo Rinjuang, talk-5 Christina @ wocintechchat.com,
+    talk-7 Vitaly Gariev, talk-8 Thai Nguyen, article-1 Marc Mintel.
+  - Burst (Shopify) licence, terms not yet confirmed: talk-2 Angelique Downing, talk-9 Matthew Henry, article-2 rawpixel.
 - The contact form opens the visitor's mail app instead of posting to Wix.

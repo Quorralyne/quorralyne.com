@@ -126,7 +126,8 @@ h1, h2, h3, p, ul { margin: 0; font-weight: 300; }
 /* articles */
 .articles { max-width: 1020px; margin: 0 auto; padding: 42px 20px 10px; }
 .article { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 30px; margin-bottom: 51px; }
-.article-art { height: 227px; }
+.article-art { height: 227px; display: block; overflow: hidden; }
+.article-art img { width: 100%; height: 100%; object-fit: cover; }
 .article-art span { font-size: 96px; }
 .article h2 { font-size: 48px; line-height: 1.42; }
 .article h2 a { text-decoration: none; }
