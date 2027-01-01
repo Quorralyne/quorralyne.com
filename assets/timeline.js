@@ -23,8 +23,8 @@ T.forEach(o=>{o.x=(o.t-FIRST)/SPAN*W+2;o.w=(small?1.5:2.3)*(.75+.6*n(o.i+90));o.
 svg.innerHTML=T.map(o=>`<path fill="url(#g${id}${ORDER[(o.e.y-FIRST)%ORDER.length]})"/>`).join('')+`<defs>${Object.entries(STONE).map(([k,c])=>`<pattern id="g${id}${k}" width="110" height="110" patternUnits="userSpaceOnUse"><rect width="110" height="110" fill="${c}"/><image href="${BASE}${k==='brass'?'brush':'cut'}.webp" width="110" height="110" style="mix-blend-mode:${k==='brass'?'soft-light':'overlay'}"/></pattern>`).join('')}</defs><rect class="sill" x="${-3*W}" y="${b}" width="${7*W}" height="5" fill="url(#g${id}brass)"/>`+[...Array(LAST-FIRST+1)].map((_,i)=>small&&(i%2||W<300&&i===LAST-FIRST-2)?'':`<text x="${Math.min(i/SPAN*W,W)}" y="${H-4}"${i===LAST-FIRST?' text-anchor="end"':''}>${FIRST+i}</text>`).join('');
 T.forEach((o,i)=>o.el=svg.children[i]);svg.insertAdjacentHTML('beforeend','<circle class="tip" r="9" display="none"/>');const tip=svg.lastChild;band.tip=o=>{tip.setAttribute('cx',o[0]);tip.setAttribute('cy',o[1]);tip.setAttribute('display',o[2]>b*.5?'':'none')};
 const top=band.getBoundingClientRect().top,ch=svg.getBoundingClientRect().top-top+b;cv.style.height=ch+'px';chalk(cv,band.clientWidth,ch)}
-// A slow breeze that travels left to right. Tall blades sway the most.
-const breeze=(o,s)=>(Math.sin(s*.95-o.x*.007)+.45*Math.sin(s*1.7-o.x*.013+o.i))*(.7+.3*Math.sin(s*.23-o.x*.003))*o.h/b*14;
+// A breeze that travels left to right. Tall blades sway the most.
+const breeze=(o,s)=>(.35+Math.sin(s*1.35-o.x*.008)+.4*Math.sin(s*2.6-o.x*.015+o.i))*(.75+.25*Math.sin(s*.4-o.x*.004))*o.h/b*25;
 // A press on the name sends one stronger gust across, left to right
 const blow=(o,now)=>{const s=(now-gust)/1000-o.x/W*.9-n(o.i+7)*.12;return s<0||s>2.2?0:Math.sin(Math.min(1,s/.45)*Math.PI/2)*Math.exp(-s*1.7)*Math.cos(s*3.2)*o.h/b*44};
 function step(now){if(calm&&px===null&&now-drawn<30&&now-gust>3400){raf=requestAnimationFrame(step);return}drawn=now;let busy=false;const age=born?now-born:0;T.forEach((o,i)=>{const grown=still||age>o.x/W*900+n(i+50)*700;if(!grown){busy=true}
@@ -45,16 +45,16 @@ seenAt(.05,()=>band.classList.add('grown'));seenAt(.55,()=>{born=performance.now
 // The name on the home page: the same blades as the still drawing, in chalk specks that bend. A press brings a big wind and magic.
 function meadow(k){const svg=k.querySelector('svg'),cv=document.createElement('canvas'),c=cv.getContext('2d'),L=40,UP=130,DN=14;let s=1;const R=()=>(s=s*16807%2147483647)/2147483647;
 const B=[...svg.querySelectorAll('path')].map((p,i)=>{const m=p.getAttribute('d').match(/-?[\d.]+/g).map(Number),x=(m[0]+m[12])/2;return{i,x,w:(m[12]-m[0])/2,h:90-m[7],lean:m[6]-x,fill:p.getAttribute('fill'),g:0}});
-let W=0,H,sx,sy,base,raf=0,seen=false,drawn=0,last=0,wind=0,speed=0,motes=[],owed=0;
+let W=0,H,sx,sy,base,raf=0,seen=false,last=0,wind=0,speed=0,motes=[],owed=0;
 function setup(){const q=k.getBoundingClientRect(),v=svg.getBoundingClientRect();if(!v.width)return;const r=Math.min(devicePixelRatio||1,2);sx=v.width/150;sy=v.height/90;W=L+q.width+Math.max(0,Math.min(300,document.documentElement.clientWidth-q.right));base=UP+v.bottom-q.top;H=base+DN;
 cv.width=W*r;cv.height=H*r;cv.style.cssText=`left:${-L}px;top:${-UP}px;width:${W}px;height:${H}px`;c.setTransform(r,0,0,r,0,0);s=1;
 B.forEach(o=>{o.specks=[];const t=o.h*sy;for(let q=0;q<1;q+=.8/t)for(let m=0;m<4;m++)if(R()>.3)o.specks.push([q,(R()*2-1)*(o.w*sx*(1-q)**.6+.3),.5+.8*R(),.6+R(),.22+.42*R()])});k.classList.add('alive')}
 // Dust and glints lift off the tips and ride the wind
 const mote=()=>{const o=B[Math.random()*B.length|0];if(motes.length<130)motes.push({x:L+(o.x+o.lean)*sx+wind*18,y:base-o.h*o.g*sy*(.6+.4*Math.random()),vx:30+110*Math.random(),vy:-18-50*Math.random(),t:0,life:1+1.5*Math.random(),f:Math.random()*6,r:Math.random(),star:Math.random()<.4,fill:o.fill})};
-function step(now){raf=seen?requestAnimationFrame(step):0;const up=k.classList.contains('up'),magic=up&&k.magic;if(!up&&!motes.length&&Math.abs(wind)+Math.abs(speed)<.02&&now-drawn<30)return;drawn=now;
+function step(now){raf=seen?requestAnimationFrame(step):0;const up=k.classList.contains('up'),magic=up&&k.magic;
 const dt=Math.min(.05,(now-last)/1000||.016),t=now/1000,rest=innerWidth<=740?.85:.7;last=now;
-// Gusts roll through from left to right while it blows. The wind is a spring, so the grass leans hard, then swings back past upright before it settles
-speed+=((magic?1:up?.55:0)-wind)*26*dt-speed*3.4*dt;wind+=speed*dt;if(magic){owed+=dt*38;while(owed>1){owed--;mote()}}
+// There is always a breeze, with gusts rolling through from left to right, and a press makes it blow hard. The wind is a spring, so the grass leans hard, then swings back past upright before it settles
+speed+=((magic?1:up?.65:.36+.16*Math.sin(t*.7))-wind)*26*dt-speed*3.4*dt;wind+=speed*dt;if(magic){owed+=dt*38;while(owed>1){owed--;mote()}}
 c.clearRect(0,0,W,H);
 B.forEach(o=>{o.g+=((up?1.06:rest)-o.g)*Math.min(1,dt*(up?5:2)*(1+.5*n(o.i)));const a=o.h/86,bend=((Math.sin(t*1.25-o.x*.03)+.5*Math.sin(t*2.3-o.x*.05+o.i))*(.7+.3*Math.sin(t*.4))*6+wind*(38+27*Math.sin(t*5.2-o.x*.045)+10*Math.sin(t*10.5-o.x*.1+o.i*.7)))*a,h=o.h*o.g*sy,low=1-Math.min(.35,(bend/95)**2),X=L+o.x*sx,tip=(o.lean*o.g+bend)*sx,w=o.w*sx;
 c.fillStyle=o.fill;c.globalAlpha=.24;c.beginPath();c.moveTo(X-w,base);c.quadraticCurveTo(X-w*.6,base-h*low*.5,X+tip,base-h*low);c.quadraticCurveTo(X+w,base-h*low*.5,X+w,base);c.fill();
