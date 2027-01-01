@@ -225,16 +225,16 @@ def compass(on, exact):
         return (f'<pattern id="{name}" width="{size}" height="{size}" patternUnits="userSpaceOnUse"><rect width="{size}" height="{size}" fill="{colour}"/>'
                 f'<image href="/assets/{file}.webp" width="{size}" height="{size}" opacity="{strength}" style="mix-blend-mode:{blend}"/></pattern>')
     disc = lambda r, fill: f'<circle cx="400" cy="-60" r="{r}" fill="{fill}"/>'
-    short = "".join(f'<path d="M{at(180, d - 3.4)}L{at(tip, d)}L{at(180, d + 3.4)}Z"/>' for d, tip in [(w + 7.25, 376) for w in WORDS] + [(WORDS[-1] - 7.25, 376)])
+    short = "".join(f'<path d="M{at(180, d - 3.4)}L{at(tip, d)}L{at(180, d + 3.4)}Z"/>' for d, tip in [(w + h, 376) for w, h in zip(WORDS, HALF)] + [(WORDS[-1] - HALF[-1], 376)])
     long = "".join(f'<path d="M{at(30, d)}L{at(84, d - 6.5)}L{at(288, d)}L{at(84, d + 6.5)}Z"/>' for d in WORDS)
     lit = "" if not on else '<g fill="url(#granite)">' + long.split("/>")[on - 1].replace("<path ", '<path class="lit" ') + "/></g>"
     keys = clips = ""
     for i, (name, href) in enumerate(NAV):  # a stone key for each word; the current one is pressed in
         if i:
-            d, r = WORDS[i - 1], 341
-            shape = f"M{at(292, d - 6.2)}L{at(379, d - 6.8)}A379 379 0 0 1 {at(379, d + 6.8)}L{at(292, d + 6.2)}A292 292 0 0 0 {at(292, d - 6.2)}Z"
+            d, r, near, far = WORDS[i - 1], 342, HALF[i - 1] - 1.05, HALF[i - 1] - .45
+            shape = f"M{at(292, d - near)}L{at(379, d - far)}A379 379 0 0 1 {at(379, d + far)}L{at(292, d + near)}A292 292 0 0 0 {at(292, d - near)}Z"
             origin, reach = at(336, d), 9
-            corners = [tuple(map(float, at(q, d + e).split())) for q, e in [(292, -6.2), (292, 6.2), (379, -6.8), (379, 0), (379, 6.8)]]
+            corners = [tuple(map(float, at(q, d + e).split())) for q, e in [(292, -near), (292, near), (379, -far), (379, 0), (379, far)]]
             box = min(x for x, _ in corners) - 8, min(y for _, y in corners) - 8, max(x for x, _ in corners) + 8, max(y for _, y in corners) + 8
             specks = [at(300 + n * 13, d + (6 if n % 2 else -6)) for n in range(6)]
         else:  # the hub
@@ -260,7 +260,8 @@ def compass(on, exact):
             f'{disc(181, "url(#steel)")}{disc(167, "url(#marble)")}{disc(112, "url(#granite)")}<g fill="url(#brass)">{short}{long}</g>{lit}{keys}</g></svg>')
 
 
-WORDS = [72, 57.5, 43, 28.5, 14]  # the angle of each menu word after Home, top to bottom
+HALF = [7, 7, 7, 7, 8.25]  # half the angle each word gets; Contact is the longest
+WORDS = [72.25, 58.25, 44.25, 30.25, 15]  # the angle of each menu word after Home, top to bottom
 
 PAGES = {  # path: (title, description, body, script)
     "": (me["name"], me["tagline"] + ".", home, grass),
