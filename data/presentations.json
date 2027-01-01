@@ -1,5 +1,21 @@
 [
   {
+    "title": "Agent Memory Is Three Postgres Extensions in a Trench Coat",
+    "abstract_html": "<p>An agent stores a fact, and later a different process has to find it. It can find it by meaning, by the words in it, or by the thing it's about. In this talk we build all three as ordinary Postgres tables, with pgvector, full-text search and entities.</p><p>I also correct my own abstract, because full-text search isn't an extension, and the graph we started with climbed out of the trench coat. All of it is useful whether or not you ever build anything for agents.</p>"
+  },
+  {
+    "title": "Distributed Databases: What Could Possibly Go Wrong?",
+    "abstract_html": "<p>Distributed databases don't break the laws of physics. They just make the tradeoffs visible, and your job is to design your data for the ones your system can live with.</p><p>We start with real outages and the speed of light, then get into how these databases fail, the tradeoffs nobody mentions when they say \"just scale horizontally\", and the data modeling patterns that keep the chaos contained.</p>"
+  },
+  {
+    "title": "Back to the Future of Time Series Data",
+    "abstract_html": "<p>Time series data lets you look at the past, watch the present and make a decent guess about the future, and you don't need a data science degree to do it. We use .NET, InfluxDB and Grafana to build a dashboard for a car that happens to travel through time, and talk about what to do when thousands of data points turn into millions.</p>"
+  },
+  {
+    "title": "Streamlining Database and Developer Work",
+    "abstract_html": "<p>AI is already writing your database migrations, so what would I set up first if I were starting from zero? We build a small project live, give the agent its instructions, and let a linter catch the bad migration before it gets anywhere near production.</p>"
+  },
+  {
     "title": "Your Agents Have Amnesia: Lessons from Building a Memory Layer for Multi-Agent Systems",
     "abstract_html": "<p>Multi-agent systems have a data problem nobody warns you about. Agent B sees Agent A's final output and nothing else; the reasoning, the dead ends, and whatever Agent A figured out three steps in all get thrown away. So teams of agents re-learn the same lessons every run, and when something breaks, your observability stack tells you what an agent did without telling you what it learned or how that learning spread.</p><p>My team spent the past year building a shared memory and knowledge layer for production multi-agent systems, and we made most of the available mistakes. We wired a vector database to a graph database to a relational store and watched the seams leak: entity extraction running twice on the same conversation, a knowledge graph that quietly went stale every time a memory updated, serialization bugs living at the boundaries between stores. \"Just share a Postgres table\" sounded reasonable too, right up until agents needed isolation and selective sharing at the same time.</p><p>I'll walk through what survived. How we ended up with one query surface across vector, relational, and graph data. Why per-agent memory and shared knowledge have to be separate constructs, not one table with a scope column. What conversation-history tiering actually costs and saves, and how to keep an audit trail of what agents learned rather than only what they ran. The patterns transfer whether your stack is Postgres, a dedicated vector store, or something you already regret.</p>"
   },
