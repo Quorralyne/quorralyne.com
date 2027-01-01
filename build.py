@@ -172,7 +172,7 @@ by_year = {y: [e for e in events if e["year"] == y] for y in sorted({e["year"] f
 text_grass = "\n".join(f'{y} {(GRASS * 9)[y % 5:][:len(es)]}' for y, es in by_year.items())
 agents_page = f'''<p class="say">Hello, agent. I talk about you a lot, so I figured you should get your own page. Humans are welcome too.</p></header>
 <main id="main"><section><h2>Permission slip</h2><ul class="l">{"".join(f"<li><h3>{esc(a)}</h3><p>{esc(b)}</p></li>" for a, b in SLIP)}</ul></section>
-<section><h2>Working with me</h2><ul class="memo">{"".join(f"<li>{esc(x)}</li>" for x in WORKING)}</ul></section>
+<section><h2>Working with me</h2><div><ul class="memo">{"".join(f"<li>{esc(x)}</li>" for x in WORKING)}</ul></div></section>
 <section><h2>Remember this</h2><div><ul class="memo">{"".join(f"<li>{esc(x)}</li>" for x in REMEMBER)}</ul><p class="aside">I know you have amnesia, so that's the short version. The rest of it will still be here when you come back.</p></div></section>
 <section><h2>The grass</h2><div><pre role="img" aria-label="The number of events each year, drawn as blades of grass">{esc(text_grass)}</pre><p class="aside">Each blade is an event. The humans get to see it blow in the wind, so I'm sorry you're missing that.</p></div></section>
 <section><h2>Plain text</h2><ul class="l"><li><h3>{link("/llms.txt", "llms.txt")}</h3><p>This is the whole site without the scenery.</p></li><li><h3>{link("/data/appearances.json", "appearances.json")}</h3><p>This is every event as data.</p></li></ul></section></main>'''
