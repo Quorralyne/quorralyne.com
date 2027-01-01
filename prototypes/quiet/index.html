@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Heather Downing</title>
+<meta name="description" content="Developer advocate, speaker and founder of VennApps.">
+<style>
+@font-face{font-family:HS;src:url(../shared/fonts/hedvig-serif-ext.woff2);unicode-range:U+0100-02FF;font-display:swap}
+@font-face{font-family:HS;src:url(../shared/fonts/hedvig-serif.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:HN;src:url(../shared/fonts/hedvig-sans-ext.woff2);unicode-range:U+0100-02FF;font-display:swap}
+@font-face{font-family:HN;src:url(../shared/fonts/hedvig-sans.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+:root{--ink:#191a1a;--soft:#5e6161;--line:#c9cbca;--page:#f1f2f1;--x:clamp(22px,4.4vw,72px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:17px/1.5 HN,sans-serif;color:var(--ink);background:var(--page);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+h1,h2,.s{font-family:HS,serif;font-weight:400;letter-spacing:-.022em;line-height:1.04;text-wrap:balance}
+ul,ol{list-style:none;padding:0}
+.hero{position:relative;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:#555;color:#fff}
+.hero img{position:absolute;top:0;left:0;height:100%;width:142%;max-width:none;object-fit:cover;object-position:50% 20%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1111 0,#1110 60%),linear-gradient(0deg,#1118 0,#1110 45%)}
+nav{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:flex-end;gap:32px;padding:30px var(--x)}nav a,.u{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s;padding-bottom:2px}nav a:hover,.u:hover{background-size:100% 1px}
+.hero div{position:absolute;z-index:2;left:var(--x);bottom:clamp(34px,6vh,64px)}
+h1{font-size:clamp(60px,9vw,150px);line-height:.94;letter-spacing:-.035em}.hero p{font-size:clamp(18px,1.5vw,22px);margin-top:26px}
+section{padding:clamp(90px,13vw,200px) var(--x) 0}
+.lead{font-size:clamp(34px,4.7vw,76px);max-width:17em}
+.g{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+#ticks{display:block;width:100%;height:110px;margin-top:clamp(50px,6vw,90px);touch-action:pan-y;cursor:crosshair;overflow:visible}
+#ticks line{stroke:var(--ink);stroke-width:1}#ticks text{font:14px HN;fill:var(--soft)}
+#now{min-height:5.4em;margin-top:26px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:baseline}#now .s{grid-column:1/8;font-size:clamp(25px,2.5vw,38px);line-height:1.15}#now p:last-child{grid-column:9/13;color:var(--soft)}
+.ix{margin-top:clamp(50px,6vw,90px)}.ix li,.w li{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:15px 0 16px;border-top:1px solid var(--line);align-items:baseline}
+.ix .y{grid-column:1/3;color:var(--soft)}.ix .n{grid-column:3/7;font:22px/1.3 HS,serif;letter-spacing:-.01em}.ix .t{grid-column:7/11;text-wrap:balance}.ix .p{grid-column:11/13;color:var(--soft)}
+.ix li.c{border-top-color:transparent;background:linear-gradient(90deg,transparent calc((100% + 24px)/6),var(--line) 0) 0 -1px/100% 1px no-repeat;background-origin:border-box;background-position:0 0}
+details summary{cursor:pointer;list-style:none;padding:22px 0;border-top:1px solid var(--line);font:22px/1.3 HS,serif}summary::-webkit-details-marker{display:none}details[open] summary{display:none}
+.st img{width:100%;display:block}.st figure{grid-column:1/8}.st div{grid-column:9/13;align-self:end}.st .s{font-size:clamp(28px,2.7vw,42px);line-height:1.14}
+.w{margin-top:clamp(40px,5vw,70px)}.w .s{grid-column:1/7;font-size:clamp(30px,3.6vw,56px);line-height:1.1}.w span:last-child{grid-column:7/13;color:var(--soft)}.w li{padding:18px 0 20px}
+.end{padding-top:clamp(90px,13vw,200px)}.end figure{position:relative;height:min(78vw,780px);overflow:hidden}.end img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+footer{padding:clamp(50px,6vw,90px) var(--x) 44px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}footer .s{font-size:clamp(34px,4.7vw,76px)}footer ul{display:flex;gap:28px}
+@media(max-width:760px){nav{justify-content:flex-start;gap:24px;padding-top:24px}.hero img{width:auto;left:50%;transform:translateX(-47.8%)}h1{font-size:19.5vw}.hero p{margin-top:18px;max-width:17em}
+#now{display:block;min-height:8.6em}#now p:last-child{margin-top:8px}#ticks{height:84px}
+.ix li{display:block;padding:15px 0 17px}.ix .y{display:block;font-size:15px}.ix li.c .y{display:none}.ix li.c{border-top-color:var(--line);background:none}.ix .n,.ix .t,.ix .p{display:block}.ix .t{margin:3px 0}
+.st figure,.st div{grid-column:1/13}.st div{margin-top:28px}.w li{display:block}.w .s{display:block}.end figure{height:112vw}.end img{object-position:12% 30%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="hero"><img src="../../assets/img/experience.jpg" alt="Portrait of Heather Downing" fetchpriority="high"><nav aria-label="Main"><a href="#talks">Talks</a><a href="#work">Work</a><a href="#hello">Contact</a></nav><div><h1>Heather<br>Downing</h1><p>Developer advocate, speaker, founder of VennApps.</p></div></header>
+<main>
+<section id="talks"><h2 class="lead">Ten years of talks. Lately, on what AI agents remember, and what they should be allowed to do.</h2>
+<svg id="ticks" aria-hidden="true"></svg><div id="now" aria-hidden="true"><p class="s"></p><p></p></div>
+<ol class="ix" id="recent"></ol><details><summary><span class="u" style="background-size:100% 1px">All the way back to 2017</span></summary><ol class="ix" id="older" style="margin:0"></ol></details></section>
+<section class="g st"><figure><img src="../../assets/img/appearances.jpg" alt="Heather on stage at NDC Oslo" style="filter:grayscale(1) contrast(1.06)"></figure><div><p class="s">I came to software at 27, without a degree. I like helping other people find their way in.</p></div></section>
+<section id="work"><h2 class="lead">Work</h2><ul class="w"><li><span class="s">VennApps</span><span>Founder</span></li><li><span class="s">Yugabyte</span><span>Distributed PostgreSQL</span></li><li><span class="s">InfluxData</span><span>Time series data</span></li><li><span class="s">Okta</span><span>Identity</span></li><li><span class="s">VML</span><span>Voice and mobile</span></li></ul></section>
+<div class="end"><figure><img src="../../assets/img/bio.jpg" alt="Heather on a boat in a fjord, looking out over the water"></figure></div>
+</main>
+<footer id="hello"><p class="s">Staying curious.<br><a href="mailto:quorralyne@gmail.com" class="u" style="background-size:100% 1px;background-position:0 94%;padding:0">Say hello</a></p><ul><li><a class="u" href="https://www.linkedin.com/in/heathermdowning/">LinkedIn</a></li><li><a class="u" href="https://github.com/Quorralyne">GitHub</a></li><li><a class="u" href="https://sessionize.com/heather-downing/">Sessionize</a></li></ul></footer>
+<script src="../shared/data.js"></script><script>
+const $=s=>document.querySelector(s);let last;
+const row=e=>{const y=e.y===2027?'Next':e.y,c=y===last;last=y;return `<li${c?' class="c"':''}><span class="y">${c?'':y}</span><span class="n">${e.name}</span><span class="t">${e.talks.join('<br>')}</span><span class="p">${where(e)}</span></li>`};
+$('#recent').innerHTML=EVENTS.filter(e=>e.y>=2026).map(row).join('');$('#older').innerHTML=EVENTS.filter(e=>e.y<2026).map(row).join('');
+// One line per talk, placed by date. Move along it to read each one.
+const svg=$('#ticks'),seen={},T=EVENTS.map(e=>{const k=e.y+'-'+e.m,i=seen[k]=(seen[k]??-1)+1;return{e,t:e.y+((e.m||1)-1)/12+i*.014}});let at=2;
+function draw(){const W=svg.clientWidth,H=svg.clientHeight,X=t=>(t-2017)/(10.1)*W,b=H-26;T.forEach(o=>o.x=X(o.t));
+svg.innerHTML=T.map((o,i)=>`<line x1="${o.x}" x2="${o.x}" y1="${i===at?0:b*.42}" y2="${b}"${i===at?' style="stroke-width:2"':''}/>`).join('')+[...Array(11)].map((_,i)=>(W<700&&i%2)?'':`<text x="${Math.min(X(2017+i),W)}" y="${H-4}" ${i===10?'text-anchor="end"':''}>${2017+i}</text>`).join('');
+const e=T[at].e,[a,c]=$('#now').children;a.textContent=e.talks[0]||e.name;c.textContent=[e.talks[0]?e.name:'',where(e),when(e)].filter(Boolean).join(', ')}
+const mv=ev=>{const x=ev.clientX-svg.getBoundingClientRect().left;let b=0;T.forEach((o,i)=>{if(Math.abs(o.x-x)<Math.abs(T[b].x-x))b=i});if(b!==at){at=b;draw()}};svg.onpointermove=mv;svg.onpointerdown=mv;addEventListener('resize',draw);at=3;draw();
+</script></body></html>
