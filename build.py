@@ -246,17 +246,19 @@ MOVED = {"bio/": "/about/", "experience/": "/about/", "articles/": "/media/#writ
 def sprout():
     """The name on the home page. Grass grows behind it once as a hello, and again while it is held."""
     blades = ""
-    for n in range(26):
-        k = (n * 37 % 26) / 26  # an even scatter
-        x, h, lean, w = 6 + n * 5.4, 34 + 50 * k, (n * 23 % 26 - 13) * min(1, .2 + n * .2), 1.5 + k
-        fill = ["fir", "brass", "granite", "fir", "blue", "rose"][n % 6]
-        blades += (f'<path fill="url(#s{fill})" style="--d:{abs(n - 9) * 28}ms" '
+    for n in range(34):
+        k = (n * 13 % 34) / 34  # an even scatter
+        x, h, lean, w = 5 + n * 4.2, 30 + 56 * k, (n * 23 % 34 - 17) * 1.1 * min(1, .2 + n * .2), 1.6 + 1.3 * k
+        fill = ["#a3bd9b", "#dcc68c", "#dba898", "#a5bdd0", "#a3bd9b", "#bdb0cf", "#dcb2b8"][n % 7]
+        blades += (f'<path fill="{fill}" style="--d:{abs(n - 12) * 22}ms" '
                    f'd="M{x - w:.1f} 90C{x - w:.1f} {90 - h * .5:.1f} {x - w * .6 + lean * .25:.1f} {90 - h * .82:.1f} {x + lean:.1f} {90 - h:.1f}C{x + w + lean * .3:.1f} {90 - h * .78:.1f} {x + w:.1f} {90 - h * .48:.1f} {x + w:.1f} 90Z"/>')
-    stone = "".join(f'<pattern id="s{k}" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="{c}"/>'
-                    f'<image href="/assets/{"brush" if k == "brass" else "cut"}.webp" width="80" height="80" style="mix-blend-mode:{"soft-light" if k == "brass" else "overlay"}"/></pattern>'
-                    for k, c in {"fir": "#7b8d76", "brass": "#bda65f", "granite": "#96503f", "blue": "#98a8b6", "rose": "#c29c8b"}.items())
+    # Chalk: a soft smudge, then rough edges with a fine grain that lets the page show through
+    chalk = ('<filter id="chalk" x="-.15" y="-.1" width="1.3" height="1.15" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>'
+             '<feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G" result="rough"/>'
+             '<feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 0 -1.9" result="grain"/><feComposite in="rough" in2="grain" operator="in" result="dust"/><feGaussianBlur in="SourceGraphic" stdDeviation=".7"/><feComponentTransfer result="smudge"><feFuncA type="linear" slope=".38"/></feComponentTransfer>'
+             '<feMerge><feMergeNode in="smudge"/><feMergeNode in="dust"/></feMerge></filter>')
     first = esc(me["name"].split()[0])
-    return f'<h1 class="hey">{esc(me["greeting"])} <button type="button" aria-description="Press to make the grass grow"><svg viewBox="0 0 150 90" aria-hidden="true"><defs>{stone}</defs>{blades}</svg><span>{first}</span></button>.</h1>'
+    return f'<h1 class="hey">{esc(me["greeting"])} <button type="button" aria-description="Press to make the grass grow"><svg viewBox="0 0 150 90" aria-hidden="true"><defs>{chalk}</defs><g filter="url(#chalk)">{blades}</g></svg><span>{first}</span></button>.</h1>'
 
 
 def header(path):

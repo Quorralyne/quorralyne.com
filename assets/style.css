@@ -28,8 +28,8 @@ main+.band{margin-top:72px}
 /* The name on the home page: press it and grass grows behind it */
 .hey{font-size:clamp(27px,8.6vw,38px);line-height:1.1;letter-spacing:-.01em;white-space:nowrap}.hey button{position:relative;display:inline-block;padding:12px 0 8px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .hey button:focus-visible{outline-offset:-3px}.hey span{position:relative;display:block;transition:transform .15s,text-shadow .5s}.hey svg{position:absolute;left:0;bottom:.38em;width:100%;overflow:visible;pointer-events:none}
-.hey svg>path{transform-box:fill-box;transform-origin:bottom;transform:scale(0);transition:transform 1.5s var(--d) cubic-bezier(.3,0,.3,1);stroke:#26262b;stroke-width:.4}.hey .up svg>path{transform:none;transition-duration:.9s;transition-timing-function:cubic-bezier(.2,.9,.3,1.12)}
-.hey .up span{transform:translateY(1.5px);text-shadow:0 0 14px #ffc95a,0 0 5px #ffe2a0}
+.hey path{transform-box:fill-box;transform-origin:bottom;transform:scale(0);transition:transform 1.5s var(--d) cubic-bezier(.3,0,.3,1)}.hey .up path{transform:none;transition-duration:.9s;transition-timing-function:cubic-bezier(.2,.9,.3,1.12)}
+.hey .up span{transform:translateY(1.5px);text-shadow:0 0 12px #fff3cf,0 0 4px #fffaf0}
 .motto{font:22px/1.35 HS,serif}.motto+.say{margin-top:14px}.lead{margin-bottom:18px}
 .to-gh .gh{width:.95em;height:.95em;margin-right:.45em;vertical-align:-.1em;fill:currentColor}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 h1,.name{font:22px/1.35 HS,serif}.name+h1{font-size:18px;color:var(--soft)}.top p:not(.name){color:var(--soft);text-wrap:balance}dl{display:grid;grid-template-columns:var(--g) 1fr;row-gap:4px;margin-bottom:0}dt{color:var(--soft)}dd{text-wrap:pretty}.say{margin:26px 0 20px;max-width:35em;text-wrap:pretty}
