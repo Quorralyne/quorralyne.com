@@ -10,7 +10,7 @@ Heather Downing's site. Plain HTML, CSS and a little JavaScript, built from data
 An event needs `name`, `details` (place, then date), `talks`, `month` (0 if not known) and `source` (`sessionize` or `manual`). Leave the place empty if it is not known: the page shows TBD for a missing place or month. Add `"upcoming": true` until it has happened, then remove it.
 
 - Pages: home, `talks/`, `made/`, `media/`, `contact/`, `appearances/` and `404.html`. `bio/`, `experience/`, `presentations/` and `articles/` forward to their replacements.
-- Look: `assets/style.css`. Timeline: `assets/timeline.js`. The stone and brass textures were generated with code and are not photos.
+- Look: `assets/style.css`. The compass menu is drawn by `build.py`. The grass timeline is `assets/timeline.js`, with its data in `assets/events.js` (written by `build.py`). The stone, brass and chalk are made with code and are not photos.
 - Fonts: Hedvig Letters Serif and Sans, self-hosted, SIL Open Font License.
 - There is no automatic Sessionize refresh. Sessionize offers its API to event organizers, not to speakers.
 

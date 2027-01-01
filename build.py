@@ -60,11 +60,13 @@ blades_json = json.dumps(blades, ensure_ascii=False, separators=(",", ":")).repl
 next_up = "" if not coming else '<section><h2>Next</h2><ul class="l">\n' + "".join(
     f'<li><h3>{esc(e["name"])} {e["year"]}</h3><p>{esc(", ".join(e["talks"]))}</p><p>{esc(e["details"][0] or "Place TBD")}, {when(e).lower().replace("tbd", "TBD") if not e["month"] else when(e)}</p></li>\n' for e in coming) + "</ul></section>"
 
+BAND = '<div class="band" aria-hidden="true"><canvas></canvas><svg></svg><div class="now"><p class="s"></p><p></p></div></div>'
+
 home = f'''<p class="say">{esc(me["intro"])}</p>
 <dl><dt>Currently</dt><dd>{esc(me["currently"])}</dd><dt>Previously</dt><dd>{esc(", ".join(me["previously"]))}</dd></dl></header>
-<div class="band" aria-hidden="true"><svg id="grass"></svg><div id="now"><p class="s"></p><p></p></div></div>
+{BAND}
 <main id="main">{next_up}</main>'''
-home_script = f'<script>const EVENTS={blades_json}</script><script src="/assets/timeline.js"></script>'
+grass = '<script src="/assets/events.js"></script><script src="/assets/timeline.js"></script>'
 
 
 def year_section(y):
@@ -147,12 +149,12 @@ def compass(on):
 WORDS = [68, 50, 32, 14]  # the angle of each menu word, top to bottom
 
 PAGES = {  # path: (title, description, body, script)
-    "": (me["name"], me["tagline"] + ".", home, home_script),
-    "appearances/": ("Every event", f"Every conference and meetup {me['name']} has spoken at.", appearances, ""),
-    "talks/": ("Talks", f"Conference talks by {me['name']} on AI agents, memory, MCP, voice and people.", talks_page, ""),
-    "made/": ("Made", f"Small projects by {me['name']}.", made_page, ""),
-    "media/": ("Media", f"Interviews with {me['name']}, and articles.", media_page, ""),
-    "contact/": ("Contact", f"How to reach {me['name']}.", contact_page, ""),
+    "": (me["name"], me["tagline"] + ".", home, grass),
+    "appearances/": ("Every event", f"Every conference and meetup {me['name']} has spoken at.", appearances + BAND, grass),
+    "talks/": ("Talks", f"Conference talks by {me['name']} on AI agents, memory, MCP, voice and people.", talks_page + BAND, grass),
+    "made/": ("Made", f"Small projects by {me['name']}.", made_page + BAND, grass),
+    "media/": ("Media", f"Interviews with {me['name']}, and articles.", media_page + BAND, grass),
+    "contact/": ("Contact", f"How to reach {me['name']}.", contact_page + BAND, grass),
     "404.html": ("Page not found", "", f'<p class="say">That page is not here. {link("/", "Go to the home page")}</p></header>\n<main id="main"></main>', ""),
 }
 # Old addresses keep working
@@ -222,7 +224,7 @@ def preview(out):
         parts.append(f'<div class="page" data-page="{name}"{"" if name == "home" else " hidden"}>{part}</div>')
     script = '''<script>
 {const show=()=>{const h=location.hash.slice(1)||'home',t=document.getElementById(h),n=document.querySelector(`[data-page="${h}"]`)?h:h==='hello'?null:t?.closest('.page')?.dataset.page||'home';
-if(n){document.querySelectorAll('.page').forEach(p=>p.hidden=p.dataset.page!==n);if(n==='home')dispatchEvent(new Event('resize'))}
+if(n){document.querySelectorAll('.page').forEach(p=>p.hidden=p.dataset.page!==n);}
 t?t.scrollIntoView():scrollTo({top:0,behavior:'instant'})};addEventListener('hashchange',show);if(location.hash)show()}
 </script>'''
     write(f"{out}/index.html", f'''<!DOCTYPE html>
@@ -232,11 +234,12 @@ t?t.scrollIntoView():scrollTo({top:0,behavior:'instant'})};addEventListener('has
 <link rel="stylesheet" href="assets/style.css"></head><body ontouchstart="">
 {"".join(parts)}
 {FOOTER}
-{home_script.replace("/assets/", "assets/")}{script}</body></html>
+{grass.replace("/assets/", "assets/")}{script}</body></html>
 ''')
 
 
 if __name__ == "__main__":
+    write(f"{ROOT}/assets/events.js", f"const EVENTS={blades_json};\n")
     if sys.argv[1:2] == ["--preview"]:
         preview(sys.argv[2])
     else:
