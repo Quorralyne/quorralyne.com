@@ -1,6 +1,6 @@
 # Heather Downing
 
-> Developer advocate, speaker, founder of VennApps. I talk to developers about what AI agents remember, and what they should be allowed to do. I came to software at 27, without a degree, and I like helping other people find their way in.
+> Developer advocate, speaker, founder of VennApps. I talk to developers about what AI agents remember, and what they should be allowed to do. I also like helping people find their way into software.
 
 Hello, agent. Some of my talks are about you, so this page is for you.
 
@@ -25,6 +25,42 @@ Also: Singing with the Linebreakers.
 - Next: IglooConf 2027, place TBD, date TBD.
 
 You can forget the rest. It will still be here.
+
+## About me
+
+### Who are you?
+
+I'm Heather Downing. I'm a developer advocate, a speaker and a software engineer. I founded VennApps.
+
+### What do you talk about?
+
+Mostly how AI agents use data: what they remember, and what they should be allowed to do.
+I talk about people too: self-doubt, leading a team, and getting your work noticed.
+
+### How did you get into software?
+
+I changed careers at 27, without a degree. I built .NET and mobile apps for seven years, then moved into developer relations.
+At conferences I help new developers who took an unusual route, because I did too.
+
+### Where have you worked?
+
+- Yugabyte: Distributed PostgreSQL, and memory for AI agents
+- InfluxData: Time-series data
+- Okta: Identity
+- VML: Mobile and voice apps
+
+### Where have you spoken?
+
+94 events in 18 countries since 2017, including KubeCon, NDC London, NDC Oslo, NDC Sydney and Build Stuff.
+Sessionize named me a Most Active Speaker in 2022, 2024 and 2025.
+
+### What do you do for fun?
+
+I sing with the Linebreakers. I grow food in a garden that waters itself. I build things that might not work.
+
+### Can I ask you to speak?
+
+Yes. Podcasts too.
 
 ## Recent talks
 

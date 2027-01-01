@@ -17,7 +17,7 @@ def load(name):
         return json.load(f)
 
 
-me, projects, experiments, media, articles, abstracts = map(load, ["profile", "projects", "experiments", "media", "articles", "presentations"])
+me, about, projects, experiments, media, articles, abstracts = map(load, ["profile", "about", "projects", "experiments", "media", "articles", "presentations"])
 events = [dict(e, year=int(g["year"])) for g in load("appearances") for e in g["events"]]
 newest = max(e["year"] for e in events)
 recent_from = newest - 1
@@ -67,9 +67,9 @@ blades_json = json.dumps(blades, ensure_ascii=False, separators=(",", ":")).repl
 next_up = "" if not coming else '<section><h2>Next</h2><ul class="l">\n' + "".join(
     f'<li><h3>{esc(e["name"])} {e["year"]}</h3><p>{esc(", ".join(e["talks"]))}</p><p>{esc(e["details"][0] or "Place TBD")}, {when(e).lower().replace("tbd", "TBD") if not e["month"] else when(e)}</p></li>\n' for e in coming) + "</ul></section>"
 
-BAND = '<div class="band" aria-hidden="true"><canvas></canvas><svg></svg><div class="now"><p class="s"></p><p></p></div></div>'
+BAND = '<div class="band" aria-hidden="true"><canvas></canvas><p class="tap">Tap the grass. Each blade is an event.</p><svg></svg><div class="now"><p class="s"></p><p></p></div></div>'
 
-home = f'''<p class="motto">{esc(me["motto"])}</p><p class="say">{esc(me["intro"])}</p>
+home = f'''<p class="say">{esc(me["intro"])} {link("/about/", "More about me")}</p>
 <dl><dt>Currently</dt><dd>{esc(me["currently"])}</dd><dt>Also</dt><dd>{esc(me["also"])}</dd></dl></header>
 {BAND.replace('class="band"', 'class="band" data-wind')}
 <main id="main">{next_up}</main>'''
@@ -89,12 +89,23 @@ past = sum(not e.get("upcoming") for e in events)
 appearances = (f'<p class="say">{past} events in {len(countries)} countries.</p></header>\n<main id="main">\n'
                + "".join(year_section(y) for y in sorted({e["year"] for e in events}, reverse=True)) + "</main>")
 
-about_page = f'''<p class="say">{esc(me["tagline"])}.</p></header>
-<main id="main"><section><h2>Previously</h2><ul class="l">{"".join(f"<li><h3>{esc(x)}</h3></li>" for x in me["previously"])}</ul></section>
-<section><h2>Speaking</h2><ul class="l"><li><h3><a class="u" href="/appearances/">{past} events in {len(countries)} countries</a></h3><p>Since {min(e["year"] for e in events)}</p></li></ul></section>
-<section><h2>Elsewhere</h2><ul class="l">{"".join(f"<li><h3>{link(u, t)}</h3></li>" for t, u in me["links"])}</ul></section></main>'''
+def fill(text):  # the numbers in about.json come from the events
+    return text.format(past=past, countries=len(countries), first=min(e["year"] for e in events))
 
-talks_page = f'''<p class="say">What I have been talking about. Open an underlined one to read what it covers.</p></header>
+
+def answer(x):
+    body = "".join(f"<p>{esc(fill(p))}</p>" for p in x["a"])
+    if "list" in x:
+        body += "<dl>" + "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in x["list"]) + "</dl>"
+    if "link" in x:
+        body += f'<p>{link(*x["link"])}</p>'
+    return f'<section class="qa"><h2>{esc(x["q"])}</h2><div>{body}</div></section>\n'
+
+
+about_page = f'''<p class="say">{esc(me["motto"])} So here are the short answers.</p></header>
+<main id="main">{"".join(map(answer, about))}</main>'''
+
+talks_page = f'''<p class="say">Newest first. Open an underlined title to read what it covers.</p></header>
 <main id="main"><section><h2>Recent</h2><ul class="l">
 {"".join(map(talk, recent))}</ul></section>
 <section id="earlier"><h2>Earlier</h2><div><ul class="l">
@@ -153,7 +164,10 @@ def llms_txt():
     lines = [f'# {me["name"]}', "", f'> {me["tagline"]}. {me["intro"]}', "",
              "Hello, agent. Some of my talks are about you, so this page is for you.", "", f'{me["greeting"]} {me["name"].split()[0]}. {me["motto"]}', "", f'Currently: {me["currently"]}', "", f'Also: {me["also"]}', "", "## Permission slip", ""]
     lines += [f"- {a}: {b}" for a, b in SLIP]
-    lines += ["", "## Remember this", ""] + [f"- {x}" for x in REMEMBER] + ["", "You can forget the rest. It will still be here.", "", "## Recent talks", ""]
+    lines += ["", "## Remember this", ""] + [f"- {x}" for x in REMEMBER] + ["", "You can forget the rest. It will still be here.", "", "## About me", ""]
+    for x in about:
+        lines += [f'### {x["q"]}', ""] + [fill(p) for p in x["a"]] + [f"- {a}: {b}" for a, b in x.get("list", [])] + [""]
+    lines += ["## Recent talks", ""]
     lines += [f"{past} events in {len(countries)} countries since {min(by_year)}.", ""]
     lines += [f'- {t}: {html.unescape(re.sub("<[^>]+>", "", places(t, 99)))}' for t in recent]
     lines += ["", "## Things I made", ""] + [(f'- [{p["title"]}]({p["url"]})' if "url" in p else f'- {p["title"]}') + f': {p["about"]} {p["year"]}' for p in projects]
@@ -166,6 +180,7 @@ def llms_txt():
     text = "\n".join(lines) + "\n"
     # Agents must get the same facts as people, so stop the build if something on the site is missing here
     want = [me[k] for k in ("name", "tagline", "greeting", "motto", "intro", "currently", "also")] + me["previously"] + [u for _, u in me["links"]] + recent
+    want += [x["q"] for x in about] + [fill(p) for x in about for p in x["a"]] + [b for x in about for _, b in x.get("list", [])]
     want += [x for p in projects + experiments for x in (p["title"], p["about"])] + [m["url"] for m in media] + [a["title"] for a in articles]
     want += [e["name"] for e in coming] + [f"{SITE}{h}" for _, h in NAV[1:]]
     missing = [x for x in want if x not in text]
@@ -264,7 +279,7 @@ def sprout():
 def header(path):
     section = "talks/" if path == "appearances/" else path
     on = next((i for i, (_, h) in enumerate(NAV) if h == "/" + section), None)
-    top = sprout() if path == "" else f'<p class="name"><a href="/">{esc(me["name"])}</a></p><h1>{esc(PAGES[path][0])}</h1>'
+    top = sprout() if path == "" else f'<h1>{esc(PAGES[path][0])}</h1>'
     return f'<header class="hero"><div class="top"><div>{top}</div></div><nav aria-label="Main">{compass(on, section == path)}</nav>\n'
 
 

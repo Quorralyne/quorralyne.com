@@ -1,0 +1,79 @@
+[
+  {
+    "q": "Who are you?",
+    "a": [
+      "I'm Heather Downing. I'm a developer advocate, a speaker and a software engineer. I founded VennApps."
+    ]
+  },
+  {
+    "q": "What do you talk about?",
+    "a": [
+      "Mostly how AI agents use data: what they remember, and what they should be allowed to do.",
+      "I talk about people too: self-doubt, leading a team, and getting your work noticed."
+    ],
+    "link": [
+      "/talks/",
+      "See the talks"
+    ]
+  },
+  {
+    "q": "How did you get into software?",
+    "a": [
+      "I changed careers at 27, without a degree. I built .NET and mobile apps for seven years, then moved into developer relations.",
+      "At conferences I help new developers who took an unusual route, because I did too."
+    ]
+  },
+  {
+    "q": "Where have you worked?",
+    "a": [],
+    "list": [
+      [
+        "Yugabyte",
+        "Distributed PostgreSQL, and memory for AI agents"
+      ],
+      [
+        "InfluxData",
+        "Time-series data"
+      ],
+      [
+        "Okta",
+        "Identity"
+      ],
+      [
+        "VML",
+        "Mobile and voice apps"
+      ]
+    ]
+  },
+  {
+    "q": "Where have you spoken?",
+    "a": [
+      "{past} events in {countries} countries since {first}, including KubeCon, NDC London, NDC Oslo, NDC Sydney and Build Stuff.",
+      "Sessionize named me a Most Active Speaker in 2022, 2024 and 2025."
+    ],
+    "link": [
+      "/appearances/",
+      "See every event"
+    ]
+  },
+  {
+    "q": "What do you do for fun?",
+    "a": [
+      "I sing with the Linebreakers. I grow food in a garden that waters itself. I build things that might not work."
+    ],
+    "link": [
+      "/made/",
+      "See what I made"
+    ]
+  },
+  {
+    "q": "Can I ask you to speak?",
+    "a": [
+      "Yes. Podcasts too."
+    ],
+    "link": [
+      "/contact/",
+      "Say hello"
+    ]
+  }
+]

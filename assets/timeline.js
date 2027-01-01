@@ -21,20 +21,20 @@ let at=Math.max(0,EVENTS.findIndex(e=>e.t.includes('Trench Coat'))),W=0,H,b,px=n
 function setup(){W=svg.clientWidth;if(!W)return;H=svg.clientHeight;b=H-32;const small=W<500;
 T.forEach(o=>{o.x=(o.t-FIRST)/SPAN*W+2;o.w=(small?1.5:2.3)*(.75+.6*n(o.i+90));o.lean=(n(o.i+200)-.5)*(small?34:60);o.tall=b*(.28+.5*n(o.i)**1.3)});
 svg.innerHTML=T.map(o=>`<path fill="url(#g${id}${ORDER[(o.e.y-FIRST)%ORDER.length]})"/>`).join('')+`<defs>${Object.entries(STONE).map(([k,c])=>`<pattern id="g${id}${k}" width="110" height="110" patternUnits="userSpaceOnUse"><rect width="110" height="110" fill="${c}"/><image href="${BASE}${k==='brass'?'brush':'cut'}.webp" width="110" height="110" style="mix-blend-mode:${k==='brass'?'soft-light':'overlay'}"/></pattern>`).join('')}</defs><rect class="sill" x="${-3*W}" y="${b}" width="${7*W}" height="5" fill="url(#g${id}brass)"/>`+[...Array(LAST-FIRST+1)].map((_,i)=>small&&(i%2||W<300&&i===LAST-FIRST-2)?'':`<text x="${Math.min(i/SPAN*W,W)}" y="${H-4}"${i===LAST-FIRST?' text-anchor="end"':''}>${FIRST+i}</text>`).join('');
-T.forEach((o,i)=>o.el=svg.children[i]);
+T.forEach((o,i)=>o.el=svg.children[i]);svg.insertAdjacentHTML('beforeend','<circle class="tip" r="9"/>');const tip=svg.lastChild;band.tip=o=>{tip.setAttribute('cx',o[0]);tip.setAttribute('cy',o[1]);tip.style.opacity=o[2]>b*.5?'':0};
 const top=band.getBoundingClientRect().top,ch=svg.getBoundingClientRect().top-top+b;cv.style.height=ch+'px';chalk(cv,band.clientWidth,ch)}
 // A slow breeze that travels left to right. Tall blades move a few pixels, short ones barely.
-const breeze=(o,s)=>(Math.sin(s*.75-o.x*.007)+.45*Math.sin(s*1.35-o.x*.013+o.i))*(.65+.35*Math.sin(s*.19-o.x*.003))*o.h/b*3.4;
+const breeze=(o,s)=>(Math.sin(s*.75-o.x*.007)+.45*Math.sin(s*1.35-o.x*.013+o.i))*(.65+.35*Math.sin(s*.19-o.x*.003))*o.h/b*6;
 // A press on the name sends one stronger gust across, left to right
 const blow=(o,now)=>{const s=(now-gust)/1000-o.x/W*.9-n(o.i+7)*.12;return s<0||s>2.2?0:Math.sin(Math.min(1,s/.45)*Math.PI/2)*Math.exp(-s*1.7)*Math.cos(s*3.2)*o.h/b*44};
 function step(now){if(calm&&px===null&&now-drawn<30&&now-gust>3400){raf=requestAnimationFrame(step);return}drawn=now;let busy=false;const age=born?now-born:0;T.forEach((o,i)=>{const grown=still||age>o.x/W*900+n(i+50)*700;if(!grown){busy=true}
 const on=i===at,d=px===null?1e3:o.x-px,th=!grown?0:on?b*.95:o.tall,tl=!grown?0:on?o.lean*.35:o.lean+Math.sign(d)*26*Math.exp(-d*d/2600),k=still?1:age<3400?.045:.14;
 o.h+=(th-o.h)*k;o.l+=(tl-o.l)*k;if(Math.abs(th-o.h)+Math.abs(tl-o.l)>.3)busy=true;
 const{x,h}=o,l=o.l+(windy?breeze(o,now/1000)*Math.min(1,age/5000)+blow(o,now):0),w=o.w*(on?1.9:1)*Math.min(1,.35+h/o.tall*.65),tx=(x+l).toFixed(1),ty=(b-h).toFixed(1);
-o.el.setAttribute('d',`M${x-w} ${b}C${x-w} ${b-h*.5} ${x-w*.7+l*.25} ${b-h*.82} ${tx} ${ty}C${x+w*.9+l*.3} ${b-h*.78} ${x+w} ${b-h*.48} ${x+w} ${b}Z`)});calm=!busy;raf=busy||windy&&inView?requestAnimationFrame(step):0}
+o.el.setAttribute('d',`M${x-w} ${b}C${x-w} ${b-h*.5} ${x-w*.7+l*.25} ${b-h*.82} ${tx} ${ty}C${x+w*.9+l*.3} ${b-h*.78} ${x+w} ${b-h*.48} ${x+w} ${b}Z`);if(on)band.tip([tx,ty,h])});calm=!busy;raf=busy||windy&&inView?requestAnimationFrame(step):0}
 const go=()=>{if(!raf&&W&&born)raf=requestAnimationFrame(step)};
 function tell(){const e=T[at].e;a.textContent=e.t||e.n;c.textContent=[e.t?e.n:'',e.p,e.m?MONTHS[e.m]+' '+e.y:e.y+', date TBD'].filter(Boolean).join(', ')}
-const mv=ev=>{px=ev.clientX-svg.getBoundingClientRect().left;let m=0;T.forEach((o,i)=>{if(Math.abs(o.x-px)<Math.abs(T[m].x-px))m=i});if(m!==at){at=m;tell()}go()};
+const mv=ev=>{band.classList.add('touched');px=ev.clientX-svg.getBoundingClientRect().left;let m=0;T.forEach((o,i)=>{if(Math.abs(o.x-px)<Math.abs(T[m].x-px))m=i});if(m!==at){at=m;tell()}go()};
 svg.onpointermove=svg.onpointerdown=mv;svg.onpointerleave=()=>{px=null;go()};tell();
 new ResizeObserver(()=>{if(svg.clientWidth!==W||svg.clientHeight!==H){setup();go()}}).observe(svg);
 // The chalk grows as soon as the band appears, the blades once most of it is in view
@@ -44,6 +44,7 @@ if(windy)new IntersectionObserver(es=>{inView=es.at(-1).isIntersecting;go()}).ob
 seenAt(.05,()=>band.classList.add('grown'));seenAt(.55,()=>{born=performance.now();go()})});
 // Hold the name on the home page: grass grows behind it, and stays a moment after you let go
 document.querySelectorAll('.hey button').forEach(k=>{let off;const up=()=>{clearTimeout(off);k.classList.add('up');dispatchEvent(new Event('gust'))},down=()=>{clearTimeout(off);off=setTimeout(()=>k.classList.remove('up'),1500)};
-if(!still)setTimeout(()=>{if(!k.classList.contains('up')){k.classList.add('up');down()}},700);
-k.onpointerdown=up;k.onpointerup=k.onpointerleave=k.onpointercancel=down;k.oncontextmenu=e=>e.preventDefault();k.onclick=e=>{if(!e.detail){up();down()}}});
+// Until someone presses it, the grass stretches now and then to say it can be touched
+let met=false;const hello=()=>{if(met||document.hidden)return;if(!k.classList.contains('up')){k.classList.add('up');down()}};if(!still){setTimeout(hello,700);setInterval(hello,7000)}
+k.onpointerdown=()=>{met=true;up()};k.onpointerup=k.onpointerleave=k.onpointercancel=down;k.oncontextmenu=e=>e.preventDefault();k.onclick=e=>{if(!e.detail){met=true;up();down()}}});
 }
