@@ -6,6 +6,13 @@
     ]
   },
   {
+    "q": "What ties it all together?",
+    "a": [
+      "I've worked on mobile apps, voice, identity, databases and now AI agents, which sounds like a lot of different jobs. I think it's really the same one. Something new shows up, people feel dumb for not getting it, and I try to make it simple enough that they can use it and get on with their lives.",
+      "Nobody is born knowing this stuff. I certainly wasn't."
+    ]
+  },
+  {
     "q": "What do you talk about?",
     "a": [
       "These days it's mostly AI agents: what they remember, what they share, and what the heck they're allowed to touch. Giving them broad permissions is like giving a toddler car keys.",
@@ -65,9 +72,9 @@
     ]
   },
   {
-    "q": "Can I ask you to speak?",
+    "q": "What can I ask you for?",
     "a": [
-      "Yes, please do. I'm happy to do podcasts too."
+      "I can explain something complicated to a room, build the demo that goes with it, and tell you where people are going to get stuck. You can ask me to speak, and I'm happy to do podcasts too."
     ],
     "link": [
       "/contact/",

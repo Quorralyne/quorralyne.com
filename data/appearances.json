@@ -34,6 +34,18 @@
     "year": "2026",
     "events": [
       {
+        "name": "QCon San Francisco",
+        "details": [
+          "San Francisco, USA",
+          "Nov 2026"
+        ],
+        "talks": [
+          "Your Agents Have Amnesia: Lessons from Building a Memory Layer for Multi-Agent Systems"
+        ],
+        "month": 11,
+        "source": "manual"
+      },
+      {
         "name": "Momentum",
         "details": [
           "Cincinnati, USA",
@@ -286,7 +298,9 @@
           "Copenhagen, Denmark",
           "Aug 2024"
         ],
-        "talks": [],
+        "talks": [
+          "Mobile App Architecture: How to Conquer the Giant!"
+        ],
         "month": 8,
         "source": "sessionize"
       },
@@ -344,6 +358,30 @@
         "talks": [],
         "month": 11,
         "source": "sessionize"
+      },
+      {
+        "name": "NDC Porto",
+        "details": [
+          "Porto, Portugal",
+          "Oct 2023"
+        ],
+        "talks": [
+          "Imposter Syndrome: Overcoming Self-Doubt in Success"
+        ],
+        "month": 10,
+        "source": "manual"
+      },
+      {
+        "name": "DDD Perth",
+        "details": [
+          "Perth, Australia",
+          "October 7, 2023"
+        ],
+        "talks": [
+          "The Visible Developer: Why You Shouldn't Blend In"
+        ],
+        "month": 10,
+        "source": "manual"
       },
       {
         "name": "Denver Dev Day",

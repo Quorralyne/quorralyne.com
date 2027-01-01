@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Watch a talk",
+    "about": "AI Agents Need Permission Slips is the one to watch before you let an agent anywhere near production.",
+    "url": "https://www.youtube.com/watch?v=NI6sTgOlK74"
+  },
+  {
+    "title": "Listen to a conversation",
+    "about": "I talked with .NET Rocks! in front of a live audience about taking control of your career and turning it into the life you want.",
+    "url": "https://www.dotnetrocks.com/details/1800"
+  },
+  {
+    "title": "See something silly",
+    "about": "Em-Oh-Gee is a horse race I built with an AI agent, and I only let myself prompt it in emoji.",
+    "url": "https://github.com/Quorralyne/Em-Oh-Gee-Game-CC"
+  }
+]

@@ -21,6 +21,15 @@ Heather confirmed these events. Her public Sessionize profile lists events from 
 | Postgres Summit US 2026 | 30 September to 2 October 2026 | New York, USA | Agent Memory Is Three Postgres Extensions in a Trench Coat |
 | Momentum 2026 | 15 October 2026 | Cincinnati, Ohio, USA | Imposter Syndrome: Overcoming Self-Doubt in Success |
 
+Heather confirmed these four later, on 1 January 2027:
+
+| Event | Dates | Place | Talk |
+|---|---|---|---|
+| NDC Porto 2023 | October 2023 | Porto, Portugal | Imposter Syndrome: Overcoming Self-Doubt in Success |
+| DDD Perth 2023 | 7 October 2023 | Perth, Australia | The Visible Developer: Why You Shouldn't Blend In |
+| Copenhagen Developers Festival 2024 (CPH DevFest) | August 2024 | Copenhagen, Denmark | Mobile App Architecture: How to Conquer the Giant! |
+| QCon San Francisco 2026 | November 2026 | San Francisco, California, USA | Your Agents Have Amnesia: Lessons from Building a Memory Layer for Multi-Agent Systems |
+
 ## Upcoming, already accepted
 
 | Event | Talk |

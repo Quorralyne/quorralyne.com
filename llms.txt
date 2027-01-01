@@ -26,11 +26,22 @@ Also: Singing with the Linebreakers.
 
 I know you have amnesia, so that's the short version. The rest of it will still be here when you come back.
 
+## Start here
+
+- [Watch a talk](https://www.youtube.com/watch?v=NI6sTgOlK74): AI Agents Need Permission Slips is the one to watch before you let an agent anywhere near production.
+- [Listen to a conversation](https://www.dotnetrocks.com/details/1800): I talked with .NET Rocks! in front of a live audience about taking control of your career and turning it into the life you want.
+- [See something silly](https://github.com/Quorralyne/Em-Oh-Gee-Game-CC): Em-Oh-Gee is a horse race I built with an AI agent, and I only let myself prompt it in emoji.
+
 ## About me
 
 ### Who are you?
 
 I'm Heather Downing. I'm a developer advocate, a speaker and a software engineer, and I founded VennApps. I'm also old enough to have a handle, so some people at conferences just call me Quorralyne. That's totally acceptable.
+
+### What ties it all together?
+
+I've worked on mobile apps, voice, identity, databases and now AI agents, which sounds like a lot of different jobs. I think it's really the same one. Something new shows up, people feel dumb for not getting it, and I try to make it simple enough that they can use it and get on with their lives.
+Nobody is born knowing this stuff. I certainly wasn't.
 
 ### What do you talk about?
 
@@ -50,23 +61,23 @@ I changed careers at 27, and I don't have a degree. I built .NET and mobile apps
 
 ### Where have you spoken?
 
-I've spoken at 94 events in 18 countries since 2017. Some of the ones you might know are KubeCon, NDC London, NDC Oslo, NDC Sydney and Build Stuff. Sessionize named me a Most Active Speaker in 2022, 2024 and 2025.
+I've spoken at 97 events in 18 countries since 2017. Some of the ones you might know are KubeCon, NDC London, NDC Oslo, NDC Sydney and Build Stuff. Sessionize named me a Most Active Speaker in 2022, 2024 and 2025.
 
 ### What do you do for fun?
 
 I sing in a band called the Linebreakers. I also have a garden with about 60 soil sensors in it, because apparently I can't just water the plants like a normal person.
 
-### Can I ask you to speak?
+### What can I ask you for?
 
-Yes, please do. I'm happy to do podcasts too.
+I can explain something complicated to a room, build the demo that goes with it, and tell you where people are going to get stuck. You can ask me to speak, and I'm happy to do podcasts too.
 
 ## Recent talks
 
-94 events in 18 countries since 2017.
+97 events in 18 countries since 2017.
 
 - What a Database Team Discovers Building an MCP Server: Next: NDC London 2027, MCP Dev Summit Mumbai 2026
-- Your Agents Have Amnesia: Lessons from Building a Memory Layer for Multi-Agent Systems: Next: IglooConf 2027
-- Imposter Syndrome: Overcoming Self-Doubt in Success: Momentum 2026, DEVintersection 2025, Techorama Netherlands 2018, Techorama Belgium 2018, DevSum 2018, CodeMash 2018, Prairie.Code() 2017, NDC Sydney 2017, NDC Oslo 2017, Prairie Dev Con 2017, Indy.Code() 2017
+- Your Agents Have Amnesia: Lessons from Building a Memory Layer for Multi-Agent Systems: Next: IglooConf 2027, QCon San Francisco 2026
+- Imposter Syndrome: Overcoming Self-Doubt in Success: Momentum 2026, DEVintersection 2025, NDC Porto 2023, Techorama Netherlands 2018, Techorama Belgium 2018, DevSum 2018, CodeMash 2018, Prairie.Code() 2017, NDC Sydney 2017, NDC Oslo 2017, Prairie Dev Con 2017, Indy.Code() 2017
 - Agent Memory Is Three Postgres Extensions in a Trench Coat: Postgres Summit US 2026
 - Agent Memory Is a Solved Problem. Agent Learning Is Not.: AI Engineer World's Fair 2026
 - Building AI Feedback Loops in .NET with MCP: CommunityDays KC 2026
@@ -88,10 +99,17 @@ Some of these aren't finished, and some of them won't work. I'm putting them her
 
 - Garden robot: I want to build a small robot that helps people who can't bend down to their garden anymore. It's only an idea so far, and first I have to teach a tiny camera to see in the shade. 2027
 
+## Recorded talks
+
+- [Agent Memory Is Solved. Agent Learning Isn't.](https://ai.engineer/talks/9_oy4owGtPI-agent-memory-is-solved-agent-learning-isnt): I wrote this one and presented the demo, with Karthik Ranganathan. AI Engineer World's Fair, 2026
+- [AI Agents Need Permission Slips](https://www.youtube.com/watch?v=NI6sTgOlK74): NDC London, 2026
+
 ## Interviews
 
+- [Pomerium Live](https://www.nickyt.co/videos/how-people-ai-vol-2-multiple-guests): How People AI, Vol. 2, 2026
 - [.Net Rocks!](https://www.dotnetrocks.com/details/1800): Episode 1800: Heather Downing Live from NDC London!, 2022
 - [Azure & DevOps Podcast](https://azuredevops.libsyn.com/website/heather-downing-retooling-for-the-future-episode-190): Episode 190: Retooling for the Future, 2022
+- [Startup Hustle](https://www.startuphustlepodcast.com/videos/global-tech/): Global Tech, 2020
 - [Azure & DevOps Podcast](https://azuredevops.libsyn.com/heather-downing-on-net-5-and-other-things-episode-90): Episode 90: Heather Downing on .NET 5 and Other Things, 2020
 - [The 6 Figure Developer](https://dev.to/6figuredev/episode-078--thought-leadership-with-heather-downing): Episode 078: Thought Leadership, 2019
 - [.Net Rocks!](https://www.dotnetrocks.com/?show=1524): Episode 1524: Voice Programming, 2018
@@ -101,6 +119,7 @@ Some of these aren't finished, and some of them won't work. I'm putting them her
 - [DEVOXX Belgium](https://www.youtube.com/watch?v=4EYOfMwZ8Mk): Interviewed about developer confidence and learning issues, 2017
 - [Developer On Fire](http://developeronfire.com/podcast/episode-185-heather-downing-finding-the-joy): Episode 185: Finding The Joy, 2016
 - [.Net Rocks!](https://www.dotnetrocks.com/?show=1123): Episode 1123: Being a Modern Mobile Developer, 2015
+- [A Geek Leader](https://www.ageekleader.com/agl-094-beating-imposter-syndrome-with-heather-downing/): Episode 094: Beating Imposter Syndrome
 
 ## Writing
 
@@ -118,10 +137,10 @@ Each blade is an event. The humans get to see it blow in the wind, so I'm sorry 
 2020 |/|
 2021 /|\
 2022 |\|/|)
-2023 \|/|
+2023 \|/|)|
 2024 |/|)|\(
 2025 |/|\|/|)
-2026 /|\|/|)|\(
+2026 /|\|/|)|\(|
 2027 |\
 ```
 

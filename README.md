@@ -15,6 +15,7 @@ An event needs `name`, `details` (place, then date), `talks`, `month` (0 if not 
 - `llms.txt` is the same site for AI agents. Never edit it by hand: `build.py` writes it from the same data, and the build stops if a fact on the site is missing from it. When you add a new kind of content, add it to `llms_txt()` too.
 - The questions and answers on About are in `data/about.json`. `{past}`, `{countries}` and `{first}` are filled in from the events.
 - Voice: write in Heather's first person. Use whole sentences, contractions and plain words, and say why. Avoid clipped fragments and slogans. Heather's own talk descriptions are the best sample to match.
+- `data/start.json` is the short list on Home. `data/videos.json` is the recorded talks on Media.
 - To add to Made, edit `data/projects.json` or `data/experiments.json`. A project can leave out `url`.
 - Look: `assets/style.css`. The compass menu is drawn by `build.py`. The grass timeline is `assets/timeline.js`, with its data in `assets/events.js` (written by `build.py`). The stone, brass and chalk are made with code and are not photos.
 - Fonts: Hedvig Letters Serif and Sans, self-hosted, SIL Open Font License.

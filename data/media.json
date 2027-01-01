@@ -1,5 +1,11 @@
 [
   {
+    "outlet": "Pomerium Live",
+    "kind": "Panel (2026)",
+    "description": "How People AI, Vol. 2",
+    "url": "https://www.nickyt.co/videos/how-people-ai-vol-2-multiple-guests"
+  },
+  {
     "outlet": ".Net Rocks!",
     "kind": "Podcast Interview (2022)",
     "description": "Episode 1800: Heather Downing Live from NDC London!",
@@ -10,6 +16,12 @@
     "kind": "Podcast Interview (2022)",
     "description": "Episode 190: Heather Downing, Retooling for the Future",
     "url": "https://azuredevops.libsyn.com/website/heather-downing-retooling-for-the-future-episode-190"
+  },
+  {
+    "outlet": "Startup Hustle",
+    "kind": "Podcast Interview (2020)",
+    "description": "Global Tech",
+    "url": "https://www.startuphustlepodcast.com/videos/global-tech/"
   },
   {
     "outlet": "Azure & DevOps Podcast",
@@ -71,5 +83,11 @@
     "description": "Episode 1123: Being a Modern Mobile Developer with Heather Downing",
     "url": "https://www.dotnetrocks.com/?show=1123",
     "image": "media-d344b43f.jpg"
+  },
+  {
+    "outlet": "A Geek Leader",
+    "kind": "Podcast Interview",
+    "description": "Episode 094: Beating Imposter Syndrome with Heather Downing",
+    "url": "https://www.ageekleader.com/agl-094-beating-imposter-syndrome-with-heather-downing/"
   }
 ]

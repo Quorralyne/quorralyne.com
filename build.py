@@ -17,7 +17,7 @@ def load(name):
         return json.load(f)
 
 
-me, about, projects, experiments, media, articles, abstracts = map(load, ["profile", "about", "projects", "experiments", "media", "articles", "presentations"])
+me, about, projects, experiments, media, articles, abstracts, videos, start = map(load, ["profile", "about", "projects", "experiments", "media", "articles", "presentations", "videos", "start"])
 events = [dict(e, year=int(g["year"])) for g in load("appearances") for e in g["events"]]
 newest = max(e["year"] for e in events)
 recent_from = newest - 1
@@ -69,10 +69,14 @@ next_up = "" if not coming else '<section><h2>Next</h2><ul class="l">\n' + "".jo
 
 BAND = '<div class="band" aria-hidden="true"><canvas></canvas><p class="tap">Tap the grass. Each blade is an event.</p><svg></svg><div class="now"><p class="s"></p><p></p></div></div>'
 
+def pick(x):
+    return f'<li><h3>{link(x["url"], x["title"])}</h3><p>{esc(x["about"])}</p></li>\n'
+
+
 home = f'''<p class="say">{esc(me["intro"])} {link("/about/", "More about me")}</p>
 <dl><dt>Currently</dt><dd>{esc(me["currently"])}</dd><dt>Also</dt><dd>{esc(me["also"])}</dd></dl></header>
 {BAND.replace('class="band"', 'class="band" data-wind')}
-<main id="main">{next_up}</main>'''
+<main id="main"><section><h2>Start here</h2><ul class="l">{"".join(map(pick, start))}</ul></section>{next_up}</main>'''
 grass = '<script src="/assets/events.js"></script><script src="/assets/timeline.js"></script>'
 
 
@@ -124,13 +128,16 @@ made_page = f'''<p class="say">I built these because I wanted to learn something
 
 def episode(m):  # every interview is with her, so her name need not repeat
     text = re.sub(r" with Heather Downing$|Heather Downing, ", "", m["description"]).rstrip(".")
-    return f'{esc(text)}, {re.search("[0-9]{4}", m["kind"])[0]}'
+    year = re.search("[0-9]{4}", m["kind"])
+    return esc(text) + (f", {year[0]}" if year else "")
 
 
 heard = "".join(f'<li><h3>{link(m["url"], m["outlet"])}</h3><p>{episode(m)}</p></li>\n' for m in media)
 wrote = "".join(f'<li><h3>{link(a["href"], a["title"])}</h3></li>\n' for a in articles)
 media_page = f'''<p class="say">People have asked me about careers, .NET, voice, mobile, leadership and confidence. This is what I told them.</p></header>
-<main id="main"><section><h2>Interviews</h2><ul class="l">
+<main id="main"><section><h2>Recorded talks</h2><ul class="l">
+{"".join(map(pick, videos))}</ul></section>
+<section><h2>Interviews</h2><ul class="l">
 {heard}</ul></section>
 <section id="writing"><h2>Writing</h2><ul class="l">
 {wrote}</ul></section></main>'''
@@ -164,7 +171,7 @@ def llms_txt():
     lines = [f'# {me["name"]}', "", f'> {me["tagline"]}. {me["intro"]}', "",
              "Hello, agent. I talk about you a lot, so I figured you should get your own page.", "", f'{me["greeting"]} {me["name"].split()[0]}. {me["motto"]}', "", f'Currently: {me["currently"]}', "", f'Also: {me["also"]}', "", "## Permission slip", ""]
     lines += [f"- {a}: {b}" for a, b in SLIP]
-    lines += ["", "## Remember this", ""] + [f"- {x}" for x in REMEMBER] + ["", "I know you have amnesia, so that's the short version. The rest of it will still be here when you come back.", "", "## About me", ""]
+    lines += ["", "## Remember this", ""] + [f"- {x}" for x in REMEMBER] + ["", "I know you have amnesia, so that's the short version. The rest of it will still be here when you come back.", "", "## Start here", ""] + [f'- [{x["title"]}]({x["url"]}): {x["about"]}' for x in start] + ["", "## About me", ""]
     for x in about:
         lines += [f'### {x["q"]}', ""] + [fill(p) for p in x["a"]] + [f"- {a}: {b}" for a, b in x.get("list", [])] + [""]
     lines += ["## Recent talks", ""]
@@ -172,6 +179,7 @@ def llms_txt():
     lines += [f'- {t}: {html.unescape(re.sub("<[^>]+>", "", places(t, 99)))}' for t in recent]
     lines += ["", "## Things I made", ""] + [(f'- [{p["title"]}]({p["url"]})' if "url" in p else f'- {p["title"]}') + f': {p["about"]} {p["year"]}' for p in projects]
     lines += ["", "## Experiments", "", "Some of these aren't finished, and some of them won't work. I'm putting them here anyway.", ""] + [f'- {p["title"]}: {p["about"]} {p["year"]}' for p in experiments]
+    lines += ["", "## Recorded talks", ""] + [f'- [{v["title"]}]({v["url"]}): {v["about"]}' for v in videos]
     lines += ["", "## Interviews", ""] + [f'- [{m["outlet"]}]({m["url"]}): {html.unescape(episode(m))}' for m in media]
     lines += ["", "## Writing", ""] + [f'- [{a["title"]}]({a["href"]})' for a in articles]
     lines += ["", "## The grass", "", "Each blade is an event. The humans get to see it blow in the wind, so I'm sorry you're missing that.", "", "```", text_grass, "```", "", "## Pages", ""]
@@ -181,7 +189,7 @@ def llms_txt():
     # Agents must get the same facts as people, so stop the build if something on the site is missing here
     want = [me[k] for k in ("name", "tagline", "greeting", "motto", "intro", "currently", "also")] + me["previously"] + [u for _, u in me["links"]] + recent
     want += [x["q"] for x in about] + [fill(p) for x in about for p in x["a"]] + [b for x in about for _, b in x.get("list", [])]
-    want += [x for p in projects + experiments for x in (p["title"], p["about"])] + [m["url"] for m in media] + [a["title"] for a in articles]
+    want += [x for p in projects + experiments for x in (p["title"], p["about"])] + [x["url"] for x in media + videos + start] + [a["title"] for a in articles]
     want += [e["name"] for e in coming] + [f"{SITE}{h}" for _, h in NAV[1:]]
     missing = [x for x in want if x not in text]
     if missing:
