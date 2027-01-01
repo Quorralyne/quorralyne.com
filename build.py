@@ -231,14 +231,14 @@ def compass(on, exact):
     keys = clips = ""
     for i, (name, href) in enumerate(NAV):  # a stone key for each word; the current one is pressed in
         if i:
-            d, r = WORDS[i - 1], 343
+            d, r = WORDS[i - 1], 341
             shape = f"M{at(292, d - 6.2)}L{at(379, d - 6.8)}A379 379 0 0 1 {at(379, d + 6.8)}L{at(292, d + 6.2)}A292 292 0 0 0 {at(292, d - 6.2)}Z"
             origin, reach = at(336, d), 9
             corners = [tuple(map(float, at(q, d + e).split())) for q, e in [(292, -6.2), (292, 6.2), (379, -6.8), (379, 0), (379, 6.8)]]
             box = min(x for x, _ in corners) - 8, min(y for _, y in corners) - 8, max(x for x, _ in corners) + 8, max(y for _, y in corners) + 8
             specks = [at(300 + n * 13, d + (6 if n % 2 else -6)) for n in range(6)]
         else:  # the hub
-            d, r, origin, reach = 37, 112, at(0, 0), 25
+            d, r, origin, reach = 27, 118, at(0, 0), 25
             shape = f"M{at(150, -5)}A150 150 0 0 1 {at(150, 71.5)}L412 -12Z"  # only the part on the page
             box = (250, -20, 420, 98)
             specks = [at(147, 8 + n * 10) for n in range(6)]

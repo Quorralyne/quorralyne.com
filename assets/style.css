@@ -13,7 +13,7 @@ ul,ol{list-style:none;padding:0}h1,h2,h3,.s{font-family:HS,serif;font-weight:400
 .hero{padding-top:clamp(36px,8vh,84px)}.top{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}body{position:relative}nav{position:absolute;top:0;right:0;width:400px;aspect-ratio:400/342;overflow:hidden}nav svg{display:block;width:100%;height:100%;pointer-events:none}
 .key{pointer-events:all;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
 /* The words glow under a finger, a pointer or the keyboard */
-.word text{font:19px HN,sans-serif;text-anchor:middle;stroke:none;fill:#f6f1e4}.word .glow{fill:#ffcf6b;opacity:.55;transition:opacity .25s}.on .word text:last-child{fill:#fff8e2}.key:is(.on,.down,:hover,:active,:focus-visible) .glow{opacity:1}.key:focus-visible .stone>path{stroke:#f0d98f;stroke-width:3}.on .glow{animation:flare .7s}
+.word text{font:15px HN,sans-serif;text-anchor:middle;stroke:none;fill:#f6f1e4}.word .glow{fill:#ffcf6b;opacity:.55;transition:opacity .25s}.on .word text:last-child{fill:#fff8e2}.key:is(.on,.down,:hover,:active,:focus-visible) .glow{opacity:1}.key:focus-visible .stone>path{stroke:#f0d98f;stroke-width:3}.on .glow{animation:flare .7s}
 @keyframes flare{0%{opacity:.3}35%{opacity:1;stroke-width:6px}}.on .word .glow{stroke:#ffcf6b;stroke-width:2.6px}
 /* Stone keys: raised until pressed */
 .key{touch-action:manipulation}.stone{transition:transform .07s ease-out}.red,.in,.dust{opacity:0}.hi{fill:#fff;opacity:.3}.lo{fill:#000;opacity:.42}.in{fill:#000}
@@ -49,6 +49,6 @@ section>h2{padding-right:14px}pre{margin:0;font:15px/1.6 ui-monospace,Menlo,Cons
 footer{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-top:64px;padding-bottom:64px}footer ul{display:flex;flex-wrap:wrap;gap:6px 20px}
 @media(max-width:1060px){nav{width:360px}.hero .say,.hero dl{max-width:430px}}
 @media(max-width:860px){nav{width:min(400px,100%)}.hero{min-height:0;padding-top:150px}}
-@media(max-width:740px){.hey svg{transform:scaleY(.66);transform-origin:bottom}.hey button:not(.up) path{transform:scale(.8)}nav{width:min(340px,88%)}.hero{padding-top:min(292px,76vw)}.hero .say,.hero dl{max-width:none}}
+@media(max-width:740px){.hey svg{transform:scaleY(.66);transform-origin:bottom}.hey button:not(.up) path{transform:scale(.8)}nav{width:min(380px,96%)}.hero{padding-top:min(330px,83vw)}.hero .say,.hero dl{max-width:none}}
 @media(max-width:600px){footer a,.more a{padding:10px 0;margin:-6px 0}.ix li{grid-template-columns:minmax(0,1fr) minmax(0,auto);column-gap:14px}.ix span:last-child{max-width:9.5em}dl{grid-template-columns:92px 1fr}.band svg{height:250px}section{grid-template-columns:1fr;padding-top:40px}section>*+*{border:0;padding-top:12px}.now{min-height:5.8em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
