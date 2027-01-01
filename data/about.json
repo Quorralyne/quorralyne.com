@@ -2,7 +2,8 @@
   {
     "q": "Who are you?",
     "a": [
-      "I decide what gets built, and I build it. I help organize KCDC, and I'm a Microsoft MVP."
+      "My superpower is listening. Bring me in early, and what we talk about is what gets built.",
+      "I help organize KCDC, and I'm a Microsoft MVP."
     ]
   },
   {
@@ -27,7 +28,7 @@
     "list": [
       [
         "Yugabyte",
-        "Distributed Postgres, then memory for AI agents. I was also our ambassador to the Agentic AI Foundation (AAIF)."
+        "I helped shape their agent memory from the start, and pushed for them to join the Agentic AI Foundation."
       ],
       [
         "InfluxData",
@@ -39,7 +40,7 @@
       ],
       [
         "VML",
-        "Mobile and voice apps"
+        "Director of Technology for mobility and innovation"
       ]
     ]
   },
@@ -70,9 +71,10 @@
     ]
   },
   {
-    "q": "Can I ask you to speak?",
+    "q": "When should I bring you in?",
     "a": [
-      "Yes, please do. I'm happy to do podcasts too."
+      "Before you've decided. I'll listen first.",
+      "I'm happy to speak or do a podcast too."
     ],
     "link": [
       "/contact/",
