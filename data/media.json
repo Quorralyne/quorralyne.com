@@ -1,6 +1,30 @@
 [
   {
     "outlet": ".Net Rocks!",
+    "kind": "Podcast Interview (2022)",
+    "description": "Episode 1800: Heather Downing Live from NDC London!",
+    "url": "https://www.dotnetrocks.com/details/1800"
+  },
+  {
+    "outlet": "Azure & DevOps Podcast",
+    "kind": "Podcast Interview (2022)",
+    "description": "Episode 190: Heather Downing, Retooling for the Future",
+    "url": "https://azuredevops.libsyn.com/website/heather-downing-retooling-for-the-future-episode-190"
+  },
+  {
+    "outlet": "Azure & DevOps Podcast",
+    "kind": "Podcast Interview (2020)",
+    "description": "Episode 90: Heather Downing on .NET 5 and Other Things",
+    "url": "https://azuredevops.libsyn.com/heather-downing-on-net-5-and-other-things-episode-90"
+  },
+  {
+    "outlet": "The 6 Figure Developer",
+    "kind": "Podcast Interview (2019)",
+    "description": "Episode 078: Thought Leadership with Heather Downing",
+    "url": "https://dev.to/6figuredev/episode-078--thought-leadership-with-heather-downing"
+  },
+  {
+    "outlet": ".Net Rocks!",
     "kind": "Podcast Interview (2018)",
     "description": "Episode 1524: Voice Programming with Heather Downing",
     "url": "https://www.dotnetrocks.com/?show=1524",

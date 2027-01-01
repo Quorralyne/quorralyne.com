@@ -90,6 +90,10 @@ Some of these aren't finished, and some of them won't work. I'm putting them her
 
 ## Interviews
 
+- [.Net Rocks!](https://www.dotnetrocks.com/details/1800): Episode 1800: Heather Downing Live from NDC London!, 2022
+- [Azure & DevOps Podcast](https://azuredevops.libsyn.com/website/heather-downing-retooling-for-the-future-episode-190): Episode 190: Retooling for the Future, 2022
+- [Azure & DevOps Podcast](https://azuredevops.libsyn.com/heather-downing-on-net-5-and-other-things-episode-90): Episode 90: Heather Downing on .NET 5 and Other Things, 2020
+- [The 6 Figure Developer](https://dev.to/6figuredev/episode-078--thought-leadership-with-heather-downing): Episode 078: Thought Leadership, 2019
 - [.Net Rocks!](https://www.dotnetrocks.com/?show=1524): Episode 1524: Voice Programming, 2018
 - [Developer On Fire](http://developeronfire.com/podcast/episode-284-heather-downing-positive-leadership): Episode 284: Positive Leadership, 2017
 - [IT Career Energizer](http://itcareerenergizer.com/e33/): Episode 33: Pride Comes Before A Fall, 2017

@@ -129,7 +129,7 @@ def episode(m):  # every interview is with her, so her name need not repeat
 
 heard = "".join(f'<li><h3>{link(m["url"], m["outlet"])}</h3><p>{episode(m)}</p></li>\n' for m in media)
 wrote = "".join(f'<li><h3>{link(a["href"], a["title"])}</h3></li>\n' for a in articles)
-media_page = f'''<p class="say">People have asked me about voice, mobile, leadership and confidence. This is what I told them.</p></header>
+media_page = f'''<p class="say">People have asked me about careers, .NET, voice, mobile, leadership and confidence. This is what I told them.</p></header>
 <main id="main"><section><h2>Interviews</h2><ul class="l">
 {heard}</ul></section>
 <section id="writing"><h2>Writing</h2><ul class="l">
