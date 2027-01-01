@@ -279,7 +279,7 @@ MOVED = {"bio/": "/about/", "experience/": "/about/", "articles/": "/media/#writ
 
 
 def sprout():
-    """The name on the home page. Grass grows behind it once as a hello, and again while it is held."""
+    """The name on the home page. Chalk grass sways behind it, and a press sends magic and a big wind through. This drawing is the still version; timeline.js brings it to life."""
     blades = ""
     for n in range(34):
         k = (n * 13 % 34) / 34  # an even scatter
@@ -293,7 +293,7 @@ def sprout():
              '<feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 0 -1.9" result="grain"/><feComposite in="rough" in2="grain" operator="in" result="dust"/><feGaussianBlur in="SourceGraphic" stdDeviation=".7"/><feComponentTransfer result="smudge"><feFuncA type="linear" slope=".38"/></feComponentTransfer>'
              '<feMerge><feMergeNode in="smudge"/><feMergeNode in="dust"/></feMerge></filter>')
     first = esc(me["name"].split()[0])
-    return f'<h1 class="hey">{esc(me["greeting"])} <button type="button" aria-description="Press to make the grass grow"><svg viewBox="0 0 150 90" aria-hidden="true"><defs>{chalk}</defs><g filter="url(#chalk)">{blades}</g></svg><span>{first}</span></button>.</h1>'
+    return f'<h1 class="hey">{esc(me["greeting"])} <button type="button" aria-description="Press to make the wind blow"><svg viewBox="0 0 150 90" aria-hidden="true"><defs>{chalk}</defs><g filter="url(#chalk)">{blades}</g></svg><span>{first}</span></button>.</h1>'
 
 
 def header(path):
