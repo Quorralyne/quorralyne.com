@@ -13,14 +13,16 @@ ul,ol{list-style:none;padding:0}h1,h2,h3,.s{font-family:HS,serif;font-weight:400
 .hero{padding-top:clamp(36px,8vh,84px)}.top{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}body{position:relative}nav{position:absolute;top:0;right:0;width:400px;aspect-ratio:400/342;overflow:hidden}nav svg{display:block;width:100%;height:100%;pointer-events:none}
 .key{pointer-events:all;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
 /* The words glow under a finger, a pointer or the keyboard */
-.word text{font:19px HN,sans-serif;text-anchor:middle;stroke:none;fill:#f6f1e4}.word .glow{fill:#ffcf6b;opacity:.55;transition:opacity .25s}.on .word text:last-child{fill:#fff8e2}.key:is(.on,:hover,:active,:focus-visible) .glow{opacity:1}.key:focus-visible .stone>path{stroke:#f0d98f;stroke-width:3}.on .glow{animation:flare 1.3s .7s backwards}
+.word text{font:19px HN,sans-serif;text-anchor:middle;stroke:none;fill:#f6f1e4}.word .glow{fill:#ffcf6b;opacity:.55;transition:opacity .25s}.on .word text:last-child{fill:#fff8e2}.key:is(.on,.down,:hover,:active,:focus-visible) .glow{opacity:1}.key:focus-visible .stone>path{stroke:#f0d98f;stroke-width:3}.on .glow{animation:flare .7s}
 @keyframes flare{0%{opacity:.3}35%{opacity:1;stroke-width:6px}}.on .word .glow{stroke:#ffcf6b;stroke-width:2.6px}
 /* Stone keys: raised until pressed */
-.stone{transition:transform .12s}.red,.in,.dust{opacity:0}.hi{fill:#fff;opacity:.3}.lo{fill:#000;opacity:.42}.in{fill:#000}
-.key:is(.on,:active) .stone{transform:translate(1px,2px) scale(.93)}.key:is(.on,:active) .in{opacity:.75}.key:is(.on,:active) :is(.hi,.lo){opacity:0}.on .red{opacity:1}
-.on .stone{animation:press .75s .25s cubic-bezier(.4,0,.6,1) backwards}.on .in{animation:dark .75s .25s backwards}.on .red{animation:show .35s .8s backwards}.lit{animation:show .5s .95s backwards}.dust{fill:#cfc8b8;stroke:none;animation:dust .8s ease-in}
-@keyframes press{0%{transform:none}12%{transform:translate(-1px,.5px)}24%{transform:translate(1.2px,0) scale(.99)}36%{transform:translate(-.8px,1px) scale(.985)}48%{transform:translate(1px,1px) scale(.975)}82%{transform:translate(1px,3px) scale(.905)}}
-@keyframes dark{0%,40%{opacity:0}}@keyframes show{0%{opacity:0}}@keyframes dust{0%{opacity:0}20%{opacity:.9}100%{opacity:0;transform:translateY(26px)}}
+.key{touch-action:manipulation}.stone{transition:transform .07s ease-out}.red,.in,.dust{opacity:0}.hi{fill:#fff;opacity:.3}.lo{fill:#000;opacity:.42}.in{fill:#000}
+.key:is(.on,.down,:active) .stone{transform:translate(1px,2px) scale(.93)}.key:is(.on,.down,:active) .in{opacity:.75}.key:is(.on,.down,:active) :is(.hi,.lo){opacity:0}.key:is(.on,.down,:active) .red{opacity:1}
+/* The last key lifts as the new one goes down */
+nav:has(.down) .on:not(.down) :is(.red,.in){opacity:0}nav:has(.down) .on:not(.down) .stone{transform:none}nav:has(.down) .lit{opacity:0}
+/* On arrival it is already down and dark, and only settles */
+.on .stone{animation:press .32s ease-out}.lit{animation:show .25s backwards}.dust{fill:#cfc8b8;stroke:none;animation:dust .8s ease-in}
+@keyframes press{0%{transform:translate(1px,3px) scale(.9)}45%{transform:translate(0,1.5px) scale(.94)}}@keyframes show{0%{opacity:0}}@keyframes dust{0%{opacity:0}20%{opacity:.9}100%{opacity:0;transform:translateY(26px)}}
 main+.band{margin-top:72px}
 [data-page=contact]:not([hidden])~footer{display:none}
 .hero{min-height:330px}.hero .say,.hero dl{max-width:490px}

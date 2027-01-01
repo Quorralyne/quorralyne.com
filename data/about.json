@@ -2,14 +2,14 @@
   {
     "q": "Who are you?",
     "a": [
-      "I'm Heather Downing. I'm a developer advocate, a speaker and a software engineer. I founded VennApps."
+      "I'm Heather Downing. I'm a developer advocate, a speaker and a software engineer, and I founded VennApps. I'm also old enough to have a handle, so some people at conferences just call me Quorralyne. That's totally acceptable."
     ]
   },
   {
     "q": "What do you talk about?",
     "a": [
-      "Mostly how AI agents use data: what they remember, and what they should be allowed to do.",
-      "I talk about people too: self-doubt, leading a team, and getting your work noticed."
+      "These days it's mostly AI agents: what they remember, what they share, and what the heck they're allowed to touch. Giving them broad permissions is like giving a toddler car keys.",
+      "I also talk about the people side of this job. Impostor syndrome almost killed my tech career, so I tell that story a lot."
     ],
     "link": [
       "/talks/",
@@ -19,8 +19,7 @@
   {
     "q": "How did you get into software?",
     "a": [
-      "I changed careers at 27, without a degree. I built .NET and mobile apps for seven years, then moved into developer relations.",
-      "At conferences I help new developers who took an unusual route, because I did too."
+      "I changed careers at 27, and I don't have a degree. I built .NET and mobile apps for about seven years before I moved into developer relations. If you're coming from a non-traditional background too, come find me at a conference. I'm always happy to talk."
     ]
   },
   {
@@ -29,7 +28,7 @@
     "list": [
       [
         "Yugabyte",
-        "Distributed PostgreSQL, and memory for AI agents"
+        "Distributed Postgres, and then memory for AI agents"
       ],
       [
         "InfluxData",
@@ -48,8 +47,7 @@
   {
     "q": "Where have you spoken?",
     "a": [
-      "{past} events in {countries} countries since {first}, including KubeCon, NDC London, NDC Oslo, NDC Sydney and Build Stuff.",
-      "Sessionize named me a Most Active Speaker in 2022, 2024 and 2025."
+      "I've spoken at {past} events in {countries} countries since {first}. Some of the ones you might know are KubeCon, NDC London, NDC Oslo, NDC Sydney and Build Stuff. Sessionize named me a Most Active Speaker in 2022, 2024 and 2025."
     ],
     "link": [
       "/appearances/",
@@ -59,17 +57,17 @@
   {
     "q": "What do you do for fun?",
     "a": [
-      "I sing with the Linebreakers. I grow food in a garden that waters itself. I build things that might not work."
+      "I sing in a band called the Linebreakers. I also have a garden with about 60 soil sensors in it, because apparently I can't just water the plants like a normal person."
     ],
     "link": [
       "/made/",
-      "See what I made"
+      "See what I've made"
     ]
   },
   {
     "q": "Can I ask you to speak?",
     "a": [
-      "Yes. Podcasts too."
+      "Yes, please do. I'm happy to do podcasts too."
     ],
     "link": [
       "/contact/",

@@ -1,31 +1,31 @@
 [
   {
     "title": "A garden that waters itself",
-    "about": "About 60 soil sensors take a vote. When enough of them say a bed is dry, it gets water.",
+    "about": "I put about 60 soil sensors in my garden. They take a vote, and a bed only gets water when enough of them agree that it's dry.",
     "year": "2026"
   },
   {
     "title": "Em-Oh-Gee",
     "url": "https://github.com/Quorralyne/Em-Oh-Gee-Game-CC",
-    "about": "A first-person horse race. I built it with an AI agent, using prompts made only of emoji.",
+    "about": "This is a first-person horse race. I built it with an AI agent, and I only let myself prompt it in emoji.",
     "year": "2026"
   },
   {
     "title": "Starting From Zero",
     "url": "https://github.com/Quorralyne/starting-from-zero",
-    "about": "A small safety net for database migrations written by AI.",
+    "about": "This is a small safety net for the database migrations your AI writes.",
     "year": "2026"
   },
   {
     "title": "Time machine dashboard",
     "url": "https://github.com/Quorralyne/DeLoreanMonitoring",
-    "about": "Live metrics from a car that travels through time.",
+    "about": "This shows live metrics from a car that happens to travel through time.",
     "year": "2025"
   },
   {
     "title": "Red alert",
     "url": "https://github.com/Quorralyne/LCARS-Alexa-Skill-WebAPI",
-    "about": "A voice skill that answers like a starship computer.",
+    "about": "This is an Alexa skill that answers you like a starship computer.",
     "year": "2017"
   }
 ]

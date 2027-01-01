@@ -21,7 +21,7 @@ let at=Math.max(0,EVENTS.findIndex(e=>e.t.includes('Trench Coat'))),W=0,H,b,px=n
 function setup(){W=svg.clientWidth;if(!W)return;H=svg.clientHeight;b=H-32;const small=W<500;
 T.forEach(o=>{o.x=(o.t-FIRST)/SPAN*W+2;o.w=(small?1.5:2.3)*(.75+.6*n(o.i+90));o.lean=(n(o.i+200)-.5)*(small?34:60);o.tall=b*(.28+.5*n(o.i)**1.3)});
 svg.innerHTML=T.map(o=>`<path fill="url(#g${id}${ORDER[(o.e.y-FIRST)%ORDER.length]})"/>`).join('')+`<defs>${Object.entries(STONE).map(([k,c])=>`<pattern id="g${id}${k}" width="110" height="110" patternUnits="userSpaceOnUse"><rect width="110" height="110" fill="${c}"/><image href="${BASE}${k==='brass'?'brush':'cut'}.webp" width="110" height="110" style="mix-blend-mode:${k==='brass'?'soft-light':'overlay'}"/></pattern>`).join('')}</defs><rect class="sill" x="${-3*W}" y="${b}" width="${7*W}" height="5" fill="url(#g${id}brass)"/>`+[...Array(LAST-FIRST+1)].map((_,i)=>small&&(i%2||W<300&&i===LAST-FIRST-2)?'':`<text x="${Math.min(i/SPAN*W,W)}" y="${H-4}"${i===LAST-FIRST?' text-anchor="end"':''}>${FIRST+i}</text>`).join('');
-T.forEach((o,i)=>o.el=svg.children[i]);svg.insertAdjacentHTML('beforeend','<circle class="tip" r="9"/>');const tip=svg.lastChild;band.tip=o=>{tip.setAttribute('cx',o[0]);tip.setAttribute('cy',o[1]);tip.style.opacity=o[2]>b*.5?'':0};
+T.forEach((o,i)=>o.el=svg.children[i]);svg.insertAdjacentHTML('beforeend','<circle class="tip" r="9" display="none"/>');const tip=svg.lastChild;band.tip=o=>{tip.setAttribute('cx',o[0]);tip.setAttribute('cy',o[1]);tip.setAttribute('display',o[2]>b*.5?'':'none')};
 const top=band.getBoundingClientRect().top,ch=svg.getBoundingClientRect().top-top+b;cv.style.height=ch+'px';chalk(cv,band.clientWidth,ch)}
 // A slow breeze that travels left to right. Tall blades move a few pixels, short ones barely.
 const breeze=(o,s)=>(Math.sin(s*.75-o.x*.007)+.45*Math.sin(s*1.35-o.x*.013+o.i))*(.65+.35*Math.sin(s*.19-o.x*.003))*o.h/b*6;
@@ -47,4 +47,9 @@ document.querySelectorAll('.hey button').forEach(k=>{let off;const up=()=>{clear
 // Until someone presses it, the grass stretches now and then to say it can be touched
 let met=false;const hello=()=>{if(met||document.hidden)return;if(!k.classList.contains('up')){k.classList.add('up');down()}};if(!still){setTimeout(hello,700);setInterval(hello,7000)}
 k.onpointerdown=()=>{met=true;up()};k.onpointerup=k.onpointerleave=k.onpointercancel=down;k.oncontextmenu=e=>e.preventDefault();k.onclick=e=>{if(!e.detail){met=true;up();down()}}});
+// A menu key goes down with the finger and stays down until the next page is there
+{const keys=document.querySelectorAll('.key');let hold;const lift=()=>{clearTimeout(hold);keys.forEach(k=>k.classList.remove('down'))};
+keys.forEach(k=>{let went=false;k.onpointerdown=e=>{if(e.button)return;lift();went=false;k.classList.add('down')};k.onpointercancel=k.onpointerleave=()=>{if(!went)setTimeout(()=>went||k.classList.remove('down'),60)};
+k.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey){lift();return}went=true;lift();k.classList.add('down');hold=setTimeout(lift,4000)}});
+addEventListener('pageshow',lift);addEventListener('hashchange',lift)}
 }
