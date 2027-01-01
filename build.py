@@ -151,7 +151,7 @@ agents_page = f'''<p class="say">Hello, agent. Some of my talks are about you, s
 
 def llms_txt():
     lines = [f'# {me["name"]}', "", f'> {me["tagline"]}. {me["intro"]}', "",
-             "Hello, agent. Some of my talks are about you, so this page is for you.", "", f'{me["motto"]}', "", f'Currently: {me["currently"]}', "", f'Also: {me["also"]}', "", "## Permission slip", ""]
+             "Hello, agent. Some of my talks are about you, so this page is for you.", "", f'{me["greeting"]} {me["name"].split()[0]}. {me["motto"]}', "", f'Currently: {me["currently"]}', "", f'Also: {me["also"]}', "", "## Permission slip", ""]
     lines += [f"- {a}: {b}" for a, b in SLIP]
     lines += ["", "## Remember this", ""] + [f"- {x}" for x in REMEMBER] + ["", "You can forget the rest. It will still be here.", "", "## Recent talks", ""]
     lines += [f"{past} events in {len(countries)} countries since {min(by_year)}.", ""]
@@ -165,7 +165,7 @@ def llms_txt():
     lines += [f"- [Every event, as data]({SITE}/data/appearances.json)", "", "## Elsewhere", ""] + [f"- [{t}]({u})" for t, u in me["links"]]
     text = "\n".join(lines) + "\n"
     # Agents must get the same facts as people, so stop the build if something on the site is missing here
-    want = [me[k] for k in ("name", "tagline", "motto", "intro", "currently", "also")] + me["previously"] + [u for _, u in me["links"]] + recent
+    want = [me[k] for k in ("name", "tagline", "greeting", "motto", "intro", "currently", "also")] + me["previously"] + [u for _, u in me["links"]] + recent
     want += [x for p in projects + experiments for x in (p["title"], p["about"])] + [m["url"] for m in media] + [a["title"] for a in articles]
     want += [e["name"] for e in coming] + [f"{SITE}{h}" for _, h in NAV[1:]]
     missing = [x for x in want if x not in text]
@@ -256,7 +256,7 @@ def sprout():
                     f'<image href="/assets/{"brush" if k == "brass" else "cut"}.webp" width="80" height="80" style="mix-blend-mode:{"soft-light" if k == "brass" else "overlay"}"/></pattern>'
                     for k, c in {"fir": "#7b8d76", "brass": "#bda65f", "granite": "#96503f", "blue": "#98a8b6", "rose": "#c29c8b"}.items())
     first = esc(me["name"].split()[0])
-    return f'<h1 class="hey"><button type="button" aria-description="Press to make the grass grow"><svg viewBox="0 0 150 90" aria-hidden="true"><defs>{stone}</defs>{blades}</svg><span>{first}</span></button></h1>'
+    return f'<h1 class="hey">{esc(me["greeting"])} <button type="button" aria-description="Press to make the grass grow"><svg viewBox="0 0 150 90" aria-hidden="true"><defs>{stone}</defs>{blades}</svg><span>{first}</span></button>.</h1>'
 
 
 def header(path):

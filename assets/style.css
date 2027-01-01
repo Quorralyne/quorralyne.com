@@ -26,8 +26,8 @@ main+.band{margin-top:72px}
 .hero{min-height:330px}.hero .say,.hero dl{max-width:490px}
 .name a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 /* The name on the home page: press it and grass grows behind it */
-.hey{line-height:1}.hey button{position:relative;display:block;padding:12px 18px 8px 0;border:0;background:none;color:inherit;font:38px/1.1 HS,serif;letter-spacing:-.01em;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.hey button:focus-visible{outline-offset:-3px}.hey span{position:relative;display:block;transition:transform .15s,text-shadow .5s}.hey svg{position:absolute;left:0;bottom:14px;width:calc(100% - 8px);overflow:visible;pointer-events:none}
+.hey{font-size:clamp(27px,8.6vw,38px);line-height:1.1;letter-spacing:-.01em;white-space:nowrap}.hey button{position:relative;display:inline-block;padding:12px 0 8px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hey button:focus-visible{outline-offset:-3px}.hey span{position:relative;display:block;transition:transform .15s,text-shadow .5s}.hey svg{position:absolute;left:0;bottom:.38em;width:100%;overflow:visible;pointer-events:none}
 .hey svg>path{transform-box:fill-box;transform-origin:bottom;transform:scale(0);transition:transform 1.5s var(--d) cubic-bezier(.3,0,.3,1);stroke:#26262b;stroke-width:.4}.hey .up svg>path{transform:none;transition-duration:.9s;transition-timing-function:cubic-bezier(.2,.9,.3,1.12)}
 .hey .up span{transform:translateY(1.5px);text-shadow:0 0 14px #ffc95a,0 0 5px #ffe2a0}
 .motto{font:22px/1.35 HS,serif}.motto+.say{margin-top:14px}.lead{margin-bottom:18px}
@@ -46,6 +46,6 @@ section>h2{padding-right:14px}pre{margin:0;font:15px/1.6 ui-monospace,Menlo,Cons
 footer{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-top:64px;padding-bottom:64px}footer ul{display:flex;flex-wrap:wrap;gap:6px 20px}
 @media(max-width:1060px){nav{width:360px}.hero .say,.hero dl{max-width:430px}}
 @media(max-width:860px){nav{width:min(400px,100%)}.hero{min-height:0;padding-top:150px}}
-@media(max-width:740px){nav{width:min(340px,88%)}.hero{padding-top:min(292px,76vw)}.hero .say,.hero dl{max-width:none}}
+@media(max-width:740px){.hey svg{transform:scaleY(.66);transform-origin:bottom}nav{width:min(340px,88%)}.hero{padding-top:min(292px,76vw)}.hero .say,.hero dl{max-width:none}}
 @media(max-width:600px){footer a,.more a{padding:10px 0;margin:-6px 0}.ix li{grid-template-columns:minmax(0,1fr) minmax(0,auto);column-gap:14px}.ix span:last-child{max-width:9.5em}dl{grid-template-columns:92px 1fr}.band svg{height:250px}section{grid-template-columns:1fr;padding-top:40px}section>*+*{border:0;padding-top:12px}.now{min-height:5.8em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
