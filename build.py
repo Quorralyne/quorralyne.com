@@ -23,6 +23,10 @@ newest = max(e["year"] for e in events)
 recent_from = newest - 1
 
 
+def when(e):
+    return MONTHS[e["month"]] or "Date TBD"
+
+
 def places(title, limit=4):
     given = [e for e in events if title in e["talks"]]
     out = [f'<span class="next">Next: {esc(e["name"])} {e["year"]}</span>' if e.get("upcoming")
@@ -50,11 +54,11 @@ def talk(title):
 recent = list(dict.fromkeys(t for e in events if e["year"] >= recent_from for t in e["talks"]))
 earlier = [t for t in ABSTRACT if t not in recent]
 coming = [e for e in events if e.get("upcoming")]
-blades = [{"n": e["name"], "y": e["year"], "m": e["month"], "p": e["details"][0], "t": (e["talks"] or [""])[0]} for e in events]
+blades = [{"n": e["name"], "y": e["year"], "m": e["month"], "p": e["details"][0] or "Place TBD", "t": (e["talks"] or [""])[0]} for e in events]
 blades_json = json.dumps(blades, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 next_up = "" if not coming else '<section><h2>Next</h2><ul class="l">\n' + "".join(
-    f'<li><h3>{esc(e["name"])} {e["year"]}</h3><p>{esc(", ".join(e["talks"]))}</p></li>\n' for e in coming) + "</ul></section>"
+    f'<li><h3>{esc(e["name"])} {e["year"]}</h3><p>{esc(", ".join(e["talks"]))}</p><p>{esc(e["details"][0] or "Place TBD")}, {when(e).lower().replace("tbd", "TBD") if not e["month"] else when(e)}</p></li>\n' for e in coming) + "</ul></section>"
 
 home = f'''<p class="say">{esc(me["intro"])}</p>
 <dl><dt>Currently</dt><dd>{esc(me["currently"])}</dd><dt>Previously</dt><dd>{esc(", ".join(me["previously"]))}</dd></dl></header>
@@ -66,7 +70,7 @@ home_script = f'<script>const EVENTS={blades_json}</script><script src="/assets/
 def year_section(y):
     rows = "".join(
         f'<li><span>{esc(e["name"])}{"".join(f"<small>{esc(t)}</small>" for t in e["talks"])}</span>'
-        f'<span>{esc(e["details"][0])}<small>{"Next" if e.get("upcoming") else MONTHS[e["month"]]}</small></span></li>\n'
+        f'<span>{esc(e["details"][0] or "Place TBD")}<small>{when(e)}</small></span></li>\n'
         for e in events if e["year"] == y)
     return f'<section><h2>{y}</h2><ol class="ix">\n{rows}</ol></section>\n'
 
@@ -100,10 +104,14 @@ media_page = f'''<p class="say">Conversations about voice, mobile, leadership an
 <section id="writing"><h2>Writing</h2><ul class="l">
 {wrote}</ul></section></main>'''
 
-NAV = [("Talks", "/talks/"), ("Made", "/made/"), ("Media", "/media/"), ("Contact", "#hello")]
+contact_page = f'''<p class="say">Say hello about a talk, a podcast, or something you are building.</p></header>
+<main id="main"><section><h2>Email</h2><ul class="l"><li><h3>{link("mailto:" + me["email"], me["email"])}</h3></li></ul></section>
+<section><h2>Elsewhere</h2><ul class="l">{"".join(f"<li><h3>{link(u, t)}</h3></li>" for t, u in me["links"])}</ul></section></main>'''
+
+NAV = [("Talks", "/talks/"), ("Made", "/made/"), ("Media", "/media/"), ("Contact", "/contact/")]
 
 
-def compass():
+def compass(on):
     """One corner of a large inlaid compass. Its centre is off the page, at 400,-60. Each menu word has its own ray."""
     def at(r, deg):  # degrees from straight down, towards the left
         a = math.radians(deg)
@@ -115,13 +123,22 @@ def compass():
     disc = lambda r, fill: f'<circle cx="400" cy="-60" r="{r}" fill="{fill}"/>'
     short = "".join(f'<path d="M{at(180, d - 3.4)}L{at(tip, d)}L{at(180, d + 3.4)}Z"/>' for d, tip in [(5, 376), (23, 376), (41, 376), (59, 376), (77, 376)])
     long = "".join(f'<path d="M{at(30, d)}L{at(84, d - 7.5)}L{at(288, d)}L{at(84, d + 7.5)}Z"/>' for d in WORDS)
-    lit = long.replace("<path ", '<path class="lit" ')  # red granite, shown over the ray for the current page
+    lit = "" if on is None else '<g fill="url(#granite)">' + long.split("/>")[on].replace("<path ", '<path class="lit" ') + "/></g>"
+    keys = clips = ""
+    for i, d in enumerate(WORDS):  # a stone key under each word; the current one is pressed in
+        shape = f"M{at(292, d - 7.7)}L{at(379, d - 8.5)}A379 379 0 0 1 {at(379, d + 8.5)}L{at(292, d + 7.7)}A292 292 0 0 0 {at(292, d - 7.7)}Z"
+        clips += f'<clipPath id="key{i}"><path d="{shape}"/></clipPath>'
+        edge = lambda x, y, kind: f'<path class="{kind}" fill-rule="evenodd" d="M-99-99H499V499H-99Z{shape}" transform="translate({x} {y})"{' filter="url(#soft)"' if kind == "in" else ""}/>'
+        dust = "".join(f'<circle class="dust" cx="{at(300 + n * 13, d + (7.5 if n % 2 else -7.5)).replace(" ", chr(34) + " cy=" + chr(34))}" r="{1 + n % 3 * .5}" style="animation-delay:{.3 + n * .05:.2f}s"/>' for n in range(6)) if i == on else ""
+        keys += (f'<g class="key{" on" if i == on else ""}"><path fill="#151518" d="{shape}"/><g class="stone" style="transform-origin:{at(336, d).replace(" ", "px ")}px"><path fill="url(#slate)" d="{shape}"/>'
+                 f'<path class="red" fill="url(#granite)" d="{shape}"/><g clip-path="url(#key{i})" stroke="none">{edge(1.6, 1.8, "hi")}{edge(-1.8, -2, "lo")}{edge(4, 6, "in")}</g></g>{dust}</g>')
     return ('<svg viewBox="0 0 400 342" aria-hidden="true"><defs>' + texture("slate", "slate", 420, "#505057", "normal")
             + texture("brass", "brush", 70, "#c6b066", "soft-light", .4) + texture("steel", "brush", 70, "#a3a3a6", "soft-light", .5)
             + texture("marble", "marble", 300, "#f1eee7", "normal") + texture("granite", "cut", 96, "#7d3a2d", "soft-light")
-            + f'</defs><g stroke="#26262b" stroke-width="1">{disc(400, "url(#brass)")}{disc(384, "url(#slate)")}'
+            + clips + '<filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter>'
+            f'</defs><g stroke="#26262b" stroke-width="1">{disc(400, "url(#brass)")}{disc(384, "url(#slate)")}'
             f'<path fill="none" d="M{at(288, 90)}A288 288 0 0 0 {at(288, 0)}"/>'
-            f'{disc(181, "url(#steel)")}{disc(167, "url(#marble)")}{disc(112, "url(#granite)")}<g fill="url(#brass)">{short}{long}</g><g fill="url(#granite)">{lit}</g></g></svg>')
+            f'{disc(181, "url(#steel)")}{disc(167, "url(#marble)")}{disc(112, "url(#granite)")}<g fill="url(#brass)">{short}{long}</g>{lit}{keys}</g></svg>')
 
 
 WORDS = [68, 50, 32, 14]  # the angle of each menu word, top to bottom
@@ -132,6 +149,7 @@ PAGES = {  # path: (title, description, body, script)
     "talks/": ("Talks", f"Conference talks by {me['name']} on AI agents, memory, MCP, voice and people.", talks_page, ""),
     "made/": ("Made", f"Small projects by {me['name']}.", made_page, ""),
     "media/": ("Media", f"Interviews with {me['name']}, and articles.", media_page, ""),
+    "contact/": ("Contact", f"How to reach {me['name']}.", contact_page, ""),
     "404.html": ("Page not found", "", f'<p class="say">That page is not here. {link("/", "Go to the home page")}</p></header>\n<main id="main"></main>', ""),
 }
 # Old addresses keep working
@@ -140,10 +158,12 @@ MOVED = {"bio/": "/", "experience/": "/", "articles/": "/media/#writing", "prese
 
 def header(path):
     top = "h1" if path == "" else "p"
-    nav = "".join(f'<a href="{h}"{" aria-current=page" if h == "/" + path else ""}>{t}</a>' for t, h in NAV)
+    section = "talks/" if path == "appearances/" else path
+    on = next((i for i, (_, h) in enumerate(NAV) if h == "/" + section), None)
+    nav = "".join(f'<a href="{h}"{" aria-current=page" if h == "/" + path else " aria-current=true" if i == on else ""}>{t}</a>' for i, (t, h) in enumerate(NAV))
     name = esc(me["name"]) if path == "" else f'<a href="/">{esc(me["name"])}</a>'
     sub = f'<p>{esc(me["tagline"])}</p>' if path == "" else f'<h1>{esc(PAGES[path][0])}</h1>'
-    return f'<header class="hero"><div class="top"><div><{top} class="name">{name}</{top}>{sub}</div></div><nav aria-label="Main">{compass()}{nav}</nav>\n'
+    return f'<header class="hero"><div class="top"><div><{top} class="name">{name}</{top}>{sub}</div></div><nav aria-label="Main">{compass(on)}{nav}</nav>\n'
 
 
 FOOTER = (f'<footer id="hello"><p>Staying curious. <a class="u" href="mailto:{me["email"]}">Say hello</a></p><ul>'
@@ -164,10 +184,10 @@ def page(path):
 {meta}
 <link rel="icon" href="/assets/star.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/hedvig-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/hedvig-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css"></head><body>
+<link rel="stylesheet" href="/assets/style.css"></head><body ontouchstart="">
 <a class="skip" href="#main">Skip to content</a>
 {header(path)}{body}
-{FOOTER}
+{"" if path == "contact/" else FOOTER}
 {script}</body></html>
 '''
 
@@ -187,13 +207,13 @@ def write(path, text):
 
 def preview(out):
     """All pages in one file. A small script shows one at a time, because a preview has no folders."""
-    names = {"": "home", "talks/": "talks", "made/": "made", "media/": "media", "appearances/": "events"}
+    names = {"": "home", "talks/": "talks", "made/": "made", "media/": "media", "contact/": "contact", "appearances/": "events"}
     shutil.copytree(f"{ROOT}/assets", f"{out}/assets", ignore=shutil.ignore_patterns("img", "jost*", "open-sans*", "share.jpg"), dirs_exist_ok=True)
     parts = []
     for path, name in names.items():
         part = header(path) + PAGES[path][2]
         part = part.replace('id="main"', "").replace('href="/assets/', 'href="assets/').replace('href="/#', 'href="#').replace('href="/"', 'href="#home"')
-        part = re.sub(r'(<pattern id="|url\(#)(\w+)', rf'\1\2-{name}', part)
+        part = re.sub(r'(<(?:pattern|clipPath|filter) id="|url\(#)(\w+)', rf'\1\2-{name}', part)
         for p, n in names.items():
             part = part.replace(f'href="/{p}"', f'href="#{n}"') if p else part
         parts.append(f'<div class="page" data-page="{name}"{"" if name == "home" else " hidden"}>{part}</div>')
@@ -206,7 +226,7 @@ t?t.scrollIntoView():scrollTo({top:0,behavior:'instant'})};addEventListener('has
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heather Downing site preview</title>
 <meta name="claude:search" content="A preview of a personal website for a developer advocate and speaker. Pale marble page with a slate band where ten years of talks stand as blades of brass and stone. Includes talks, projects, every event and media pages.">
-<link rel="stylesheet" href="assets/style.css"></head><body>
+<link rel="stylesheet" href="assets/style.css"></head><body ontouchstart="">
 {"".join(parts)}
 {FOOTER}
 {home_script.replace("/assets/", "assets/")}{script}</body></html>

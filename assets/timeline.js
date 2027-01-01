@@ -17,7 +17,7 @@ o.h+=(th-o.h)*k;o.l+=(tl-o.l)*k;if(Math.abs(th-o.h)+Math.abs(tl-o.l)>.3)busy=tru
 const{x,h,l}=o,w=o.w*(on?1.9:1),tx=(x+l).toFixed(1),ty=(b-h).toFixed(1);
 o.el.setAttribute('d',`M${x-w} ${b}C${x-w} ${b-h*.5} ${x-w*.7+l*.25} ${b-h*.82} ${tx} ${ty}C${x+w*.9+l*.3} ${b-h*.78} ${x+w} ${b-h*.48} ${x+w} ${b}Z`)});raf=busy?requestAnimationFrame(step):0}
 const go=()=>{if(!raf)raf=requestAnimationFrame(step)};
-function tell(){const e=T[at].e,[a,c]=$('#now').children;a.textContent=e.t||e.n;c.textContent=[e.t?e.n:'',e.p,(MONTHS[e.m]+' '+e.y).trim()].filter(Boolean).join(', ')}
+function tell(){const e=T[at].e,[a,c]=$('#now').children;a.textContent=e.t||e.n;c.textContent=[e.t?e.n:'',e.p,e.m?MONTHS[e.m]+' '+e.y:e.y+', date TBD'].filter(Boolean).join(', ')}
 const mv=ev=>{px=ev.clientX-svg.getBoundingClientRect().left;let m=0;T.forEach((o,i)=>{if(Math.abs(o.x-px)<Math.abs(T[m].x-px))m=i});if(m!==at){at=m;tell()}go()};
 svg.onpointermove=svg.onpointerdown=mv;svg.onpointerleave=()=>{px=null;go()};addEventListener('resize',()=>{setup();go()});setup();tell();go();
 }
