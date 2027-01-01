@@ -64,7 +64,7 @@ BAND = '<div class="band" aria-hidden="true"><canvas></canvas><svg></svg><div cl
 
 home = f'''<p class="say">{esc(me["intro"])}</p>
 <dl><dt>Currently</dt><dd>{esc(me["currently"])}</dd><dt>Previously</dt><dd>{esc(", ".join(me["previously"]))}</dd></dl></header>
-{BAND}
+{BAND.replace('class="band"', 'class="band" data-wind')}
 <main id="main">{next_up}</main>'''
 grass = '<script src="/assets/events.js"></script><script src="/assets/timeline.js"></script>'
 

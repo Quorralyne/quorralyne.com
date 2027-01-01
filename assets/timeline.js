@@ -17,17 +17,19 @@ for(let q=0;q<1;q+=.9/t){const hw=wd*(1-q)**.6+.25;for(let m=0;m<4;m++){const o=
 document.querySelectorAll('.band').forEach((band,id)=>{
 const svg=band.querySelector('svg'),cv=band.querySelector('canvas'),[a,c]=band.querySelector('.now').children,seen={};
 const T=EVENTS.map((e,i)=>{const k=e.y+'-'+e.m,j=seen[k]=(seen[k]??-1)+1;return{e,i,t:e.y+((e.m||1)-1)/12+j*.024,h:0,l:0}});
-let at=Math.max(0,EVENTS.findIndex(e=>e.t.includes('Trench Coat'))),W=0,H,b,px=null,raf=0,born=0;
+let at=Math.max(0,EVENTS.findIndex(e=>e.t.includes('Trench Coat'))),W=0,H,b,px=null,raf=0,born=0,calm=false,drawn=0;const windy='wind' in band.dataset&&!still;let inView=false;
 function setup(){W=svg.clientWidth;if(!W)return;H=svg.clientHeight;b=H-32;const small=W<500;
 T.forEach(o=>{o.x=(o.t-FIRST)/SPAN*W+2;o.w=(small?1.5:2.3)*(.75+.6*n(o.i+90));o.lean=(n(o.i+200)-.5)*(small?34:60);o.tall=b*(.28+.5*n(o.i)**1.3)});
 svg.innerHTML=T.map(o=>`<path fill="url(#g${id}${ORDER[(o.e.y-FIRST)%ORDER.length]})"/>`).join('')+`<defs>${Object.entries(STONE).map(([k,c])=>`<pattern id="g${id}${k}" width="110" height="110" patternUnits="userSpaceOnUse"><rect width="110" height="110" fill="${c}"/><image href="${BASE}${k==='brass'?'brush':'cut'}.webp" width="110" height="110" style="mix-blend-mode:${k==='brass'?'soft-light':'overlay'}"/></pattern>`).join('')}</defs><rect class="sill" x="${-3*W}" y="${b}" width="${7*W}" height="5" fill="url(#g${id}brass)"/>`+[...Array(LAST-FIRST+1)].map((_,i)=>small&&(i%2||W<300&&i===LAST-FIRST-2)?'':`<text x="${Math.min(i/SPAN*W,W)}" y="${H-4}"${i===LAST-FIRST?' text-anchor="end"':''}>${FIRST+i}</text>`).join('');
 T.forEach((o,i)=>o.el=svg.children[i]);
 const top=band.getBoundingClientRect().top,ch=svg.getBoundingClientRect().top-top+b;cv.style.height=ch+'px';chalk(cv,band.clientWidth,ch)}
-function step(now){let busy=false;const age=born?now-born:0;T.forEach((o,i)=>{const grown=still||age>o.x/W*900+n(i+50)*700;if(!grown){busy=true}
+// A slow breeze that travels left to right. Tall blades move a few pixels, short ones barely.
+const breeze=(o,s)=>(Math.sin(s*.75-o.x*.007)+.45*Math.sin(s*1.35-o.x*.013+o.i))*(.65+.35*Math.sin(s*.19-o.x*.003))*o.h/b*3.4;
+function step(now){if(calm&&px===null&&now-drawn<30){raf=requestAnimationFrame(step);return}drawn=now;let busy=false;const age=born?now-born:0;T.forEach((o,i)=>{const grown=still||age>o.x/W*900+n(i+50)*700;if(!grown){busy=true}
 const on=i===at,d=px===null?1e3:o.x-px,th=!grown?0:on?b*.95:o.tall,tl=!grown?0:on?o.lean*.35:o.lean+Math.sign(d)*26*Math.exp(-d*d/2600),k=still?1:age<3400?.045:.14;
 o.h+=(th-o.h)*k;o.l+=(tl-o.l)*k;if(Math.abs(th-o.h)+Math.abs(tl-o.l)>.3)busy=true;
-const{x,h,l}=o,w=o.w*(on?1.9:1)*Math.min(1,.35+h/o.tall*.65),tx=(x+l).toFixed(1),ty=(b-h).toFixed(1);
-o.el.setAttribute('d',`M${x-w} ${b}C${x-w} ${b-h*.5} ${x-w*.7+l*.25} ${b-h*.82} ${tx} ${ty}C${x+w*.9+l*.3} ${b-h*.78} ${x+w} ${b-h*.48} ${x+w} ${b}Z`)});raf=busy?requestAnimationFrame(step):0}
+const{x,h}=o,l=o.l+(windy?breeze(o,now/1000)*Math.min(1,age/5000):0),w=o.w*(on?1.9:1)*Math.min(1,.35+h/o.tall*.65),tx=(x+l).toFixed(1),ty=(b-h).toFixed(1);
+o.el.setAttribute('d',`M${x-w} ${b}C${x-w} ${b-h*.5} ${x-w*.7+l*.25} ${b-h*.82} ${tx} ${ty}C${x+w*.9+l*.3} ${b-h*.78} ${x+w} ${b-h*.48} ${x+w} ${b}Z`)});calm=!busy;raf=busy||windy&&inView?requestAnimationFrame(step):0}
 const go=()=>{if(!raf&&W&&born)raf=requestAnimationFrame(step)};
 function tell(){const e=T[at].e;a.textContent=e.t||e.n;c.textContent=[e.t?e.n:'',e.p,e.m?MONTHS[e.m]+' '+e.y:e.y+', date TBD'].filter(Boolean).join(', ')}
 const mv=ev=>{px=ev.clientX-svg.getBoundingClientRect().left;let m=0;T.forEach((o,i)=>{if(Math.abs(o.x-px)<Math.abs(T[m].x-px))m=i});if(m!==at){at=m;tell()}go()};
@@ -35,5 +37,6 @@ svg.onpointermove=svg.onpointerdown=mv;svg.onpointerleave=()=>{px=null;go()};tel
 new ResizeObserver(()=>{if(svg.clientWidth!==W||svg.clientHeight!==H){setup();go()}}).observe(svg);
 // The chalk grows as soon as the band appears, the blades once most of it is in view
 const seenAt=(part,f)=>new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting&&e.intersectionRatio>=part)){io.disconnect();f()}},{threshold:part}).observe(svg);
+if(windy)new IntersectionObserver(es=>{inView=es.at(-1).isIntersecting;go()}).observe(svg);
 seenAt(.05,()=>band.classList.add('grown'));seenAt(.55,()=>{born=performance.now();go()})});
 }
