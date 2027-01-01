@@ -7,10 +7,10 @@
 @font-face{font-family:HS;src:url(../shared/fonts/hedvig-serif.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
 @font-face{font-family:HN;src:url(../shared/fonts/hedvig-sans-ext.woff2);unicode-range:U+0100-02FF;font-display:swap}
 @font-face{font-family:HN;src:url(../shared/fonts/hedvig-sans.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
-/* Grass against a pale blue sky, with fine grain. Plant-dye colors mark the years. */
-:root{--ink:#1c2a33;--soft:#4a5f6b;--line:#b4c8d2;--page:#d3e3ea;--x:clamp(22px,4.4vw,72px);--next:#1b5f42;--u:#86a0ad;--g:132px}
+/* Grass under a soft sky that warms toward the ground, with fine grain. Plant-dye colors mark the years. */
+:root{--ink:#35403f;--soft:#5a6461;--line:#cfd0c2;--page:#ece7da;--x:clamp(22px,4.4vw,72px);--next:#2b6a4c;--u:#a3a998;--g:132px}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:16px/1.55 HN,sans-serif;color:var(--ink);background:var(--page) url(../shared/grain.png) 0 0/160px;-webkit-font-smoothing:antialiased}
+body{font:16px/1.55 HN,sans-serif;color:var(--ink);background:url(../shared/grain.png) 0 0/160px,linear-gradient(#cfe0e6,#dbe5e4 300px,#e6e6dc 620px,var(--page) 1000px) var(--page);-webkit-font-smoothing:antialiased}
 body>*{max-width:calc(760px + 2*var(--x));margin:0 auto;padding-left:var(--x);padding-right:var(--x)}
 a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 ul,ol{list-style:none;padding:0}h1,h2,h3,.s{font-family:HS,serif;font-weight:400;letter-spacing:-.006em}
@@ -43,11 +43,11 @@ footer{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;p
 <footer id="hello"><p>Staying curious. <a href="mailto:quorralyne@gmail.com" class="u">Say hello</a></p><ul><li><a class="u" href="https://github.com/Quorralyne">GitHub</a></li><li><a class="u" href="https://www.linkedin.com/in/heathermdowning/">LinkedIn</a></li><li><a class="u" href="https://sessionize.com/heather-downing/">Sessionize</a></li></ul></footer>
 <script src="../shared/data.js"></script><script>
 const $=s=>document.querySelector(s),UP=2027,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const DYE={2027:'#1c6341',2026:'#435e11',2025:'#73500a',2024:'#8c3b1c',2023:'#733646',2022:'#325064',2021:'#2f554f',2020:'#62573f',2019:'#62402a',2018:'#4a5a1e',2017:'#22523b'};
+const DYE={2027:'#3f8562',2026:'#66812f',2025:'#94702a',2024:'#a95c3e',2023:'#8f5564',2022:'#567a8f',2021:'#4f7a73',2020:'#7f7560',2019:'#82604a',2018:'#6f7f3d',2017:'#46775f'},INK={2027:'#2f6e50',2026:'#566e24',2025:'#7d5d1c',2024:'#964d31',2023:'#7f4655',2022:'#47687b',2021:'#426860',2020:'#6a614e',2019:'#70503b',2018:'#5d6b31',2017:'#39654f'};
 // Recent talks, one entry per idea, with everywhere it has been given
 const ideas=new Map;EVENTS.filter(e=>e.y>=2026).forEach(e=>e.talks.forEach(t=>ideas.set(t,EVENTS.filter(x=>x.talks.includes(t)))));
 $('#ideas').innerHTML=[...ideas].map(([t,es])=>`<li><h3>${t}</h3><p>${es.slice(0,4).map(e=>e.y===UP?`<span class="next">Next: ${e.name} ${e.y}</span>`:`${e.name} ${e.y}`).join(', ')}${es.length>4?`, and ${es.length-4} more`:''}</p></li>`).join('');
-let last;$('#all').innerHTML=EVENTS.map(e=>{const c=e.y===last;last=e.y;return `<li><span style="color:${DYE[e.y]}">${c?'':e.y}</span><span>${e.name}</span><span>${where(e)}</span></li>`}).join('');
+let last;$('#all').innerHTML=EVENTS.map(e=>{const c=e.y===last;last=e.y;return `<li><span style="color:${INK[e.y]}">${c?'':e.y}</span><span>${e.name}</span><span>${where(e)}</span></li>`}).join('');
 // One blade per event, placed by date. Blades lean away from the pointer and the nearest one stands up.
 const svg=$('#grass'),seen={},n=i=>{const s=Math.sin(i*127.1+3)*43758.5;return s-Math.floor(s)};
 const T=EVENTS.map((e,i)=>{const k=e.y+'-'+e.m,j=seen[k]=(seen[k]??-1)+1;return{e,i,t:e.y+((e.m||1)-1)/12+j*.024,h:0,l:0}});
