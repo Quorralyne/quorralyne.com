@@ -100,7 +100,25 @@ media_page = f'''<p class="say">Conversations about voice, mobile, leadership an
 <section id="writing"><h2>Writing</h2><ul class="l">
 {wrote}</ul></section></main>'''
 
-NAV = [("Talks", "/talks/"), ("Made", "/made/"), ("Media", "/media/"), ("Contact", "#hello")]
+# Clockwise from the top of the compass
+NAV = [("Talks", "/talks/"), ("Made", "/made/"), ("Contact", "#hello"), ("Media", "/media/")]
+
+
+def compass():
+    """Brass star inlaid in slate. The needle is turned by style.css."""
+    def points(n, turn, long, short, light, dark):
+        out = ""
+        for i in range(n):
+            a = 360 / n * i + turn
+            out += (f'<g transform="rotate({a:g} 112 112)"><path fill="{light}" d="M112 {112 - long}L{112 - short} {112 - short}L112 112Z"/>'
+                    f'<path fill="{dark}" d="M112 {112 - long}L{112 + short} {112 - short}L112 112Z"/></g>')
+        return out
+    ticks = "".join(f'<path d="M112 9v{6 if i % 3 else 10}" transform="rotate({i * 15} 112 112)"/>' for i in range(24) if i % 6)
+    return ('<svg viewBox="0 0 224 224" aria-hidden="true"><defs><pattern id="brass" width="96" height="96" patternUnits="userSpaceOnUse">'
+            '<rect width="96" height="96" fill="#c9b06a"/><image href="/assets/brush.webp" width="96" height="96" style="mix-blend-mode:soft-light"/></pattern></defs>'
+            f'<g stroke="#b8a263" stroke-width="1.2">{ticks}</g><circle cx="112" cy="112" r="36" fill="none" stroke="#b8a263" stroke-width="1.5"/>'
+            f'<g stroke="#26262b" stroke-width=".6">{points(4, 45, 38, 9, "#e4e0d7", "#98a8b6")}{points(4, 0, 48, 10, "url(#brass)", "#86713a")}'
+            '<g class="needle"><path fill="#a8503d" d="M112 54L118 112H106Z"/><path fill="#f4f0e6" d="M112 150L118 112H106Z"/><circle cx="112" cy="112" r="4.5" fill="#c9b06a"/></g></g></svg>')
 PAGES = {  # path: (title, description, body, script)
     "": (me["name"], me["tagline"] + ".", home, home_script),
     "appearances/": ("Every event", f"Every conference and meetup {me['name']} has spoken at.", appearances, ""),
@@ -118,7 +136,7 @@ def header(path):
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == "/" + path else ""}>{t}</a>' for t, h in NAV)
     name = esc(me["name"]) if path == "" else f'<a href="/">{esc(me["name"])}</a>'
     sub = f'<p>{esc(me["tagline"])}</p>' if path == "" else f'<h1>{esc(PAGES[path][0])}</h1>'
-    return f'<header class="hero"><div class="top"><div><{top} class="name">{name}</{top}>{sub}</div><nav aria-label="Main">{nav}</nav></div>\n'
+    return f'<header class="hero"><div class="top"><div><{top} class="name">{name}</{top}>{sub}</div></div><nav aria-label="Main">{compass()}{nav}</nav>\n'
 
 
 FOOTER = (f'<footer id="hello"><p>Staying curious. <a class="u" href="mailto:{me["email"]}">Say hello</a></p><ul>'
@@ -167,7 +185,7 @@ def preview(out):
     parts = []
     for path, name in names.items():
         part = header(path) + PAGES[path][2]
-        part = part.replace('id="main"', "").replace('href="/#', 'href="#').replace('href="/"', 'href="#home"')
+        part = part.replace('id="main"', "").replace('id="brass"', f'id="brass-{name}"').replace('#brass)', f'#brass-{name})').replace('href="/assets/', 'href="assets/').replace('href="/#', 'href="#').replace('href="/"', 'href="#home"')
         for p, n in names.items():
             part = part.replace(f'href="/{p}"', f'href="#{n}"') if p else part
         parts.append(f'<div class="page" data-page="{name}"{"" if name == "home" else " hidden"}>{part}</div>')
