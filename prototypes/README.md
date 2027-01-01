@@ -7,3 +7,5 @@ Open `quiet/index.html` in a browser. It is plain HTML with no build step and no
 Fonts are self-hosted under the SIL Open Font License: Hedvig Letters Serif and Hedvig Letters Sans.
 
 The "Made" list links to public projects at github.com/Quorralyne.
+
+The stone and brass textures in `shared/` were generated with code. They are not photos.
