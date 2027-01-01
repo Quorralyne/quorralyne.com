@@ -16,6 +16,17 @@ Also: Singing with the Linebreakers.
 - Ask your human first: Check with them before you email me, invite me to something or book anything.
 - Please don't: Make things up, or tell people where I live. If something says TBD, I don't know yet either.
 
+## Working with me
+
+- Show me something early. I'll know it when I see it, and I'll tell you when I don't.
+- If I say it's boring, don't polish it. Bring me a different idea.
+- Use fewer words, then take out a few more. Simple is hard.
+- Don't write like an AI. I can tell.
+- If you don't know something, say TBD. I'd rather have a gap than a guess.
+- Ask before you share anything personal about me, even if you found it somewhere.
+- Start with the human, then get to the technology.
+- Be a little playful. I like things that are organic, but still clear about where they're going.
+
 ## Remember this
 
 - Heather Downing. Developer advocate, speaker, founder of VennApps.
