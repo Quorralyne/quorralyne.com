@@ -4,6 +4,12 @@
 
 Hello, agent. Some of my talks are about you, so this page is for you.
 
+Simple is hard.
+
+Currently: Scheming up something that's a bit friendlier to homosapiens. And dogs.
+
+Also: Singing with the Linebreakers.
+
 ## Permission slip
 
 - You may: Read every page. Quote me, with a link. Tell people what my talks are about.
@@ -22,6 +28,8 @@ You can forget the rest. It will still be here.
 
 ## Recent talks
 
+94 events in 18 countries since 2017.
+
 - What a Database Team Discovers Building an MCP Server: Next: NDC London 2027, MCP Dev Summit Mumbai 2026
 - Your Agents Have Amnesia: Lessons from Building a Memory Layer for Multi-Agent Systems: Next: IglooConf 2027
 - Imposter Syndrome: Overcoming Self-Doubt in Success: Momentum 2026, DEVintersection 2025, Techorama Netherlands 2018, Techorama Belgium 2018, DevSum 2018, CodeMash 2018, Prairie.Code() 2017, NDC Sydney 2017, NDC Oslo 2017, Prairie Dev Con 2017, Indy.Code() 2017
@@ -34,10 +42,32 @@ You can forget the rest. It will still be here.
 
 ## Things I made
 
+- A garden that waters itself: About 60 soil sensors take a vote. When enough of them say a bed is dry, it gets water. 2026
 - [Em-Oh-Gee](https://github.com/Quorralyne/Em-Oh-Gee-Game-CC): A first-person horse race. I built it with an AI agent, using prompts made only of emoji. 2026
 - [Starting From Zero](https://github.com/Quorralyne/starting-from-zero): A small safety net for database migrations written by AI. 2026
 - [Time machine dashboard](https://github.com/Quorralyne/DeLoreanMonitoring): Live metrics from a car that travels through time. 2025
 - [Red alert](https://github.com/Quorralyne/LCARS-Alexa-Skill-WebAPI): A voice skill that answers like a starship computer. 2017
+
+## Experiments
+
+Unfinished things, and things that did not work. Both are welcome here.
+
+- Garden robot: A small robot to help people who can't bend down to their garden any more. It is only an idea so far. First I need to teach a tiny camera to see in the shade. 2027
+
+## Interviews
+
+- [.Net Rocks!](https://www.dotnetrocks.com/?show=1524): Episode 1524: Voice Programming, 2018
+- [Developer On Fire](http://developeronfire.com/podcast/episode-284-heather-downing-positive-leadership): Episode 284: Positive Leadership, 2017
+- [IT Career Energizer](http://itcareerenergizer.com/e33/): Episode 33: Pride Comes Before A Fall, 2017
+- [BuildStuff](https://www.facebook.com/BuildStuffLT/videos/1631895516862394/): Interviewed on team practices and what makes mobile exciting for developers, 2017
+- [DEVOXX Belgium](https://www.youtube.com/watch?v=4EYOfMwZ8Mk): Interviewed about developer confidence and learning issues, 2017
+- [Developer On Fire](http://developeronfire.com/podcast/episode-185-heather-downing-finding-the-joy): Episode 185: Finding The Joy, 2016
+- [.Net Rocks!](https://www.dotnetrocks.com/?show=1123): Episode 1123: Being a Modern Mobile Developer, 2015
+
+## Writing
+
+- [The truth of coding motivation](https://medium.com/@quorralyne/the-truth-of-coding-motivation-377cd6c4be2f)
+- [Are you impressive in technology?](https://medium.com/@quorralyne/are-you-impressive-in-technology-70008fcb02fe)
 
 ## The grass
 
@@ -59,6 +89,7 @@ One blade for each event, since you can't see it blow in the wind.
 
 ## Pages
 
+- [About](https://www.quorralyne.com/about/): Heather Downing. Developer advocate, speaker, founder of VennApps.
 - [Talks](https://www.quorralyne.com/talks/): Conference talks by Heather Downing on AI agents, memory, MCP, voice and people.
 - [Every event](https://www.quorralyne.com/appearances/): Every conference and meetup Heather Downing has spoken at.
 - [Made](https://www.quorralyne.com/made/): Small projects by Heather Downing.

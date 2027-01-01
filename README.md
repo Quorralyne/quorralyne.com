@@ -9,8 +9,11 @@ Heather Downing's site. Plain HTML, CSS and a little JavaScript, built from data
 
 An event needs `name`, `details` (place, then date), `talks`, `month` (0 if not known) and `source` (`sessionize` or `manual`). Leave the place empty if it is not known: the page shows TBD for a missing place or month. Add `"upcoming": true` until it has happened, then remove it.
 
-- Pages: home, `talks/`, `made/`, `media/`, `contact/`, `agents/`, `appearances/` and `404.html`. `bio/`, `experience/`, `presentations/` and `articles/` forward to their replacements.
+- Pages: home, `about/`, `talks/`, `made/`, `media/`, `contact/`, `agents/`, `appearances/` and `404.html`. `bio/`, `experience/`, `presentations/` and `articles/` forward to their replacements.
 - For AI agents: `agents/` and `llms.txt`, both written by `build.py` from the same words.
+- The name on the home page is a button: hold it and grass grows behind it, and a gust crosses the timeline. The blades are drawn by `sprout()` in `build.py`.
+- `llms.txt` is the same site for AI agents. Never edit it by hand: `build.py` writes it from the same data, and the build stops if a fact on the site is missing from it. When you add a new kind of content, add it to `llms_txt()` too.
+- To add to Made, edit `data/projects.json` or `data/experiments.json`. A project can leave out `url`.
 - Look: `assets/style.css`. The compass menu is drawn by `build.py`. The grass timeline is `assets/timeline.js`, with its data in `assets/events.js` (written by `build.py`). The stone, brass and chalk are made with code and are not photos.
 - Fonts: Hedvig Letters Serif and Sans, self-hosted, SIL Open Font License.
 - There is no automatic Sessionize refresh. Sessionize offers its API to event organizers, not to speakers.

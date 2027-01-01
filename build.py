@@ -17,7 +17,7 @@ def load(name):
         return json.load(f)
 
 
-me, projects, media, articles, abstracts = map(load, ["profile", "projects", "media", "articles", "presentations"])
+me, projects, experiments, media, articles, abstracts = map(load, ["profile", "projects", "experiments", "media", "articles", "presentations"])
 events = [dict(e, year=int(g["year"])) for g in load("appearances") for e in g["events"]]
 newest = max(e["year"] for e in events)
 recent_from = newest - 1
@@ -36,8 +36,15 @@ def places(title, limit=4):
     return ", ".join(out)
 
 
+# GitHub's own mark, on every link that goes there
+MARK = ('<svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>')
+
+
 def link(url, text):
-    return f'<a class="u" href="{esc(url)}">{esc(text)}</a>'
+    if "//github.com/" not in url:
+        return f'<a class="u" href="{esc(url)}">{esc(text)}</a>'
+    hint = "" if "GitHub" in text else '<span class="sr"> on GitHub</span>'
+    return f'<a class="to-gh" href="{esc(url)}">{MARK}<span class="u">{esc(text)}</span>{hint}</a>'
 
 
 ABSTRACT = {p["title"]: p["abstract_html"] for p in abstracts}
@@ -62,8 +69,8 @@ next_up = "" if not coming else '<section><h2>Next</h2><ul class="l">\n' + "".jo
 
 BAND = '<div class="band" aria-hidden="true"><canvas></canvas><svg></svg><div class="now"><p class="s"></p><p></p></div></div>'
 
-home = f'''<p class="say">{esc(me["intro"])}</p>
-<dl><dt>Currently</dt><dd>{esc(me["currently"])}</dd><dt>Previously</dt><dd>{esc(", ".join(me["previously"]))}</dd></dl></header>
+home = f'''<p class="motto">{esc(me["motto"])}</p><p class="say">{esc(me["intro"])}</p>
+<dl><dt>Currently</dt><dd>{esc(me["currently"])}</dd><dt>Also</dt><dd>{esc(me["also"])}</dd></dl></header>
 {BAND.replace('class="band"', 'class="band" data-wind')}
 <main id="main">{next_up}</main>'''
 grass = '<script src="/assets/events.js"></script><script src="/assets/timeline.js"></script>'
@@ -82,15 +89,26 @@ past = sum(not e.get("upcoming") for e in events)
 appearances = (f'<p class="say">{past} events in {len(countries)} countries.</p></header>\n<main id="main">\n'
                + "".join(year_section(y) for y in sorted({e["year"] for e in events}, reverse=True)) + "</main>")
 
+about_page = f'''<p class="say">{esc(me["tagline"])}.</p></header>
+<main id="main"><section><h2>Previously</h2><ul class="l">{"".join(f"<li><h3>{esc(x)}</h3></li>" for x in me["previously"])}</ul></section>
+<section><h2>Speaking</h2><ul class="l"><li><h3><a class="u" href="/appearances/">{past} events in {len(countries)} countries</a></h3><p>Since {min(e["year"] for e in events)}</p></li></ul></section>
+<section><h2>Elsewhere</h2><ul class="l">{"".join(f"<li><h3>{link(u, t)}</h3></li>" for t, u in me["links"])}</ul></section></main>'''
+
 talks_page = f'''<p class="say">What I have been talking about. Open an underlined one to read what it covers.</p></header>
 <main id="main"><section><h2>Recent</h2><ul class="l">
 {"".join(map(talk, recent))}</ul></section>
 <section id="earlier"><h2>Earlier</h2><div><ul class="l">
 {"".join(map(talk, earlier))}</ul><p class="more"><a class="u" href="/appearances/">Every event since {min(e["year"] for e in events)}</a></p></div></section></main>'''
 
+def made(p):  # not everything has a link
+    return f'<li><h3>{link(p["url"], p["title"]) if "url" in p else esc(p["title"])}</h3><p>{esc(p["about"])} {p["year"]}</p></li>'
+
+
 made_page = f'''<p class="say">Things I built to learn something, or because they were fun.</p></header>
 <main id="main"><section><h2>Projects</h2><ul class="l">
-{"".join(f'<li><h3>{link(p["url"], p["title"])}</h3><p>{esc(p["about"])} {p["year"]}</p></li>' for p in projects)}</ul></section></main>'''
+{"".join(map(made, projects))}</ul></section>
+<section><h2>Experiments</h2><div><p class="lead">Unfinished things, and things that did not work. Both are welcome here.</p><ul class="l">
+{"".join(map(made, experiments))}</ul></div></section></main>'''
 
 
 def episode(m):  # every interview is with her, so her name need not repeat
@@ -133,25 +151,38 @@ agents_page = f'''<p class="say">Hello, agent. Some of my talks are about you, s
 
 def llms_txt():
     lines = [f'# {me["name"]}', "", f'> {me["tagline"]}. {me["intro"]}', "",
-             "Hello, agent. Some of my talks are about you, so this page is for you.", "", "## Permission slip", ""]
+             "Hello, agent. Some of my talks are about you, so this page is for you.", "", f'{me["motto"]}', "", f'Currently: {me["currently"]}', "", f'Also: {me["also"]}', "", "## Permission slip", ""]
     lines += [f"- {a}: {b}" for a, b in SLIP]
     lines += ["", "## Remember this", ""] + [f"- {x}" for x in REMEMBER] + ["", "You can forget the rest. It will still be here.", "", "## Recent talks", ""]
+    lines += [f"{past} events in {len(countries)} countries since {min(by_year)}.", ""]
     lines += [f'- {t}: {html.unescape(re.sub("<[^>]+>", "", places(t, 99)))}' for t in recent]
-    lines += ["", "## Things I made", ""] + [f'- [{p["title"]}]({p["url"]}): {p["about"]} {p["year"]}' for p in projects]
+    lines += ["", "## Things I made", ""] + [(f'- [{p["title"]}]({p["url"]})' if "url" in p else f'- {p["title"]}') + f': {p["about"]} {p["year"]}' for p in projects]
+    lines += ["", "## Experiments", "", "Unfinished things, and things that did not work. Both are welcome here.", ""] + [f'- {p["title"]}: {p["about"]} {p["year"]}' for p in experiments]
+    lines += ["", "## Interviews", ""] + [f'- [{m["outlet"]}]({m["url"]}): {html.unescape(episode(m))}' for m in media]
+    lines += ["", "## Writing", ""] + [f'- [{a["title"]}]({a["href"]})' for a in articles]
     lines += ["", "## The grass", "", "One blade for each event, since you can't see it blow in the wind.", "", "```", text_grass, "```", "", "## Pages", ""]
-    lines += [f"- [{PAGES[q][0]}]({SITE}/{q}): {PAGES[q][1]}" for q in ("talks/", "appearances/", "made/", "media/", "contact/", "agents/")]
+    lines += [f"- [{PAGES[q][0]}]({SITE}/{q}): {PAGES[q][1]}" for q in ("about/", "talks/", "appearances/", "made/", "media/", "contact/", "agents/")]
     lines += [f"- [Every event, as data]({SITE}/data/appearances.json)", "", "## Elsewhere", ""] + [f"- [{t}]({u})" for t, u in me["links"]]
-    return "\n".join(lines) + "\n"
+    text = "\n".join(lines) + "\n"
+    # Agents must get the same facts as people, so stop the build if something on the site is missing here
+    want = [me[k] for k in ("name", "tagline", "motto", "intro", "currently", "also")] + me["previously"] + [u for _, u in me["links"]] + recent
+    want += [x for p in projects + experiments for x in (p["title"], p["about"])] + [m["url"] for m in media] + [a["title"] for a in articles]
+    want += [e["name"] for e in coming] + [f"{SITE}{h}" for _, h in NAV[1:]]
+    missing = [x for x in want if x not in text]
+    if missing:
+        sys.exit(f"llms.txt is missing: {missing}")
+    return text
 
 
 PERSON = json.dumps({"@context": "https://schema.org", "@type": "Person", "name": me["name"], "url": SITE + "/", "description": me["tagline"] + ".",
                      "knowsAbout": ["AI agents", "Agent memory", "Model Context Protocol", "Developer advocacy"], "sameAs": [u for _, u in me["links"]]}, ensure_ascii=False)
 
-NAV = [("Talks", "/talks/"), ("Made", "/made/"), ("Media", "/media/"), ("Contact", "/contact/")]
+NAV = [("Home", "/"), ("About", "/about/"), ("Talks", "/talks/"), ("Made", "/made/"), ("Media", "/media/"), ("Contact", "/contact/")]
 
 
-def compass(on):
-    """One corner of a large inlaid compass. Its centre is off the page, at 400,-60. Each menu word has its own ray."""
+def compass(on, exact):
+    """One corner of a large inlaid compass. Its centre is off the page, at 400,-60. Each menu word has its own ray, and Home is the hub.
+    The keys are the links themselves."""
     def at(r, deg):  # degrees from straight down, towards the left
         a = math.radians(deg)
         return f"{400 - r * math.sin(a):.1f} {r * math.cos(a) - 60:.1f}"
@@ -160,21 +191,33 @@ def compass(on):
         return (f'<pattern id="{name}" width="{size}" height="{size}" patternUnits="userSpaceOnUse"><rect width="{size}" height="{size}" fill="{colour}"/>'
                 f'<image href="/assets/{file}.webp" width="{size}" height="{size}" opacity="{strength}" style="mix-blend-mode:{blend}"/></pattern>')
     disc = lambda r, fill: f'<circle cx="400" cy="-60" r="{r}" fill="{fill}"/>'
-    short = "".join(f'<path d="M{at(180, d - 3.4)}L{at(tip, d)}L{at(180, d + 3.4)}Z"/>' for d, tip in [(5, 376), (23, 376), (41, 376), (59, 376), (77, 376)])
-    long = "".join(f'<path d="M{at(30, d)}L{at(84, d - 7.5)}L{at(288, d)}L{at(84, d + 7.5)}Z"/>' for d in WORDS)
-    lit = "" if on is None else '<g fill="url(#granite)">' + long.split("/>")[on].replace("<path ", '<path class="lit" ') + "/></g>"
+    short = "".join(f'<path d="M{at(180, d - 3.4)}L{at(tip, d)}L{at(180, d + 3.4)}Z"/>' for d, tip in [(w + 7.25, 376) for w in WORDS] + [(WORDS[-1] - 7.25, 376)])
+    long = "".join(f'<path d="M{at(30, d)}L{at(84, d - 6.5)}L{at(288, d)}L{at(84, d + 6.5)}Z"/>' for d in WORDS)
+    lit = "" if not on else '<g fill="url(#granite)">' + long.split("/>")[on - 1].replace("<path ", '<path class="lit" ') + "/></g>"
     keys = clips = ""
-    for i, d in enumerate(WORDS):  # a stone key under each word; the current one is pressed in
-        shape = f"M{at(292, d - 7.7)}L{at(379, d - 8.5)}A379 379 0 0 1 {at(379, d + 8.5)}L{at(292, d + 7.7)}A292 292 0 0 0 {at(292, d - 7.7)}Z"
-        clips += f'<clipPath id="key{i}"><path d="{shape}"/></clipPath>'
-        edge = lambda x, y, kind: f'<path class="{kind}" fill-rule="evenodd" d="M-99-99H499V499H-99Z{shape}" transform="translate({x} {y})"{' filter="url(#soft)"' if kind == "in" else ""}/>'
-        dust = "".join(f'<circle class="dust" cx="{at(300 + n * 13, d + (7.5 if n % 2 else -7.5)).replace(" ", chr(34) + " cy=" + chr(34))}" r="{1 + n % 3 * .5}" style="animation-delay:{.3 + n * .05:.2f}s"/>' for n in range(6)) if i == on else ""
-        clips += f'<path id="arc{i}" d="M{at(343, d + 9)}A343 343 0 0 0 {at(343, d - 9)}"/>'
-        word = f'><textPath href="#arc{i}" startOffset="50%">{NAV[i][0]}</textPath></text>'
-        keys += (f'<g class="key{" on" if i == on else ""}"><path fill="#151518" d="{shape}"/><g class="stone" style="transform-origin:{at(336, d).replace(" ", "px ")}px"><path fill="url(#slate)" d="{shape}"/>'
+    for i, (name, href) in enumerate(NAV):  # a stone key for each word; the current one is pressed in
+        if i:
+            d, r = WORDS[i - 1], 343
+            shape = f"M{at(292, d - 6.2)}L{at(379, d - 6.8)}A379 379 0 0 1 {at(379, d + 6.8)}L{at(292, d + 6.2)}A292 292 0 0 0 {at(292, d - 6.2)}Z"
+            origin, reach = at(336, d), 9
+            corners = [tuple(map(float, at(q, d + e).split())) for q, e in [(292, -6.2), (292, 6.2), (379, -6.8), (379, 0), (379, 6.8)]]
+            box = min(x for x, _ in corners) - 8, min(y for _, y in corners) - 8, max(x for x, _ in corners) + 8, max(y for _, y in corners) + 8
+            specks = [at(300 + n * 13, d + (6 if n % 2 else -6)) for n in range(6)]
+        else:  # the hub
+            d, r, origin, reach = 37, 112, at(0, 0), 25
+            shape = f"M{at(150, -5)}A150 150 0 0 1 {at(150, 71.5)}L412 -12Z"  # only the part on the page
+            box = (250, -20, 420, 98)
+            specks = [at(147, 8 + n * 10) for n in range(6)]
+        here = i == on
+        clips += f'<clipPath id="key{i}"><path d="{shape}"/></clipPath><path id="arc{i}" d="M{at(r, d + reach)}A{r} {r} 0 0 0 {at(r, d - reach)}"/>'
+        edge = lambda x, y, kind: f'<path class="{kind}" fill-rule="evenodd" d="M{box[0]:.0f} {box[1]:.0f}H{box[2]:.0f}V{box[3]:.0f}H{box[0]:.0f}Z{shape}" transform="translate({x} {y})"{' filter="url(#soft)"' if kind == "in" else ""}/>'
+        dust = "".join(f'<circle class="dust" cx="{p.split()[0]}" cy="{p.split()[1]}" r="{1 + n % 3 * .5}" style="animation-delay:{.3 + n * .05:.2f}s"/>' for n, p in enumerate(specks)) if here else ""
+        word = f'><textPath href="#arc{i}" startOffset="50%">{name}</textPath></text>'
+        current = "" if not here else ' aria-current="page"' if exact else ' aria-current="true"'
+        keys += (f'<a class="key{" on" if here else ""}" href="{href}" aria-label="{name}"{current}><path fill="#151518" d="{shape}"/><g class="stone" style="transform-origin:{origin.replace(" ", "px ")}px"><path fill="url(#slate)" d="{shape}"/>'
                  f'<path class="red" fill="url(#granite)" d="{shape}"/><g clip-path="url(#key{i})" stroke="none">{edge(1.6, 1.8, "hi")}{edge(-1.8, -2, "lo")}{edge(4, 6, "in")}</g>'
-                 f'<g class="word"><text class="glow" filter="url(#halo)"{word}<text{word}</g></g>{dust}</g>')
-    return ('<svg viewBox="0 0 400 342" aria-hidden="true"><defs>' + texture("slate", "slate", 420, "#505057", "normal")
+                 f'<g class="word"><text class="glow" filter="url(#halo)"{word}<text{word}</g></g>{dust}</a>')
+    return ('<svg viewBox="0 0 400 342"><defs>' + texture("slate", "slate", 420, "#505057", "normal")
             + texture("brass", "brush", 70, "#c6b066", "soft-light", .4) + texture("steel", "brush", 70, "#a3a3a6", "soft-light", .5)
             + texture("marble", "marble", 300, "#f1eee7", "normal") + texture("granite", "cut", 96, "#7d3a2d", "soft-light")
             + clips + '<filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter><filter id="halo" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="3.2"/></filter>'
@@ -183,10 +226,11 @@ def compass(on):
             f'{disc(181, "url(#steel)")}{disc(167, "url(#marble)")}{disc(112, "url(#granite)")}<g fill="url(#brass)">{short}{long}</g>{lit}{keys}</g></svg>')
 
 
-WORDS = [68, 50, 32, 14]  # the angle of each menu word, top to bottom
+WORDS = [72, 57.5, 43, 28.5, 14]  # the angle of each menu word after Home, top to bottom
 
 PAGES = {  # path: (title, description, body, script)
     "": (me["name"], me["tagline"] + ".", home, grass),
+    "about/": ("About", f"{me['name']}. {me['tagline']}.", about_page + BAND, grass),
     "appearances/": ("Every event", f"Every conference and meetup {me['name']} has spoken at.", appearances + BAND, grass),
     "talks/": ("Talks", f"Conference talks by {me['name']} on AI agents, memory, MCP, voice and people.", talks_page + BAND, grass),
     "made/": ("Made", f"Small projects by {me['name']}.", made_page + BAND, grass),
@@ -196,17 +240,30 @@ PAGES = {  # path: (title, description, body, script)
     "404.html": ("Page not found", "", f'<p class="say">That page is not here. {link("/", "Go to the home page")}</p></header>\n<main id="main"></main>', ""),
 }
 # Old addresses keep working
-MOVED = {"bio/": "/", "experience/": "/", "articles/": "/media/#writing", "presentations/": "/talks/"}
+MOVED = {"bio/": "/about/", "experience/": "/about/", "articles/": "/media/#writing", "presentations/": "/talks/"}
+
+
+def sprout():
+    """The name on the home page. Grass grows behind it once as a hello, and again while it is held."""
+    blades = ""
+    for n in range(26):
+        k = (n * 37 % 26) / 26  # an even scatter
+        x, h, lean, w = 6 + n * 5.4, 34 + 50 * k, (n * 23 % 26 - 13) * min(1, .2 + n * .2), 1.5 + k
+        fill = ["fir", "brass", "granite", "fir", "blue", "rose"][n % 6]
+        blades += (f'<path fill="url(#s{fill})" style="--d:{abs(n - 9) * 28}ms" '
+                   f'd="M{x - w:.1f} 90C{x - w:.1f} {90 - h * .5:.1f} {x - w * .6 + lean * .25:.1f} {90 - h * .82:.1f} {x + lean:.1f} {90 - h:.1f}C{x + w + lean * .3:.1f} {90 - h * .78:.1f} {x + w:.1f} {90 - h * .48:.1f} {x + w:.1f} 90Z"/>')
+    stone = "".join(f'<pattern id="s{k}" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="{c}"/>'
+                    f'<image href="/assets/{"brush" if k == "brass" else "cut"}.webp" width="80" height="80" style="mix-blend-mode:{"soft-light" if k == "brass" else "overlay"}"/></pattern>'
+                    for k, c in {"fir": "#7b8d76", "brass": "#bda65f", "granite": "#96503f", "blue": "#98a8b6", "rose": "#c29c8b"}.items())
+    first = esc(me["name"].split()[0])
+    return f'<h1 class="hey"><button type="button" aria-description="Press to make the grass grow"><svg viewBox="0 0 150 90" aria-hidden="true"><defs>{stone}</defs>{blades}</svg><span>{first}</span></button></h1>'
 
 
 def header(path):
-    top = "h1" if path == "" else "p"
     section = "talks/" if path == "appearances/" else path
     on = next((i for i, (_, h) in enumerate(NAV) if h == "/" + section), None)
-    nav = "".join(f'<a href="{h}"{" aria-current=page" if h == "/" + path else " aria-current=true" if i == on else ""}>{t}</a>' for i, (t, h) in enumerate(NAV))
-    name = esc(me["name"]) if path == "" else f'<a href="/">{esc(me["name"])}</a>'
-    sub = f'<p>{esc(me["tagline"])}</p>' if path == "" else f'<h1>{esc(PAGES[path][0])}</h1>'
-    return f'<header class="hero"><div class="top"><div><{top} class="name">{name}</{top}>{sub}</div></div><nav aria-label="Main">{compass(on)}{nav}</nav>\n'
+    top = sprout() if path == "" else f'<p class="name"><a href="/">{esc(me["name"])}</a></p><h1>{esc(PAGES[path][0])}</h1>'
+    return f'<header class="hero"><div class="top"><div>{top}</div></div><nav aria-label="Main">{compass(on, section == path)}</nav>\n'
 
 
 FOOTER = (f'<footer id="hello"><p>Staying curious. <a class="u" href="mailto:{me["email"]}">Say hello</a></p><ul>'
@@ -253,7 +310,7 @@ def write(path, text):
 
 def preview(out):
     """All pages in one file. A small script shows one at a time, because a preview has no folders."""
-    names = {"": "home", "talks/": "talks", "made/": "made", "media/": "media", "contact/": "contact", "agents/": "agents", "appearances/": "events"}
+    names = {"": "home", "about/": "about", "talks/": "talks", "made/": "made", "media/": "media", "contact/": "contact", "agents/": "agents", "appearances/": "events"}
     shutil.copytree(f"{ROOT}/assets", f"{out}/assets", ignore=shutil.ignore_patterns("img", "jost*", "open-sans*", "share.jpg"), dirs_exist_ok=True)
     parts = []
     write(f"{out}/llms.txt", llms_txt())
