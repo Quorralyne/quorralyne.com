@@ -48,7 +48,7 @@ const B=[...svg.querySelectorAll('path')].map((p,i)=>{const m=p.getAttribute('d'
 let W=0,H,sx,sy,base,raf=0,seen=false,drawn=0,last=0,wind=0,speed=0,motes=[],owed=0;
 function setup(){const q=k.getBoundingClientRect(),v=svg.getBoundingClientRect();if(!v.width)return;const r=Math.min(devicePixelRatio||1,2);sx=v.width/150;sy=v.height/90;W=L+q.width+Math.max(0,Math.min(300,document.documentElement.clientWidth-q.right));base=UP+v.bottom-q.top;H=base+DN;
 cv.width=W*r;cv.height=H*r;cv.style.cssText=`left:${-L}px;top:${-UP}px;width:${W}px;height:${H}px`;c.setTransform(r,0,0,r,0,0);s=1;
-B.forEach(o=>{o.specks=[];const t=o.h*sy;for(let q=0;q<1;q+=.8/t)for(let m=0;m<4;m++)if(R()>.3)o.specks.push([q,(R()*2-1)*(o.w*sx*(1-q)**.6+.3),.5+.8*R(),.6+R(),.4+.6*R()])});k.classList.add('alive')}
+B.forEach(o=>{o.specks=[];const t=o.h*sy;for(let q=0;q<1;q+=.8/t)for(let m=0;m<4;m++)if(R()>.3)o.specks.push([q,(R()*2-1)*(o.w*sx*(1-q)**.6+.3),.5+.8*R(),.6+R(),.22+.42*R()])});k.classList.add('alive')}
 // Dust and glints lift off the tips and ride the wind
 const mote=()=>{const o=B[Math.random()*B.length|0];if(motes.length<130)motes.push({x:L+(o.x+o.lean)*sx+wind*18,y:base-o.h*o.g*sy*(.6+.4*Math.random()),vx:30+110*Math.random(),vy:-18-50*Math.random(),t:0,life:1+1.5*Math.random(),f:Math.random()*6,r:Math.random(),star:Math.random()<.4,fill:o.fill})};
 function step(now){raf=seen?requestAnimationFrame(step):0;const up=k.classList.contains('up'),magic=up&&k.magic;if(!up&&!motes.length&&Math.abs(wind)+Math.abs(speed)<.02&&now-drawn<30)return;drawn=now;
@@ -57,7 +57,7 @@ const dt=Math.min(.05,(now-last)/1000||.016),t=now/1000,rest=innerWidth<=740?.85
 speed+=((magic?1:up?.3:0)-wind)*26*dt-speed*3.4*dt;wind+=speed*dt;if(magic){owed+=dt*38;while(owed>1){owed--;mote()}}
 c.clearRect(0,0,W,H);
 B.forEach(o=>{o.g+=((up?1.06:rest)-o.g)*Math.min(1,dt*(up?5:2)*(1+.5*n(o.i)));const a=o.h/86,bend=((Math.sin(t*1.25-o.x*.03)+.5*Math.sin(t*2.3-o.x*.05+o.i))*(.7+.3*Math.sin(t*.4))*6+wind*(40+9*Math.sin(t*9-o.x*.09)+5*Math.sin(t*14+o.i)))*a,h=o.h*o.g*sy,low=1-Math.min(.35,(bend/95)**2),X=L+o.x*sx,tip=(o.lean*o.g+bend)*sx,w=o.w*sx;
-c.fillStyle=o.fill;c.globalAlpha=.38;c.beginPath();c.moveTo(X-w,base);c.quadraticCurveTo(X-w*.6,base-h*low*.5,X+tip,base-h*low);c.quadraticCurveTo(X+w,base-h*low*.5,X+w,base);c.fill();
+c.fillStyle=o.fill;c.globalAlpha=.24;c.beginPath();c.moveTo(X-w,base);c.quadraticCurveTo(X-w*.6,base-h*low*.5,X+tip,base-h*low);c.quadraticCurveTo(X+w,base-h*low*.5,X+w,base);c.fill();
 for(const d of o.specks){const q=d[0];c.globalAlpha=d[4];c.fillRect(X+tip*q*q+d[1],base-h*q*(1-(1-low)*q),d[2],d[3])}});
 motes=motes.filter(p=>{p.t+=dt;if(p.t>p.life)return false;p.x+=(p.vx*(.45+.55*Math.max(0,wind))+14*Math.sin(t*3+p.f))*dt;p.y+=(p.vy+22*Math.cos(t*4+p.f))*dt;const q=p.t/p.life,a=Math.min(1,q*6)*(1-q);
 if(p.star){const z=(2.5+4.5*p.r)*(.55+.45*Math.sin(t*9+p.f*3)),y=z*.16;c.fillStyle=p.r<.55?'#c79a2e':p.fill;c.globalAlpha=Math.min(1,a*1.5);c.beginPath();c.moveTo(p.x,p.y-z);c.quadraticCurveTo(p.x+y,p.y-y,p.x+z,p.y);c.quadraticCurveTo(p.x+y,p.y+y,p.x,p.y+z);c.quadraticCurveTo(p.x-y,p.y+y,p.x-z,p.y);c.quadraticCurveTo(p.x-y,p.y-y,p.x,p.y-z);c.fill()}
