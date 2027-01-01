@@ -4,7 +4,7 @@
     python3 build.py                  write the site in place
     python3 build.py --preview DIR    write one self-contained page to DIR, for a phone preview
 """
-import html, json, os, re, shutil, sys
+import html, json, math, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://www.quorralyne.com"
@@ -100,25 +100,32 @@ media_page = f'''<p class="say">Conversations about voice, mobile, leadership an
 <section id="writing"><h2>Writing</h2><ul class="l">
 {wrote}</ul></section></main>'''
 
-# Clockwise from the top of the compass
-NAV = [("Talks", "/talks/"), ("Made", "/made/"), ("Contact", "#hello"), ("Media", "/media/")]
+NAV = [("Talks", "/talks/"), ("Made", "/made/"), ("Media", "/media/"), ("Contact", "#hello")]
 
 
 def compass():
-    """Brass star inlaid in slate. The needle is turned by style.css."""
-    def points(n, turn, long, short, light, dark):
-        out = ""
-        for i in range(n):
-            a = 360 / n * i + turn
-            out += (f'<g transform="rotate({a:g} 112 112)"><path fill="{light}" d="M112 {112 - long}L{112 - short} {112 - short}L112 112Z"/>'
-                    f'<path fill="{dark}" d="M112 {112 - long}L{112 + short} {112 - short}L112 112Z"/></g>')
-        return out
-    ticks = "".join(f'<path d="M112 9v{6 if i % 3 else 10}" transform="rotate({i * 15} 112 112)"/>' for i in range(24) if i % 6)
-    return ('<svg viewBox="0 0 224 224" aria-hidden="true"><defs><pattern id="brass" width="96" height="96" patternUnits="userSpaceOnUse">'
-            '<rect width="96" height="96" fill="#c9b06a"/><image href="/assets/brush.webp" width="96" height="96" style="mix-blend-mode:soft-light"/></pattern></defs>'
-            f'<g stroke="#b8a263" stroke-width="1.2">{ticks}</g><circle cx="112" cy="112" r="36" fill="none" stroke="#b8a263" stroke-width="1.5"/>'
-            f'<g stroke="#26262b" stroke-width=".6">{points(4, 45, 38, 9, "#e4e0d7", "#98a8b6")}{points(4, 0, 48, 10, "url(#brass)", "#86713a")}'
-            '<g class="needle"><path fill="#a8503d" d="M112 54L118 112H106Z"/><path fill="#f4f0e6" d="M112 150L118 112H106Z"/><circle cx="112" cy="112" r="4.5" fill="#c9b06a"/></g></g></svg>')
+    """One corner of a large inlaid compass. Its centre is off the page, at 400,-60. Each menu word has its own ray."""
+    def at(r, deg):  # degrees from straight down, towards the left
+        a = math.radians(deg)
+        return f"{400 - r * math.sin(a):.1f} {r * math.cos(a) - 60:.1f}"
+
+    def texture(name, file, size, colour, blend, strength=1):
+        return (f'<pattern id="{name}" width="{size}" height="{size}" patternUnits="userSpaceOnUse"><rect width="{size}" height="{size}" fill="{colour}"/>'
+                f'<image href="/assets/{file}.webp" width="{size}" height="{size}" opacity="{strength}" style="mix-blend-mode:{blend}"/></pattern>')
+    disc = lambda r, fill: f'<circle cx="400" cy="-60" r="{r}" fill="{fill}"/>'
+    short = "".join(f'<path d="M{at(180, d - 3.4)}L{at(tip, d)}L{at(180, d + 3.4)}Z"/>' for d, tip in [(5, 376), (23, 376), (41, 376), (59, 376), (77, 376)])
+    long = "".join(f'<path d="M{at(30, d)}L{at(84, d - 7.5)}L{at(288, d)}L{at(84, d + 7.5)}Z"/>' for d in WORDS)
+    lit = long.replace("<path ", '<path class="lit" ')  # red granite, shown over the ray for the current page
+    return ('<svg viewBox="0 0 400 342" aria-hidden="true"><defs>' + texture("slate", "slate", 420, "#505057", "normal")
+            + texture("brass", "brush", 70, "#c6b066", "soft-light", .4) + texture("steel", "brush", 70, "#a3a3a6", "soft-light", .5)
+            + texture("marble", "marble", 300, "#f1eee7", "normal") + texture("granite", "cut", 96, "#7d3a2d", "soft-light")
+            + f'</defs><g stroke="#26262b" stroke-width="1">{disc(400, "url(#brass)")}{disc(384, "url(#slate)")}'
+            f'<path fill="none" d="M{at(288, 90)}A288 288 0 0 0 {at(288, 0)}"/>'
+            f'{disc(181, "url(#steel)")}{disc(167, "url(#marble)")}{disc(112, "url(#granite)")}<g fill="url(#brass)">{short}{long}</g><g fill="url(#granite)">{lit}</g></g></svg>')
+
+
+WORDS = [68, 50, 32, 14]  # the angle of each menu word, top to bottom
+
 PAGES = {  # path: (title, description, body, script)
     "": (me["name"], me["tagline"] + ".", home, home_script),
     "appearances/": ("Every event", f"Every conference and meetup {me['name']} has spoken at.", appearances, ""),
@@ -185,7 +192,8 @@ def preview(out):
     parts = []
     for path, name in names.items():
         part = header(path) + PAGES[path][2]
-        part = part.replace('id="main"', "").replace('id="brass"', f'id="brass-{name}"').replace('#brass)', f'#brass-{name})').replace('href="/assets/', 'href="assets/').replace('href="/#', 'href="#').replace('href="/"', 'href="#home"')
+        part = part.replace('id="main"', "").replace('href="/assets/', 'href="assets/').replace('href="/#', 'href="#').replace('href="/"', 'href="#home"')
+        part = re.sub(r'(<pattern id="|url\(#)(\w+)', rf'\1\2-{name}', part)
         for p, n in names.items():
             part = part.replace(f'href="/{p}"', f'href="#{n}"') if p else part
         parts.append(f'<div class="page" data-page="{name}"{"" if name == "home" else " hidden"}>{part}</div>')
