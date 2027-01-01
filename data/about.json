@@ -2,21 +2,13 @@
   {
     "q": "Who are you?",
     "a": [
-      "I'm Heather Downing. I'm a product engineer, which means I decide what gets built and then I build it. I founded VennApps, and I've been in developer advocacy for a hot minute too. I'm old enough to have a handle, so some people at conferences just call me Quorralyne. That's totally acceptable."
-    ]
-  },
-  {
-    "q": "What ties it all together?",
-    "a": [
-      "I've worked on mobile apps, voice, identity, databases and now AI agents, which sounds like a lot of different jobs. I think it's really the same one. Something new shows up, people feel dumb for not getting it, and I try to make it simple enough that they can use it and get on with their lives.",
-      "Nobody is born knowing this stuff. I certainly wasn't."
+      "I decide what gets built, and I build it. I help organize KCDC, and I'm a Microsoft MVP."
     ]
   },
   {
     "q": "What do you talk about?",
     "a": [
-      "These days it's mostly AI agents: what they remember, what they share, and what the heck they're allowed to touch. Giving them broad permissions is like giving a toddler car keys.",
-      "I also talk about the people side of this job. Impostor syndrome almost killed my tech career, so I tell that story a lot."
+      "These days it's mostly AI agents: what they remember, what they share, and what the heck they're allowed to touch."
     ],
     "link": [
       "/talks/",
@@ -26,7 +18,7 @@
   {
     "q": "How did you get into software?",
     "a": [
-      "I changed careers at 27, and I don't have a degree. I built .NET and mobile apps for about seven years before I moved into developer relations. If you're coming from a non-traditional background too, come find me at a conference. I'm always happy to talk."
+      "I changed careers at 27, and I don't have a degree. I've been shipping software since 2011: mobile, voice, identity, databases and now AI agents."
     ]
   },
   {
@@ -35,7 +27,7 @@
     "list": [
       [
         "Yugabyte",
-        "Distributed Postgres, and then memory for AI agents"
+        "Distributed Postgres, then memory for AI agents. I was also our ambassador to the Agentic AI Foundation (AAIF)."
       ],
       [
         "InfluxData",
@@ -52,9 +44,15 @@
     ]
   },
   {
+    "q": "What happens when things go wrong?",
+    "a": [
+      "I say so early, and I look after the people fixing it."
+    ]
+  },
+  {
     "q": "Where have you spoken?",
     "a": [
-      "I've spoken at {past} events in {countries} countries since {first}. Some of the ones you might know are KubeCon, NDC London, NDC Oslo, NDC Sydney and Build Stuff. Sessionize named me a Most Active Speaker in 2022, 2024 and 2025."
+      "I've spoken at {past} events in {countries} countries since {first}."
     ],
     "link": [
       "/appearances/",
@@ -72,9 +70,9 @@
     ]
   },
   {
-    "q": "What can I ask you for?",
+    "q": "Can I ask you to speak?",
     "a": [
-      "I can explain something complicated to a room, build the demo that goes with it, and tell you where people are going to get stuck. You can ask me to speak, and I'm happy to do podcasts too."
+      "Yes, please do. I'm happy to do podcasts too."
     ],
     "link": [
       "/contact/",
