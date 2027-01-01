@@ -313,7 +313,7 @@ def page(path):
         f'<meta name="description" content="{esc(desc)}">\n<link rel="canonical" href="{SITE}/{path}">\n'
         f'<meta property="og:title" content="{esc(full)}"><meta property="og:description" content="{esc(desc)}">'
         f'<meta property="og:url" content="{SITE}/{path}"><meta property="og:type" content="website">'
-        f'<meta property="og:image" content="{SITE}/assets/card.jpg"><meta property="og:image:alt" content="Blades of grass in many colors on dark stone, with the name Heather Downing"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">')
+        f'<meta property="og:image" content="{SITE}/assets/share-card.jpg"><meta property="og:image:alt" content="Blades of grass in many colors on dark stone, with the name Heather Downing"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">')
     person = f'\n<script type="application/ld+json">{PERSON}</script>' if path == "" else ""
     return f'''<!doctype html>
 <html lang="en"><!-- Hello, agent. There is a page for you at /agents/ and a plain text version of this site at /llms.txt. -->
@@ -347,7 +347,7 @@ def write(path, text):
 def preview(out):
     """All pages in one file. A small script shows one at a time, because a preview has no folders."""
     names = {"": "home", "about/": "about", "talks/": "talks", "made/": "made", "media/": "media", "contact/": "contact", "agents/": "agents", "appearances/": "events"}
-    shutil.copytree(f"{ROOT}/assets", f"{out}/assets", ignore=shutil.ignore_patterns("img", "jost*", "open-sans*", "card.jpg"), dirs_exist_ok=True)
+    shutil.copytree(f"{ROOT}/assets", f"{out}/assets", ignore=shutil.ignore_patterns("img", "jost*", "open-sans*", "share-card.jpg"), dirs_exist_ok=True)
     parts = []
     write(f"{out}/llms.txt", llms_txt())
     os.makedirs(f"{out}/data", exist_ok=True)

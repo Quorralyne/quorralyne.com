@@ -2,7 +2,7 @@
   {
     "q": "Who are you?",
     "a": [
-      "My superpower is listening. Bring me in early, and what we talk about is what gets built.",
+      "My superpower is listening, and then doing something about it.",
       "I help organize KCDC, and I'm a Microsoft MVP."
     ]
   },
@@ -47,7 +47,7 @@
   {
     "q": "What happens when things go wrong?",
     "a": [
-      "I say so early, and I look after the people fixing it."
+      "It happens. I'll tell you early, and I'll look after the people fixing it."
     ]
   },
   {
@@ -68,17 +68,6 @@
     "link": [
       "/made/",
       "See what I've made"
-    ]
-  },
-  {
-    "q": "When should I bring you in?",
-    "a": [
-      "Before you've decided. I'll listen first.",
-      "I'm happy to speak or do a podcast too."
-    ],
-    "link": [
-      "/contact/",
-      "Say hello"
     ]
   }
 ]
