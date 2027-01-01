@@ -1,10 +1,18 @@
 # quorralyne.com
 
-Static port of the original Wix site (captured 2026-11-30). Plain HTML and CSS, no build step.
+Heather Downing's site. Plain HTML, CSS and a little JavaScript, built from data files by one Python script with no packages to install.
 
-- Pages: `index.html`, `bio/`, `presentations/`, `appearances/`, `experience/`, `articles/`, `media/`
-- Styles: `assets/style.css` · Photos: `assets/img/` · Fonts: `assets/fonts/` (Jost, Open Sans, both SIL OFL)
-- `data/*.json`: the same content as structured data, for the rebuild
+## Change something
+1. Edit a file in `data/`: `profile.json` (intro, currently, previously, links), `appearances.json` (events), `presentations.json` (talk descriptions), `projects.json`, `media.json` or `articles.json`.
+2. Run `python3 build.py`. It rewrites every page. Do not edit the HTML by hand.
+3. Commit the data and the pages together.
+
+An event needs `name`, `details` (place, then date), `talks`, `month` (0 if not known) and `source` (`sessionize` or `manual`). Add `"upcoming": true` until it has happened, then remove it.
+
+- Pages: home, `talks/`, `made/`, `media/`, `appearances/` and `404.html`. `bio/`, `experience/`, `presentations/` and `articles/` forward to their replacements.
+- Look: `assets/style.css`. Timeline: `assets/timeline.js`. The stone and brass textures were generated with code and are not photos.
+- Fonts: Hedvig Letters Serif and Sans, self-hosted, SIL Open Font License.
+- There is no automatic Sessionize refresh. Sessionize offers its API to event organizers, not to speakers.
 
 ## Publish on GitHub Pages
 1. Push this folder to the repo's `main` branch.
@@ -19,9 +27,10 @@ Static port of the original Wix site (captured 2026-11-30). Plain HTML and CSS, 
 
 Remove the old Wix records for the same hosts.
 
-## Differences from the Wix version
-- Brandon Grotesque (licensed through Wix) is replaced by Jost.
-- Wix stock photos (8 on Presentations, 2 on Articles) are replaced by free lookalikes in `assets/img/talk-*.jpg` and `article-*.jpg`:
+## Old images
+
+`assets/img/` is from the 2017 site. The new pages do not use it. Credits for the stock photos in it:
+
   - Unsplash License: talk-1 Aleksandr Zaitsev, talk-3 Štefan Štefančík, talk-4 Aristo Rinjuang, talk-5 Christina @ wocintechchat.com,
     talk-7 Vitaly Gariev, talk-8 Thai Nguyen, article-1 Marc Mintel.
   - Burst (Shopify) licence, terms not yet confirmed: talk-2 Angelique Downing, talk-9 Matthew Henry, article-2 rawpixel.

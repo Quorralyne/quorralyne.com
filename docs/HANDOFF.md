@@ -2,6 +2,10 @@
 
 Written on 31 December 2026 for the session that continues this work. It records where the site stands, what was decided, and what comes next.
 
+## Update, 1 January 2027
+
+The redesign is built on the branch `claude/eloquent-feynman-umpfgq` and is waiting for Heather's approval. Until it is merged, `main` still serves the old site described below. See `README.md` for how the new site is built. Heather chose inlaid stone, small type, separate pages and no photos.
+
 ## Where things stand
 
 - The site is live at https://www.quorralyne.com. GitHub Pages serves it from the `main` branch of this repo, at the root folder. HTTPS is enforced, and the apex domain redirects to `www`.

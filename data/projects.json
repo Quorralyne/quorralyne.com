@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Em-Oh-Gee",
+    "url": "https://github.com/Quorralyne/Em-Oh-Gee-Game-CC",
+    "about": "A first-person horse race. I built it with an AI agent, using prompts made only of emoji.",
+    "year": "2026"
+  },
+  {
+    "title": "Starting From Zero",
+    "url": "https://github.com/Quorralyne/starting-from-zero",
+    "about": "A small safety net for database migrations written by AI.",
+    "year": "2026"
+  },
+  {
+    "title": "Time machine dashboard",
+    "url": "https://github.com/Quorralyne/DeLoreanMonitoring",
+    "about": "Live metrics from a car that travels through time.",
+    "year": "2025"
+  },
+  {
+    "title": "Red alert",
+    "url": "https://github.com/Quorralyne/LCARS-Alexa-Skill-WebAPI",
+    "about": "A voice skill that answers like a starship computer.",
+    "year": "2017"
+  }
+]

@@ -1,179 +1,730 @@
 [
   {
+    "year": "2027",
+    "events": [
+      {
+        "name": "NDC London",
+        "details": [
+          "London, UK",
+          "2027"
+        ],
+        "talks": [
+          "What a Database Team Discovers Building an MCP Server"
+        ],
+        "month": 0,
+        "source": "manual",
+        "upcoming": true
+      },
+      {
+        "name": "IglooConf",
+        "details": [
+          "",
+          "2027"
+        ],
+        "talks": [
+          "Your Agents Have Amnesia: Lessons from Building a Memory Layer for Multi-Agent Systems"
+        ],
+        "month": 0,
+        "source": "manual",
+        "upcoming": true
+      }
+    ]
+  },
+  {
+    "year": "2026",
+    "events": [
+      {
+        "name": "Momentum",
+        "details": [
+          "Cincinnati, USA",
+          "October 15, 2026"
+        ],
+        "talks": [
+          "Imposter Syndrome: Overcoming Self-Doubt in Success"
+        ],
+        "month": 10,
+        "source": "manual"
+      },
+      {
+        "name": "Postgres Summit US",
+        "details": [
+          "New York, USA",
+          "September 30 to October 2, 2026"
+        ],
+        "talks": [
+          "Agent Memory Is Three Postgres Extensions in a Trench Coat"
+        ],
+        "month": 9,
+        "source": "manual"
+      },
+      {
+        "name": "MLOps Community: Memory for LLMs",
+        "details": [
+          "Silicon Valley, USA",
+          "Aug 2026"
+        ],
+        "talks": [],
+        "month": 8,
+        "source": "manual"
+      },
+      {
+        "name": "MCP Dev Summit Mumbai",
+        "details": [
+          "Mumbai, India",
+          "June 14 to 15, 2026"
+        ],
+        "talks": [
+          "What a Database Team Discovers Building an MCP Server"
+        ],
+        "month": 6,
+        "source": "manual"
+      },
+      {
+        "name": "AI Engineer World's Fair",
+        "details": [
+          "San Francisco, USA",
+          "June 29 to July 2, 2026"
+        ],
+        "talks": [
+          "Agent Memory Is a Solved Problem. Agent Learning Is Not."
+        ],
+        "month": 6,
+        "source": "manual"
+      },
+      {
+        "name": "CommunityDays KC",
+        "details": [
+          "Kansas City, USA",
+          "May 28 to 29, 2026"
+        ],
+        "talks": [
+          "Building AI Feedback Loops in .NET with MCP"
+        ],
+        "month": 5,
+        "source": "manual"
+      },
+      {
+        "name": "O'Reilly Software Development Superstream",
+        "details": [
+          "Online",
+          "April 16, 2026"
+        ],
+        "talks": [
+          "AI Agents Need Permission Slips"
+        ],
+        "month": 4,
+        "source": "manual"
+      },
+      {
+        "name": "NDC Sydney",
+        "details": [
+          "Sydney, Australia",
+          "Apr 2026"
+        ],
+        "talks": [
+          "AI Agents Need Permission Slips",
+          "Distributed Databases: What Could Possibly Go Wrong?"
+        ],
+        "month": 4,
+        "source": "manual"
+      },
+      {
+        "name": "KC Postgres and DevOps KC",
+        "details": [
+          "Kansas City, USA",
+          "February 23, 2026"
+        ],
+        "talks": [
+          "Streamlining Database and Developer Work"
+        ],
+        "month": 2,
+        "source": "manual"
+      },
+      {
+        "name": "NDC London",
+        "details": [
+          "London, UK",
+          "January 26 to 30, 2026"
+        ],
+        "talks": [
+          "AI Agents Need Permission Slips"
+        ],
+        "month": 1,
+        "source": "manual"
+      }
+    ]
+  },
+  {
+    "year": "2025",
+    "events": [
+      {
+        "name": "Øredev",
+        "details": [
+          "Malmö, Sweden",
+          "Nov 2025"
+        ],
+        "talks": [
+          "Back to the Future of Time Series Data"
+        ],
+        "month": 11,
+        "source": "manual"
+      },
+      {
+        "name": "Distributed SQL Summit",
+        "details": [
+          "Atlanta, USA",
+          "November 10, 2025"
+        ],
+        "talks": [
+          "Host and MC"
+        ],
+        "month": 11,
+        "source": "manual"
+      },
+      {
+        "name": "DEVintersection",
+        "details": [
+          "Orlando, USA",
+          "October 7 to 9, 2025"
+        ],
+        "talks": [
+          "Imposter Syndrome: Overcoming Self-Doubt in Success"
+        ],
+        "month": 10,
+        "source": "manual"
+      },
+      {
+        "name": "HelloStavanger",
+        "details": [
+          "Stavanger, Norway",
+          "Oct 2025"
+        ],
+        "talks": [
+          "AI Agents Need Permission Slips"
+        ],
+        "month": 10,
+        "source": "manual"
+      },
+      {
+        "name": ".NET Day Switzerland",
+        "details": [
+          "Zürich, Switzerland",
+          "Aug 2025"
+        ],
+        "talks": [],
+        "month": 8,
+        "source": "sessionize"
+      },
+      {
+        "name": "NDC Oslo",
+        "details": [
+          "Oslo, Norway",
+          "May 2025"
+        ],
+        "talks": [],
+        "month": 5,
+        "source": "sessionize"
+      },
+      {
+        "name": "NDC Melbourne",
+        "details": [
+          "Melbourne, Australia",
+          "Apr 2025"
+        ],
+        "talks": [],
+        "month": 4,
+        "source": "sessionize"
+      },
+      {
+        "name": "NDC London",
+        "details": [
+          "London, UK",
+          "Jan 2025"
+        ],
+        "talks": [],
+        "month": 1,
+        "source": "sessionize"
+      }
+    ]
+  },
+  {
+    "year": "2024",
+    "events": [
+      {
+        "name": "Build Stuff Lithuania",
+        "details": [
+          "Vilnius, Lithuania",
+          "Nov 2024"
+        ],
+        "talks": [],
+        "month": 11,
+        "source": "sessionize"
+      },
+      {
+        "name": "NDC Porto",
+        "details": [
+          "Porto, Portugal",
+          "Oct 2024"
+        ],
+        "talks": [],
+        "month": 10,
+        "source": "sessionize"
+      },
+      {
+        "name": "DEVintersection",
+        "details": [
+          "Las Vegas, USA",
+          "Sep 2024"
+        ],
+        "talks": [],
+        "month": 9,
+        "source": "sessionize"
+      },
+      {
+        "name": "Copenhagen Developers Festival",
+        "details": [
+          "Copenhagen, Denmark",
+          "Aug 2024"
+        ],
+        "talks": [],
+        "month": 8,
+        "source": "sessionize"
+      },
+      {
+        "name": "NDC Oslo",
+        "details": [
+          "Oslo, Norway",
+          "Jun 2024"
+        ],
+        "talks": [],
+        "month": 6,
+        "source": "sessionize"
+      },
+      {
+        "name": "NDC Sydney",
+        "details": [
+          "Sydney, Australia",
+          "Feb 2024"
+        ],
+        "talks": [],
+        "month": 2,
+        "source": "sessionize"
+      },
+      {
+        "name": "NDC London",
+        "details": [
+          "London, UK",
+          "Jan 2024"
+        ],
+        "talks": [],
+        "month": 1,
+        "source": "sessionize"
+      }
+    ]
+  },
+  {
+    "year": "2023",
+    "events": [
+      {
+        "name": "DevConf",
+        "details": [
+          "Łódź, Poland",
+          "Nov 2023"
+        ],
+        "talks": [],
+        "month": 11,
+        "source": "sessionize"
+      },
+      {
+        "name": "Build Stuff Lithuania",
+        "details": [
+          "Vilnius, Lithuania",
+          "Nov 2023"
+        ],
+        "talks": [],
+        "month": 11,
+        "source": "sessionize"
+      },
+      {
+        "name": "Denver Dev Day",
+        "details": [
+          "Denver, USA",
+          "Oct 2023"
+        ],
+        "talks": [],
+        "month": 10,
+        "source": "sessionize"
+      },
+      {
+        "name": "Connectaha",
+        "details": [
+          "Omaha, USA",
+          "Apr 2023"
+        ],
+        "talks": [],
+        "month": 4,
+        "source": "sessionize"
+      }
+    ]
+  },
+  {
+    "year": "2022",
+    "events": [
+      {
+        "name": "NDC Sydney",
+        "details": [
+          "Sydney, Australia",
+          "Oct 2022"
+        ],
+        "talks": [],
+        "month": 10,
+        "source": "sessionize"
+      },
+      {
+        "name": "NDC Oslo",
+        "details": [
+          "Oslo, Norway",
+          "Sep 2022"
+        ],
+        "talks": [],
+        "month": 9,
+        "source": "sessionize"
+      },
+      {
+        "name": "NDC Melbourne",
+        "details": [
+          "Melbourne, Australia",
+          "Jun 2022"
+        ],
+        "talks": [],
+        "month": 6,
+        "source": "sessionize"
+      },
+      {
+        "name": "Techorama Belgium",
+        "details": [
+          "Antwerp, Belgium",
+          "May 2022"
+        ],
+        "talks": [],
+        "month": 5,
+        "source": "sessionize"
+      },
+      {
+        "name": "NDC London",
+        "details": [
+          "London, UK",
+          "May 2022"
+        ],
+        "talks": [],
+        "month": 5,
+        "source": "sessionize"
+      },
+      {
+        "name": "NDC Porto",
+        "details": [
+          "Porto, Portugal",
+          "Apr 2022"
+        ],
+        "talks": [],
+        "month": 4,
+        "source": "sessionize"
+      }
+    ]
+  },
+  {
+    "year": "2021",
+    "events": [
+      {
+        "name": "NDC Oslo",
+        "details": [
+          "Oslo, Norway",
+          "Nov 2021"
+        ],
+        "talks": [],
+        "month": 11,
+        "source": "sessionize"
+      },
+      {
+        "name": "Build Stuff Lithuania",
+        "details": [
+          "Vilnius, Lithuania",
+          "Nov 2021"
+        ],
+        "talks": [],
+        "month": 11,
+        "source": "sessionize"
+      },
+      {
+        "name": "Live Coders International Women's Day Challenge",
+        "details": [
+          "",
+          "Mar 2021"
+        ],
+        "talks": [],
+        "month": 3,
+        "source": "sessionize"
+      }
+    ]
+  },
+  {
+    "year": "2020",
+    "events": [
+      {
+        "name": "NDC Oslo",
+        "details": [
+          "Oslo, Norway",
+          "Jun 2020"
+        ],
+        "talks": [],
+        "month": 6,
+        "source": "sessionize"
+      },
+      {
+        "name": "AntarctiConf",
+        "details": [
+          "Antarctica",
+          "January 5 to 21, 2020"
+        ],
+        "talks": [
+          "The Care and Feeding of Software Engineers"
+        ],
+        "month": 1,
+        "source": "manual"
+      },
+      {
+        "name": "NDC London",
+        "details": [
+          "London, UK",
+          "Jan 2020"
+        ],
+        "talks": [],
+        "month": 1,
+        "source": "sessionize"
+      }
+    ]
+  },
+  {
     "year": "2019",
     "events": [
       {
-        "name": "JFOKUS",
+        "name": "Build Stuff Lithuania",
         "details": [
-          "Stockholm, Sweden",
-          "February 5-6, 2019"
+          "Vilnius, Lithuania",
+          "November 13 to 17, 2019"
         ],
-        "talks": [
-          "Google vs Alexa: Battle of the Bots"
-        ]
+        "talks": [],
+        "month": 11,
+        "source": "manual"
       },
       {
-        "name": "SWETUGG",
+        "name": "Live! 360 Orlando",
         "details": [
-          "Stockholm, Sweden",
-          "February 7-8, 2019"
+          "Orlando, USA",
+          "Nov 2019"
         ],
-        "talks": [
-          "Building for Alexa with Web API"
-        ]
+        "talks": [],
+        "month": 11,
+        "source": "sessionize"
       },
       {
-        "name": "VISUAL STUDIO LIVE",
+        "name": "Techorama Netherlands",
         "details": [
-          "Las Vegas, Nevada",
-          "March 3-8, 2019"
+          "Ede, Netherlands",
+          "October 1 to 2, 2019"
         ],
-        "talks": [
-          "The Visible Developer: Why You Shouldn't Blend In",
-          "Google vs Alexa: Battle of the Bots"
-        ]
+        "talks": [],
+        "month": 10,
+        "source": "manual"
       },
       {
-        "name": "NDC COPENHAGEN",
+        "name": "NDC Sydney",
         "details": [
-          "Copenhagen, Denmark",
-          "March 27-29, 2019"
+          "Sydney, Australia",
+          "October 14 to 18, 2019"
         ],
-        "talks": [
-          "Real World Guide to Web API on Azure"
-        ]
+        "talks": [],
+        "month": 10,
+        "source": "manual"
       },
       {
-        "name": "LUCERNE USER GROUP",
+        "name": "CDCD",
         "details": [
-          "Lucerne, Switzerland",
-          "April 1st, 2019"
+          "Punta Cana, Dominican Republic",
+          "Oct 2019"
         ],
-        "talks": [
-          "Google vs Alexa: Battle of the Bots"
-        ]
+        "talks": [],
+        "month": 10,
+        "source": "sessionize"
       },
       {
-        "name": "CODESTOCK",
+        "name": "Seattle CodeCamp",
         "details": [
-          "Knoxville, Tennessee",
-          "April 12-13, 2019"
+          "Seattle, USA",
+          "Sep 2019"
         ],
-        "talks": [
-          "The Visible Developer: Why You Shouldn't Blend In",
-          "TDD with Kotlin"
-        ]
+        "talks": [],
+        "month": 9,
+        "source": "sessionize"
       },
       {
-        "name": "KC .NET USER GROUP",
+        "name": "THAT Conference",
         "details": [
-          "Kansas City, Missouri, USA",
-          "April 23, 2019"
+          "Wisconsin Dells, USA",
+          "August 5 to 8, 2019"
         ],
         "talks": [
-          "Real World Guide to Web API on Azure"
-        ]
-      },
-      {
-        "name": "BUILDSTUFF ESPANA",
-        "details": [
-          "Malaga, Spain",
-          "May 4-5, 2019"
+          "Real World Guide to Web API Authentication on Azure"
         ],
-        "talks": [
-          "The Visible Developer: Why You Shouldn't Blend In"
-        ]
-      },
-      {
-        "name": "TECHORAMA BELGIUM",
-        "details": [
-          "Antwerp, Belgium",
-          "May 20-22, 2019"
-        ],
-        "talks": [
-          "The Care and Feeding of Software Engineers",
-          "Building for Alexa with Web API"
-        ]
-      },
-      {
-        "name": "DEVSUM",
-        "details": [
-          "Stockholm, Sweden",
-          "May 23-24, 2019"
-        ],
-        "talks": [
-          "The Visible Developer: Why You Shouldn't Blend In"
-        ]
-      },
-      {
-        "name": "NDC OSLO",
-        "details": [
-          "Oslo, Norway",
-          "June 17-21, 2019"
-        ],
-        "talks": [
-          "The Visible Developer: Why You Shouldn't Blend In"
-        ]
+        "month": 8,
+        "source": "manual"
       },
       {
         "name": "KCDC",
         "details": [
-          "Kansas City, Missouri, USA",
-          "July 17-19, 2019"
+          "Kansas City, USA",
+          "July 17 to 19, 2019"
         ],
         "talks": [
           "Demystifying User Management for Voice Apps"
-        ]
+        ],
+        "month": 7,
+        "source": "manual"
       },
       {
-        "name": "THAT CONFERENCE",
+        "name": "NDC Oslo",
         "details": [
-          "Wisconsin Dells, Wisconsin, USA",
-          "August 5-8, 2019"
+          "Oslo, Norway",
+          "June 17 to 21, 2019"
         ],
         "talks": [
-          "Real World Guide to Web API Authentication on Azure"
-        ]
+          "The Visible Developer: Why You Shouldn't Blend In"
+        ],
+        "month": 6,
+        "source": "manual"
       },
       {
-        "name": "TECHORAMA NETHERLANDS",
+        "name": "Build Stuff España",
         "details": [
-          "Ede, The Netherlands",
-          "October 1-2, 2019"
+          "Malaga, Spain",
+          "May 4 to 5, 2019"
         ],
         "talks": [
-          "TBD"
-        ]
+          "The Visible Developer: Why You Shouldn't Blend In"
+        ],
+        "month": 5,
+        "source": "manual"
       },
       {
-        "name": "NDC SYDNEY",
+        "name": "Techorama Belgium",
         "details": [
-          "Sydney, Australia",
-          "October 14-18, 2019"
+          "Antwerp, Belgium",
+          "May 20 to 22, 2019"
         ],
         "talks": [
-          "TBD"
-        ]
+          "The Care and Feeding of Software Engineers",
+          "Building for Alexa with Web API"
+        ],
+        "month": 5,
+        "source": "manual"
       },
       {
-        "name": "BUILDSTUFF LT",
+        "name": "DevSum",
         "details": [
-          "Vilnius, Lithuania",
-          "November 13-17, 2019"
+          "Stockholm, Sweden",
+          "May 23 to 24, 2019"
         ],
         "talks": [
-          "TBD"
-        ]
+          "The Visible Developer: Why You Shouldn't Blend In"
+        ],
+        "month": 5,
+        "source": "manual"
       },
       {
-        "name": "ANTARCTICONF",
+        "name": "Lucerne User Group",
         "details": [
-          "Coral Princess, Antarctica",
-          "January 5-21, 2020"
+          "Lucerne, Switzerland",
+          "April 1, 2019"
         ],
         "talks": [
-          "The Care and Feeding of Software Engineers"
-        ]
+          "Google vs Alexa: Battle of the Bots"
+        ],
+        "month": 4,
+        "source": "manual"
+      },
+      {
+        "name": "CodeStock",
+        "details": [
+          "Knoxville, USA",
+          "April 12 to 13, 2019"
+        ],
+        "talks": [
+          "The Visible Developer: Why You Shouldn't Blend In",
+          "TDD with Kotlin"
+        ],
+        "month": 4,
+        "source": "manual"
+      },
+      {
+        "name": "KC .NET User Group",
+        "details": [
+          "Kansas City, USA",
+          "April 23, 2019"
+        ],
+        "talks": [
+          "Real World Guide to Web API on Azure"
+        ],
+        "month": 4,
+        "source": "manual"
+      },
+      {
+        "name": "Visual Studio Live",
+        "details": [
+          "Las Vegas, USA",
+          "March 3 to 8, 2019"
+        ],
+        "talks": [
+          "The Visible Developer: Why You Shouldn't Blend In",
+          "Google vs Alexa: Battle of the Bots"
+        ],
+        "month": 3,
+        "source": "manual"
+      },
+      {
+        "name": "NDC Copenhagen",
+        "details": [
+          "Copenhagen, Denmark",
+          "March 27 to 29, 2019"
+        ],
+        "talks": [
+          "Real World Guide to Web API on Azure"
+        ],
+        "month": 3,
+        "source": "manual"
+      },
+      {
+        "name": "Jfokus",
+        "details": [
+          "Stockholm, Sweden",
+          "February 5 to 6, 2019"
+        ],
+        "talks": [
+          "Google vs Alexa: Battle of the Bots"
+        ],
+        "month": 2,
+        "source": "manual"
+      },
+      {
+        "name": "Swetugg",
+        "details": [
+          "Stockholm, Sweden",
+          "February 7 to 8, 2019"
+        ],
+        "talks": [
+          "Building for Alexa with Web API"
+        ],
+        "month": 2,
+        "source": "manual"
       }
     ]
   },
@@ -181,222 +732,240 @@
     "year": "2018",
     "events": [
       {
-        "name": "CODEMASH",
+        "name": "Live! 360: Artificial Intelligence Live",
         "details": [
-          "Sandusky, Ohio, USA",
-          "January 9-12, 2018"
+          "Orlando, USA",
+          "December 2 to 7, 2018"
         ],
         "talks": [
-          "Imposter Syndrome: Overcoming Self-Doubt in Success"
-        ]
-      },
-      {
-        "name": "NDC LONDON",
-        "details": [
-          "London, England, UK",
-          "January 15-19, 2018"
-        ],
-        "talks": [
-          "Speak To Me: Voice App Development Practices",
-          "The Hello World Show LIVE"
-        ]
-      },
-      {
-        "name": "DNN SUMMIT",
-        "details": [
-          "Denver, Colorado, USA",
-          "February 6-10, 2018"
-        ],
-        "talks": [
-          "Smaller Not Taller: Defeating the Mobile Application Architecture giant",
-          "Building for Alexa with Web API"
-        ]
-      },
-      {
-        "name": "KC .NET USER GROUP",
-        "details": [
-          "Kansas City, Missouri, USA",
-          "March 22, 2018"
-        ],
-        "talks": [
-          "Google vs Alexa: Battle of the Bots"
-        ]
-      },
-      {
-        "name": "KALAMAZOOX",
-        "details": [
-          "Kalamazoo, Michigan, USA",
-          "April 21, 2018"
-        ],
-        "talks": [
-          "Technology Is Easy, Humans Are Hard"
-        ]
-      },
-      {
-        "name": "BUILD STUFF MALLORCA",
-        "details": [
-          "Mallorca, Spain",
-          "May 5-6, 2018"
-        ],
-        "talks": [
-          "Google vs Alexa: Battle of the Bots"
-        ]
-      },
-      {
-        "name": "NDC MINNESOTA",
-        "details": [
-          "St Paul, Minnesota, USA",
-          "May 7-10, 2018"
-        ],
-        "talks": [
-          "The Hello World Show LIVE"
-        ]
-      },
-      {
-        "name": "SDD LONDON",
-        "details": [],
-        "talks": []
-      },
-      {
-        "name": "SDD LONDON",
-        "details": [],
-        "talks": []
-      },
-      {
-        "name": "SDD LONDON",
-        "details": [
-          "London, England, UK",
-          "May 14-18, 2018",
-          "London, England, UK",
-          "May 14-18, 2018",
-          "London, England, UK",
-          "May 14-18, 2018"
-        ],
-        "talks": [
-          "Smaller Not Taller: Defeating the Mobile Application Architecture giant",
-          "Google vs Alexa: Battle of the Bots",
-          "Smaller Not Taller: Defeating the Mobile Application Architecture giant",
-          "Google vs Alexa: Battle of the Bots",
-          "Smaller Not Taller: Defeating the Mobile Application Architecture giant",
-          "Google vs Alexa: Battle of the Bots"
-        ]
-      },
-      {
-        "name": "TECHORAMA",
-        "details": [
-          "Antwerp, Belgium",
-          "May 22-24, 2018"
-        ],
-        "talks": [
-          "Imposter Syndrome: Overcoming Self-Doubt in Success",
-          "The Visible Developer: Why You Shouldn't Blend In"
-        ]
-      },
-      {
-        "name": "DEVSUM",
-        "details": [
-          "Stockholm, Sweden",
-          "May 30 - June 1, 2018"
-        ],
-        "talks": [
-          "Imposter Syndrome: Overcoming Self-Doubt in Success"
-        ]
-      },
-      {
-        "name": "DEV DAYS HELSINKI",
-        "details": [
-          "Helsinki, Finland",
-          "June 4-5, 2018"
-        ],
-        "talks": [
-          "TBD"
-        ]
-      },
-      {
-        "name": "NDC OSLO",
-        "details": [
-          "Oslo, Norway",
-          "June 11-15, 2018"
-        ],
-        "talks": [
-          "The Hello World Show LIVE",
-          "Google vs Alexa: Battle of the Bots"
-        ]
-      },
-      {
-        "name": "KCDC",
-        "details": [
-          "Kansas City, Missouri, USA",
-          "July 11-13, 2018"
-        ],
-        "talks": [
+          "Speak to Me: Voice App Conversation Practices",
           "Building for Alexa with Web API",
-          "Google Assistant vs Alexa: Battle of the Bots (Half day workshop)"
-        ]
+          "Externalizing Conversational Context"
+        ],
+        "month": 12,
+        "source": "manual"
       },
       {
-        "name": "NDC SYDNEY",
+        "name": "Build Stuff Lithuania",
+        "details": [
+          "Vilnius, Lithuania",
+          "November 14 to 18, 2018"
+        ],
+        "talks": [
+          "The Visible Developer: Why You Shouldn't Blend In"
+        ],
+        "month": 11,
+        "source": "manual"
+      },
+      {
+        "name": "Techorama Netherlands",
+        "details": [
+          "Ede, Netherlands",
+          "October 1 to 3, 2018"
+        ],
+        "talks": [
+          "Google vs Alexa: Battle of the Bots",
+          "Imposter Syndrome: Overcoming Self-Doubt in Success"
+        ],
+        "month": 10,
+        "source": "manual"
+      },
+      {
+        "name": "KanDDDinsky",
+        "details": [
+          "Berlin, Germany",
+          "October 18 to 19, 2018"
+        ],
+        "talks": [
+          "Speak to Me: Voice App Conversation Practices"
+        ],
+        "month": 10,
+        "source": "manual"
+      },
+      {
+        "name": "NDC Sydney",
         "details": [
           "Sydney, Australia",
-          "September 17-21, 2018"
+          "September 17 to 21, 2018"
         ],
         "talks": [
           "The Visible Developer: Why You Shouldn't Blend In",
           "Android TDD with Kotlin"
-        ]
+        ],
+        "month": 9,
+        "source": "manual"
       },
       {
-        "name": "DEVCONF",
+        "name": "DevConf",
         "details": [
           "Krakow, Poland",
-          "September 26-28, 2018"
+          "September 26 to 28, 2018"
         ],
         "talks": [
           "Google vs Alexa: Battle of the Bots"
-        ]
+        ],
+        "month": 9,
+        "source": "manual"
       },
       {
-        "name": "TECHORAMA NETHERLANDS",
+        "name": "KCDC",
         "details": [
-          "Ede, Netherlands",
-          "October 1-3, 2018"
+          "Kansas City, USA",
+          "July 11 to 13, 2018"
         ],
         "talks": [
-          "Google vs Alexa: Battle of the Bots",
-          "Imposter Syndrome: Overcoming Self-Doubt in Success"
-        ]
-      },
-      {
-        "name": "KANDDINSKY",
-        "details": [
-          "Berlin, Germany",
-          "October 18-19, 2018"
-        ],
-        "talks": [
-          "Speak To Me: Voice App Conversation Practices"
-        ]
-      },
-      {
-        "name": "BUILD STUFF LITHUANIA",
-        "details": [
-          "Vilnius, Lithuania",
-          "November 14-18, 2018"
-        ],
-        "talks": [
-          "The Visible Developer: Why You Shouldn't Blend In"
-        ]
-      },
-      {
-        "name": "LIVE! 360: ARTIFICIAL INTELLIGENCE LIVE",
-        "details": [
-          "Orlando, Florida, USA",
-          "December 2-7, 2018"
-        ],
-        "talks": [
-          "Speak To Me: Voice App Conversation Practices",
           "Building for Alexa with Web API",
-          "Externalizing Conversational Context"
-        ]
+          "Google Assistant vs Alexa: Battle of the Bots (Half day workshop)"
+        ],
+        "month": 7,
+        "source": "manual"
+      },
+      {
+        "name": "Dev Days Helsinki",
+        "details": [
+          "Helsinki, Finland",
+          "June 4 to 5, 2018"
+        ],
+        "talks": [],
+        "month": 6,
+        "source": "manual"
+      },
+      {
+        "name": "NDC Oslo",
+        "details": [
+          "Oslo, Norway",
+          "June 11 to 15, 2018"
+        ],
+        "talks": [
+          "The Hello World Show LIVE",
+          "Google vs Alexa: Battle of the Bots"
+        ],
+        "month": 6,
+        "source": "manual"
+      },
+      {
+        "name": "Build Stuff Mallorca",
+        "details": [
+          "Mallorca, Spain",
+          "May 5 to 6, 2018"
+        ],
+        "talks": [
+          "Google vs Alexa: Battle of the Bots"
+        ],
+        "month": 5,
+        "source": "manual"
+      },
+      {
+        "name": "NDC Minnesota",
+        "details": [
+          "St Paul, USA",
+          "May 7 to 10, 2018"
+        ],
+        "talks": [
+          "The Hello World Show LIVE"
+        ],
+        "month": 5,
+        "source": "manual"
+      },
+      {
+        "name": "SDD London",
+        "details": [
+          "London, UK",
+          "May 14 to 18, 2018"
+        ],
+        "talks": [
+          "Smaller Not Taller: Defeating the Mobile Application Architecture Giant",
+          "Google vs Alexa: Battle of the Bots"
+        ],
+        "month": 5,
+        "source": "manual"
+      },
+      {
+        "name": "Techorama Belgium",
+        "details": [
+          "Antwerp, Belgium",
+          "May 22 to 24, 2018"
+        ],
+        "talks": [
+          "Imposter Syndrome: Overcoming Self-Doubt in Success",
+          "The Visible Developer: Why You Shouldn't Blend In"
+        ],
+        "month": 5,
+        "source": "manual"
+      },
+      {
+        "name": "DevSum",
+        "details": [
+          "Stockholm, Sweden",
+          "May 30 to June 1, 2018"
+        ],
+        "talks": [
+          "Imposter Syndrome: Overcoming Self-Doubt in Success"
+        ],
+        "month": 5,
+        "source": "manual"
+      },
+      {
+        "name": "KalamazooX",
+        "details": [
+          "Kalamazoo, USA",
+          "April 21, 2018"
+        ],
+        "talks": [
+          "Technology Is Easy, Humans Are Hard"
+        ],
+        "month": 4,
+        "source": "manual"
+      },
+      {
+        "name": "KC .NET User Group",
+        "details": [
+          "Kansas City, USA",
+          "March 22, 2018"
+        ],
+        "talks": [
+          "Google vs Alexa: Battle of the Bots"
+        ],
+        "month": 3,
+        "source": "manual"
+      },
+      {
+        "name": "DNN Summit",
+        "details": [
+          "Denver, USA",
+          "February 6 to 10, 2018"
+        ],
+        "talks": [
+          "Smaller Not Taller: Defeating the Mobile Application Architecture Giant",
+          "Building for Alexa with Web API"
+        ],
+        "month": 2,
+        "source": "manual"
+      },
+      {
+        "name": "CodeMash",
+        "details": [
+          "Sandusky, USA",
+          "January 9 to 12, 2018"
+        ],
+        "talks": [
+          "Imposter Syndrome: Overcoming Self-Doubt in Success"
+        ],
+        "month": 1,
+        "source": "manual"
+      },
+      {
+        "name": "NDC London",
+        "details": [
+          "London, UK",
+          "January 15 to 19, 2018"
+        ],
+        "talks": [
+          "Speak to Me: Voice App Development Practices",
+          "The Hello World Show LIVE"
+        ],
+        "month": 1,
+        "source": "manual"
       }
     ]
   },
@@ -404,161 +973,192 @@
     "year": "2017",
     "events": [
       {
-        "name": "KC .NET USER GROUP",
+        "name": "KC .NET User Group",
         "details": [
-          "November 28th, 2017"
+          "",
+          "November 28, 2017"
         ],
         "talks": [
           "Panelist"
-        ]
+        ],
+        "month": 11,
+        "source": "manual"
       },
       {
-        "name": "BUILD STUFF",
+        "name": "Build Stuff Lithuania",
         "details": [
           "Vilnius, Lithuania",
-          "November 15-19, 2017"
+          "November 15 to 19, 2017"
         ],
         "talks": [
           "Smaller Not Taller: Defeating the Mobile Application Architecture Giant"
-        ]
+        ],
+        "month": 11,
+        "source": "manual"
       },
       {
-        "name": "DEVOXX BE",
+        "name": "Devoxx Belgium",
         "details": [
           "Antwerp, Belgium",
-          "November 6-10, 2017"
+          "November 6 to 10, 2017"
         ],
         "talks": [
           "Building for Alexa with Web API (Hands On Lab)"
-        ]
+        ],
+        "month": 11,
+        "source": "manual"
       },
       {
-        "name": "DEVUP",
+        "name": "DevUp",
         "details": [
-          "St. Louis, Missouri, USA",
-          "October 16-18, 2017"
+          "St. Louis, USA",
+          "October 16 to 18, 2017"
         ],
         "talks": [
           "The Hello World Show (Youtube taping)"
-        ]
+        ],
+        "month": 10,
+        "source": "manual"
       },
       {
-        "name": "PRAIRIE.CODE()",
+        "name": "Prairie.Code()",
         "details": [
-          "Des Moines, Iowa, USA",
-          "September 27-29, 2017"
+          "Des Moines, USA",
+          "September 27 to 29, 2017"
         ],
         "talks": [
           "Imposter Syndrome: Overcoming Self-Doubt in Success",
           "Building for Alexa with Web API"
-        ]
+        ],
+        "month": 9,
+        "source": "manual"
       },
       {
-        "name": "NDC SYDNEY",
+        "name": "NDC Sydney",
         "details": [
           "Sydney, Australia",
-          "August 14-18, 2017"
+          "August 14 to 18, 2017"
         ],
         "talks": [
           "Imposter Syndrome: Overcoming Self-Doubt in Success",
           "Building for Alexa with Web API"
-        ]
+        ],
+        "month": 8,
+        "source": "manual"
       },
       {
-        "name": "KANSAS CITY DEVELOPER CONFERENCE",
+        "name": "Kansas City Developer Conference",
         "details": [
-          "Kansas City, Missouri, USA",
-          "August 3-4, 2017"
+          "Kansas City, USA",
+          "August 3 to 4, 2017"
         ],
         "talks": [
           "Building for Alexa with Web API",
           "Smaller Not Taller: Defeating the Mobile Application Architecture Giant"
-        ]
+        ],
+        "month": 8,
+        "source": "manual"
       },
       {
-        "name": "DETROIT.CODE()",
+        "name": "Detroit.Code()",
         "details": [
-          "Detroit, Michigan, USA",
-          "July 10-12, 2017"
+          "Detroit, USA",
+          "July 10 to 12, 2017"
         ],
         "talks": [
           "Building for Alexa with Web API",
           "Speak to Me: Voice App Development Practices"
-        ]
+        ],
+        "month": 7,
+        "source": "manual"
       },
       {
-        "name": "LINCOLN.CODE() USER GROUP",
+        "name": "Lincoln.Code() User Group",
         "details": [
-          "Lincoln, Nebraska, USA",
+          "Lincoln, USA",
           "June 28, 2017"
         ],
         "talks": [
           "Building for Alexa with Web API"
-        ]
+        ],
+        "month": 6,
+        "source": "manual"
       },
       {
-        "name": "NDC OSLO",
+        "name": "NDC Oslo",
         "details": [
           "Oslo, Norway",
-          "June 12-16, 2017"
+          "June 12 to 16, 2017"
         ],
         "talks": [
           "Imposter Syndrome: Overcoming Self-Doubt in Success",
           "Building for Alexa with Web API"
-        ]
+        ],
+        "month": 6,
+        "source": "manual"
       },
       {
-        "name": "PRAIRIE DEV CON",
+        "name": "Prairie Dev Con",
         "details": [
-          "Winnipeg, Manitoba, Canada",
-          "June 6-7, 2017"
+          "Winnipeg, Canada",
+          "June 6 to 7, 2017"
         ],
         "talks": [
           "Imposter Syndrome: Overcoming Self-Doubt in Success",
           "Smaller Not Taller: Defeating the Mobile Application Architecture Giant"
-        ]
+        ],
+        "month": 6,
+        "source": "manual"
       },
       {
-        "name": "DIGITAL SUMMIT ATLANTA",
+        "name": "Digital Summit Atlanta",
         "details": [
-          "Atlanta, Georgia, USA",
-          "May 23-24, 2017"
+          "Atlanta, USA",
+          "May 23 to 24, 2017"
         ],
         "talks": [
-          "Speak To Me: Developing for brands with Voice Interfaces"
-        ]
+          "Speak to Me: Developing for brands with Voice Interfaces"
+        ],
+        "month": 5,
+        "source": "manual"
       },
       {
-        "name": "NEBRASKA.CODE()",
+        "name": "Nebraska.Code()",
         "details": [
-          "Lincoln, Nebraska, USA",
-          "May 17-19, 2017"
+          "Lincoln, USA",
+          "May 17 to 19, 2017"
         ],
         "talks": [
-          "Speak To Me: Voice Development Practices",
+          "Speak to Me: Voice Development Practices",
           "Smaller Not Taller: Defeating the Mobile Application Architecture Giant"
-        ]
+        ],
+        "month": 5,
+        "source": "manual"
       },
       {
-        "name": "INDY.CODE()",
+        "name": "Indy.Code()",
         "details": [
-          "Indianapolis, Indiana, USA",
-          "March 29-30, 2017"
+          "Indianapolis, USA",
+          "March 29 to 30, 2017"
         ],
         "talks": [
           "Building for Alexa with Web API",
           "Imposter Syndrome: Overcoming Self-Doubt in Success"
-        ]
+        ],
+        "month": 3,
+        "source": "manual"
       },
       {
-        "name": "KC .NET USER GROUP",
+        "name": "KC .NET User Group",
         "details": [
-          "Kansas City, Missouri, USA",
+          "Kansas City, USA",
           "March 28, 2017"
         ],
         "talks": [
           "Alexa Skills Kit with Web API on Azure"
-        ]
+        ],
+        "month": 3,
+        "source": "manual"
       }
     ]
   }

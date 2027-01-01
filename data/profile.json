@@ -1,0 +1,27 @@
+{
+  "name": "Heather Downing",
+  "tagline": "Developer advocate, speaker, founder of VennApps",
+  "intro": "I talk to developers about what AI agents remember, and what they should be allowed to do. I came to software at 27, without a degree, and I like helping other people find their way in.",
+  "currently": "Scheming up something that's a bit friendlier to homosapiens. And dogs.",
+  "previously": [
+    "Yugabyte",
+    "InfluxData",
+    "Okta",
+    "VML"
+  ],
+  "email": "quorralyne@gmail.com",
+  "links": [
+    [
+      "GitHub",
+      "https://github.com/Quorralyne"
+    ],
+    [
+      "LinkedIn",
+      "https://www.linkedin.com/in/heathermdowning/"
+    ],
+    [
+      "Sessionize",
+      "https://sessionize.com/heather-downing/"
+    ]
+  ]
+}
