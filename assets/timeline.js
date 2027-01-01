@@ -53,10 +53,10 @@ B.forEach(o=>{o.specks=[];const t=o.h*sy;for(let q=0;q<1;q+=.8/t)for(let m=0;m<4
 const mote=()=>{const o=B[Math.random()*B.length|0];if(motes.length<130)motes.push({x:L+(o.x+o.lean)*sx+wind*18,y:base-o.h*o.g*sy*(.6+.4*Math.random()),vx:30+110*Math.random(),vy:-18-50*Math.random(),t:0,life:1+1.5*Math.random(),f:Math.random()*6,r:Math.random(),star:Math.random()<.4,fill:o.fill})};
 function step(now){raf=seen?requestAnimationFrame(step):0;const up=k.classList.contains('up'),magic=up&&k.magic;if(!up&&!motes.length&&Math.abs(wind)+Math.abs(speed)<.02&&now-drawn<30)return;drawn=now;
 const dt=Math.min(.05,(now-last)/1000||.016),t=now/1000,rest=innerWidth<=740?.85:.7;last=now;
-// The wind is a spring, so the grass leans hard, then swings back past upright before it settles
-speed+=((magic?1:up?.3:0)-wind)*26*dt-speed*3.4*dt;wind+=speed*dt;if(magic){owed+=dt*38;while(owed>1){owed--;mote()}}
+// Gusts roll through from left to right while it blows. The wind is a spring, so the grass leans hard, then swings back past upright before it settles
+speed+=((magic?1:up?.55:0)-wind)*26*dt-speed*3.4*dt;wind+=speed*dt;if(magic){owed+=dt*38;while(owed>1){owed--;mote()}}
 c.clearRect(0,0,W,H);
-B.forEach(o=>{o.g+=((up?1.06:rest)-o.g)*Math.min(1,dt*(up?5:2)*(1+.5*n(o.i)));const a=o.h/86,bend=((Math.sin(t*1.25-o.x*.03)+.5*Math.sin(t*2.3-o.x*.05+o.i))*(.7+.3*Math.sin(t*.4))*6+wind*(40+9*Math.sin(t*9-o.x*.09)+5*Math.sin(t*14+o.i)))*a,h=o.h*o.g*sy,low=1-Math.min(.35,(bend/95)**2),X=L+o.x*sx,tip=(o.lean*o.g+bend)*sx,w=o.w*sx;
+B.forEach(o=>{o.g+=((up?1.06:rest)-o.g)*Math.min(1,dt*(up?5:2)*(1+.5*n(o.i)));const a=o.h/86,bend=((Math.sin(t*1.25-o.x*.03)+.5*Math.sin(t*2.3-o.x*.05+o.i))*(.7+.3*Math.sin(t*.4))*6+wind*(38+27*Math.sin(t*5.2-o.x*.045)+10*Math.sin(t*10.5-o.x*.1+o.i*.7)))*a,h=o.h*o.g*sy,low=1-Math.min(.35,(bend/95)**2),X=L+o.x*sx,tip=(o.lean*o.g+bend)*sx,w=o.w*sx;
 c.fillStyle=o.fill;c.globalAlpha=.24;c.beginPath();c.moveTo(X-w,base);c.quadraticCurveTo(X-w*.6,base-h*low*.5,X+tip,base-h*low);c.quadraticCurveTo(X+w,base-h*low*.5,X+w,base);c.fill();
 for(const d of o.specks){const q=d[0];c.globalAlpha=d[4];c.fillRect(X+tip*q*q+d[1],base-h*q*(1-(1-low)*q),d[2],d[3])}});
 motes=motes.filter(p=>{p.t+=dt;if(p.t>p.life)return false;p.x+=(p.vx*(.45+.55*Math.max(0,wind))+14*Math.sin(t*3+p.f))*dt;p.y+=(p.vy+22*Math.cos(t*4+p.f))*dt;const q=p.t/p.life,a=Math.min(1,q*6)*(1-q);
@@ -65,7 +65,7 @@ else{c.fillStyle=p.fill;c.globalAlpha=a;for(let m=0;m<5;m++)c.fillRect(p.x+4*n(p
 k.prepend(cv);new ResizeObserver(setup).observe(k);addEventListener('resize',setup);new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;if(seen&&!raf){last=0;raf=requestAnimationFrame(step)}}).observe(k);
 return()=>{if(W)for(let i=26;i--;)mote()}}
 // Hold the name and the wind keeps blowing; let go and it dies down
-document.querySelectorAll('.hey button').forEach(k=>{let off;const burst=still?()=>{}:meadow(k);const up=()=>{clearTimeout(off);k.magic=true;k.classList.add('up');burst();dispatchEvent(new Event('gust'))},down=()=>{clearTimeout(off);off=setTimeout(()=>k.classList.remove('up'),1500)};
+document.querySelectorAll('.hey button').forEach(k=>{let off;const burst=still?()=>{}:meadow(k);const up=()=>{clearTimeout(off);k.magic=true;k.classList.add('up');burst();dispatchEvent(new Event('gust'))},down=()=>{clearTimeout(off);off=setTimeout(()=>k.classList.remove('up'),2800)};
 // Until someone presses it, the grass stretches now and then to say it can be touched
 let met=false;const hello=()=>{if(met||document.hidden)return;if(!k.classList.contains('up')){k.magic=false;k.classList.add('up');down()}};if(!still){setTimeout(hello,700);setInterval(hello,7000)}
 k.onpointerdown=()=>{met=true;up()};k.onpointerup=k.onpointercancel=down;k.onpointerleave=()=>k.magic&&down();k.oncontextmenu=e=>e.preventDefault();k.onclick=e=>{if(!e.detail){met=true;up();down()}}});
