@@ -130,12 +130,15 @@ def compass(on):
         clips += f'<clipPath id="key{i}"><path d="{shape}"/></clipPath>'
         edge = lambda x, y, kind: f'<path class="{kind}" fill-rule="evenodd" d="M-99-99H499V499H-99Z{shape}" transform="translate({x} {y})"{' filter="url(#soft)"' if kind == "in" else ""}/>'
         dust = "".join(f'<circle class="dust" cx="{at(300 + n * 13, d + (7.5 if n % 2 else -7.5)).replace(" ", chr(34) + " cy=" + chr(34))}" r="{1 + n % 3 * .5}" style="animation-delay:{.3 + n * .05:.2f}s"/>' for n in range(6)) if i == on else ""
+        clips += f'<path id="arc{i}" d="M{at(343, d + 9)}A343 343 0 0 0 {at(343, d - 9)}"/>'
+        word = f'><textPath href="#arc{i}" startOffset="50%">{NAV[i][0]}</textPath></text>'
         keys += (f'<g class="key{" on" if i == on else ""}"><path fill="#151518" d="{shape}"/><g class="stone" style="transform-origin:{at(336, d).replace(" ", "px ")}px"><path fill="url(#slate)" d="{shape}"/>'
-                 f'<path class="red" fill="url(#granite)" d="{shape}"/><g clip-path="url(#key{i})" stroke="none">{edge(1.6, 1.8, "hi")}{edge(-1.8, -2, "lo")}{edge(4, 6, "in")}</g></g>{dust}</g>')
+                 f'<path class="red" fill="url(#granite)" d="{shape}"/><g clip-path="url(#key{i})" stroke="none">{edge(1.6, 1.8, "hi")}{edge(-1.8, -2, "lo")}{edge(4, 6, "in")}</g>'
+                 f'<g class="word"><text class="glow" filter="url(#halo)"{word}<text{word}</g></g>{dust}</g>')
     return ('<svg viewBox="0 0 400 342" aria-hidden="true"><defs>' + texture("slate", "slate", 420, "#505057", "normal")
             + texture("brass", "brush", 70, "#c6b066", "soft-light", .4) + texture("steel", "brush", 70, "#a3a3a6", "soft-light", .5)
             + texture("marble", "marble", 300, "#f1eee7", "normal") + texture("granite", "cut", 96, "#7d3a2d", "soft-light")
-            + clips + '<filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter>'
+            + clips + '<filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter><filter id="halo" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="3.2"/></filter>'
             f'</defs><g stroke="#26262b" stroke-width="1">{disc(400, "url(#brass)")}{disc(384, "url(#slate)")}'
             f'<path fill="none" d="M{at(288, 90)}A288 288 0 0 0 {at(288, 0)}"/>'
             f'{disc(181, "url(#steel)")}{disc(167, "url(#marble)")}{disc(112, "url(#granite)")}<g fill="url(#brass)">{short}{long}</g>{lit}{keys}</g></svg>')
@@ -213,7 +216,7 @@ def preview(out):
     for path, name in names.items():
         part = header(path) + PAGES[path][2]
         part = part.replace('id="main"', "").replace('href="/assets/', 'href="assets/').replace('href="/#', 'href="#').replace('href="/"', 'href="#home"')
-        part = re.sub(r'(<(?:pattern|clipPath|filter) id="|url\(#)(\w+)', rf'\1\2-{name}', part)
+        part = re.sub(r'(<(?:pattern|clipPath|filter|path) id="|<textPath href="#|url\(#)(\w+)', rf'\1\2-{name}', part)
         for p, n in names.items():
             part = part.replace(f'href="/{p}"', f'href="#{n}"') if p else part
         parts.append(f'<div class="page" data-page="{name}"{"" if name == "home" else " hidden"}>{part}</div>')
